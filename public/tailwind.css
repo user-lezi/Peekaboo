@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-acephimere: "Acephimere", sans-serif;
+  --font-belgiano: "Belgiano Serif", serif;
+}
+
+@layer base {
+  :root {
+    --color-navy: #042f4b;
+    --color-cream: #fff6da;
+    --color-peach: #fbc99d;
+    --color-pink: #ed1250;
+  }
+}
+
+/** Fonts **/
+@font-face {
+  font-family: "Acephimere";
+  src: url("./fonts/acephimere/Acephimere.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Acephimere";
+  src: url("./fonts/acephimere/Acephimere-Bold.otf") format("opentype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Belgiano Serif";
+  src: url("./fonts/belgiano_serif/Belgiano-Serif.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.polaroid {
+  position: absolute;
+  margin: 0;
+  width: clamp(110px, 45vw, 260px);
+  padding: clamp(4px, 0.6vw, 10px);
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* mobile: two on top, two on the bottom, nearly touching */
+.p1 {
+  left: 4%;
+  top: 1.5rem;
+}
+.p2 {
+  right: 4%;
+  top: 1.5rem;
+}
+.p3 {
+  left: 4%;
+  bottom: 1.5rem;
+}
+.p4 {
+  right: 4%;
+  bottom: 1.5rem;
+}
+
+/* leave room for the frames so they never cover the text */
+main:has(> .polaroid) {
+  padding-top: calc(min(35vw, 203px) + 3rem);
+  padding-bottom: calc(min(35vw, 203px) + 3rem);
+}
+
+/* desktop: one frame in each corner area, closer to the center */
+@media (min-width: 1100px) {
+  .polaroid {
+    width: clamp(140px, 17vw, 300px);
+    padding: clamp(5px, 0.6vw, 10px);
+  }
+  main:has(> .polaroid) {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+  .p1 {
+    left: 10%;
+    top: 8%;
+  }
+  .p2 {
+    right: 10%;
+    top: 9%;
+  }
+  .p3 {
+    left: 7%;
+    top: 50%;
+    bottom: auto;
+  }
+  .p4 {
+    right: 7%;
+    top: 50%;
+    bottom: auto;
+  }
+}
+
+/** Booth **/
+#preview-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 14rem);
+  object-fit: contain;
+}
+.mirrored {
+  transform: scaleX(-1);
+}
+
+/* full screen layout: only the video */
+body.booth-full {
+  overflow: hidden;
+  background: #000;
+}
+body.booth-full header,
+body.booth-full aside,
+body.booth-full .booth-controls {
+  display: none;
+}
+body.booth-full main {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  padding: 0;
+  background: #000;
+}
+body.booth-full main > div {
+  max-width: none;
+  height: 100%;
+}
+body.booth-full .booth-stage {
+  height: 100%;
+  border-radius: 0;
+  background: #000;
+}
+body.booth-full #preview-canvas {
+  height: 100%;
+  max-height: none;
+}

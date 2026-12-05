@@ -1,0 +1,42 @@
+{
+  "name": "Peekaboo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "pnpm run dev",
+    "dev": "concurrently -n 'JS-Watch,CSS-Watch,Serve'  -c 'yellow,green,blue' \"pnpm run watch:js\" \"pnpm run watch:css\" \"pnpm run serve\"",
+    "watch:js": "node ./scripts/bundle-dev.cjs",
+    "watch:css": "tailwindcss -i ./public/tailwind.css -o ./public/style.css -c -w",
+    "build:js": "node ./scripts/bundle.cjs",
+    "build:css": "tailwindcss -i ./public/tailwind.css -o ./public/style.css -c",
+    "build": "pnpm run build:js && pnpm run build:css",
+    "build-serve": "pnpm run build && pnpm run serve",
+    "serve": "serve public -d -p 6969"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.21.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.21.0",
+  "type": "module",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^10.0.7",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.1",
+    "serve": "^14.2.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "uglify-js": "^3.19.3"
+  },
+  "dependencies": {
+    "animejs": "^4.5.0"
+  }
+}

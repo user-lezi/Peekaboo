@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peekaboo — App</title>
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./favicon_io/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./favicon_io/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./favicon_io/favicon-16x16.png"
+    />
+    <link rel="manifest" href="./favicon_io/site.webmanifest" />
+
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      /* Sidebar height comes from the preview column, never from its content,
+         so opening the settings panel can't resize the page. */
+      @media (min-width: 1024px) {
+        .filter-aside {
+          position: relative;
+          min-height: 40rem;
+        }
+        .filter-aside-inner {
+          position: absolute;
+          inset: 0;
+        }
+      }
+      /* stacked layout: keep the list short so the settings stay near the video */
+      @media (max-width: 1023px) {
+        #filter-scroll {
+          max-height: 22rem;
+        }
+      }
+      #settings-panel {
+        max-height: 55%;
+      }
+
+      .peek-range {
+        -webkit-appearance: none;
+        appearance: none;
+        display: block;
+        width: 100%;
+        height: 16px;
+        margin: 0;
+        background: transparent;
+        cursor: pointer;
+        --fill: 0%;
+      }
+      .peek-range:focus {
+        outline: none;
+      }
+      .peek-range::-webkit-slider-runnable-track {
+        height: 4px;
+        border-radius: 9999px;
+        background: linear-gradient(
+          to right,
+          #e11d48 var(--fill),
+          #262626 var(--fill)
+        );
+      }
+      .peek-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 14px;
+        height: 14px;
+        margin-top: -5px;
+        border: 0;
+        border-radius: 50%;
+        background: #fafafa;
+      }
+      .peek-range::-moz-range-track {
+        height: 4px;
+        border-radius: 9999px;
+        background: #262626;
+      }
+      .peek-range::-moz-range-progress {
+        height: 4px;
+        border-radius: 9999px;
+        background: #e11d48;
+      }
+      .peek-range::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        border: 0;
+        border-radius: 50%;
+        background: #fafafa;
+      }
+      .peek-range:focus-visible::-webkit-slider-thumb {
+        box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.5);
+      }
+      .peek-range:focus-visible::-moz-range-thumb {
+        box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.5);
+      }
+
+      .peek-switch {
+        position: relative;
+        flex-shrink: 0;
+        width: 34px;
+        height: 20px;
+        padding: 0;
+        border: 0;
+        border-radius: 9999px;
+        background: #262626;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .peek-switch::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #fafafa;
+        transition: transform 0.15s;
+      }
+      .peek-switch[aria-checked="true"] {
+        background: #e11d48;
+      }
+      .peek-switch[aria-checked="true"]::after {
+        transform: translateX(14px);
+      }
+      .peek-switch:focus-visible {
+        outline: 2px solid rgba(225, 29, 72, 0.5);
+        outline-offset: 2px;
+      }
+
+      .peek-swatch {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 2px solid #404040;
+        border-radius: 9999px;
+        background: none;
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .peek-swatch::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+      .peek-swatch::-webkit-color-swatch {
+        border: 0;
+        border-radius: 9999px;
+      }
+      .peek-swatch::-moz-color-swatch {
+        border: 0;
+        border-radius: 9999px;
+      }
+      @media (hover: none) {
+        .gallery-tile-overlay {
+          opacity: 1;
+        }
+      }
+    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body
+    class="font-acephimere bg-neutral-950 text-neutral-100 antialiased min-h-screen flex flex-col selection:bg-rose-500/30 selection:text-rose-200"
+  >
+    <header
+      class="flex items-center justify-between px-5 py-3 border-b border-neutral-900 shrink-0"
+    >
+      <a
+        href="/"
+        class="font-belgiano text-xl text-white hover:text-neutral-200 transition-colors"
+      >
+        Peekaboo
+      </a>
+      <div class="flex items-center gap-2">
+        <label class="sr-only" for="camera-select">Select camera</label>
+        <select
+          id="camera-select"
+          class="max-w-20 sm:max-w-48 bg-neutral-900 border border-neutral-800 rounded-lg px-1.5 sm:px-2 py-1.5 text-xs text-neutral-300 disabled:opacity-50"
+          aria-label="Select camera"
+          title="Select camera"
+          disabled
+        >
+          <option>Camera</option>
+        </select>
+        <span id="camera-select-status" class="sr-only" role="status"></span>
+        <a
+          href="/edit"
+          class="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-white px-2 py-1.5 rounded-lg hover:bg-neutral-800 transition-colors"
+        >
+          <i data-lucide="image" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Edit image</span>
+        </a>
+        <button
+          id="fullscreen-btn"
+          class="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white px-3 py-1.5 rounded-lg hover:bg-neutral-800 transition-colors"
+          aria-label="Full screen"
+          title="Full screen (F)"
+        >
+          <i data-lucide="maximize" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Full screen</span>
+        </button>
+        <button
+          id="gallery-btn"
+          class="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white px-3 py-1.5 rounded-lg hover:bg-neutral-800 transition-colors"
+          aria-label="Open gallery"
+        >
+          <i data-lucide="images" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Gallery</span>
+          <span
+            id="gallery-count"
+            class="hidden text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded-full leading-none"
+          ></span>
+        </button>
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white px-3 py-1.5 rounded-lg hover:bg-neutral-800 transition-colors"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Home</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+      <main
+        class="flex-1 flex flex-col items-center justify-start p-4 lg:p-6 min-w-0"
+      >
+        <div class="w-full max-w-3xl flex flex-col gap-4">
+          <div
+            class="booth-stage relative w-full rounded-xl overflow-hidden bg-neutral-900"
+          >
+            <canvas
+              id="preview-canvas"
+              class="mirrored w-full block"
+              aria-label="Live webcam preview"
+            ></canvas>
+
+            <div
+              id="camera-overlay"
+              class="absolute inset-0 flex flex-col items-center justify-center bg-neutral-900 gap-4"
+            >
+              <div
+                id="overlay-loading"
+                class="flex flex-col items-center gap-3"
+              >
+                <i
+                  data-lucide="loader"
+                  class="w-10 h-10 text-neutral-500 animate-spin"
+                ></i>
+                <p class="text-neutral-400 text-sm">
+                  Initializing camera&hellip;
+                </p>
+              </div>
+              <div
+                id="overlay-error"
+                class="hidden flex-col items-center gap-3 text-center px-6"
+              >
+                <i
+                  data-lucide="alert-circle"
+                  class="w-10 h-10 text-rose-500"
+                ></i>
+                <p id="camera-status" class="text-neutral-300 text-sm"></p>
+                <button
+                  id="retry-btn"
+                  class="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors"
+                >
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                  Try again
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="aspect-list"
+            class="booth-controls flex flex-wrap items-center justify-center gap-1.5"
+          ></div>
+
+          <div class="booth-controls flex items-center justify-center gap-3">
+            <button
+              id="capture-btn"
+              class="inline-flex items-center gap-2.5 bg-rose-600 hover:bg-rose-500 disabled:opacity-40 disabled:pointer-events-none text-white font-medium px-6 py-3 rounded-xl transition-colors shadow-lg shadow-rose-950/50"
+              disabled
+              aria-label="Capture photo"
+              title="Capture (Space)"
+            >
+              <i data-lucide="camera" class="w-5 h-5"></i>
+              Capture
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <aside
+        class="filter-aside w-full lg:w-72 xl:w-80 border-t lg:border-t-0 lg:border-l border-neutral-900 shrink-0"
+      >
+        <div class="filter-aside-inner flex flex-col">
+          <div
+            class="flex items-center justify-between px-4 py-3 border-b border-neutral-900"
+          >
+            <span class="text-sm font-medium text-neutral-300">Filters</span>
+            <button
+              id="clear-filter-btn"
+              class="inline-flex items-center gap-1.5 text-xs text-neutral-500 hover:text-neutral-300 px-2 py-1 rounded-md hover:bg-neutral-800 transition-colors"
+              aria-label="Clear active filter"
+            >
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              Clear
+            </button>
+          </div>
+
+          <div class="px-3 pt-3 flex flex-col gap-2 shrink-0">
+            <div class="relative">
+              <i
+                data-lucide="search"
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500 pointer-events-none"
+              ></i>
+              <input
+                id="filter-search"
+                type="text"
+                placeholder="Search filters"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Search filters"
+                aria-keyshortcuts="/"
+                class="w-full bg-neutral-900 border border-neutral-800 rounded-lg pl-9 pr-9 py-2 text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:border-rose-600"
+              />
+              <kbd
+                id="search-hint"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-neutral-500 border border-neutral-800 rounded px-1.5 leading-5 pointer-events-none"
+                >/</kbd
+              >
+            </div>
+
+            <div class="relative">
+              <button
+                id="category-btn"
+                type="button"
+                aria-haspopup="true"
+                aria-expanded="false"
+                class="w-full flex items-center justify-between gap-2 text-sm text-neutral-300 bg-neutral-900 border border-neutral-800 hover:border-neutral-700 rounded-lg px-3 py-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+              >
+                <span id="category-label" class="truncate">All categories</span>
+                <i
+                  data-lucide="chevron-down"
+                  class="w-4 h-4 text-neutral-500 shrink-0"
+                ></i>
+              </button>
+
+              <div
+                id="category-panel"
+                class="hidden absolute left-0 right-0 top-full mt-1.5 z-30 rounded-xl border border-neutral-800 bg-neutral-900 p-4 shadow-2xl shadow-black/60"
+                role="group"
+                aria-label="Filter categories"
+              >
+                <div
+                  class="flex items-center justify-between pb-3 mb-2 border-b border-neutral-800"
+                >
+                  <span class="text-base font-medium text-neutral-100"
+                    >Categories</span
+                  >
+                  <button
+                    id="category-select-all"
+                    type="button"
+                    class="text-xs font-semibold uppercase tracking-widest text-neutral-500 hover:text-neutral-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded"
+                  >
+                    Select all
+                  </button>
+                </div>
+                <div id="category-list" class="flex flex-col"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="filter-scroll" class="flex-1 overflow-y-auto p-3">
+            <div id="filter-list" class="grid grid-cols-2 gap-1.5"></div>
+            <p
+              id="filter-empty"
+              class="hidden text-center text-sm text-neutral-500 py-10"
+            >
+              No filters match.
+            </p>
+          </div>
+
+          <div
+            id="settings-panel"
+            class="hidden shrink-0 overflow-y-auto border-t border-neutral-800 px-4 pt-3 pb-4"
+          >
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span
+                id="settings-title"
+                class="text-sm font-medium text-neutral-100 truncate"
+              ></span>
+              <button
+                id="settings-reset"
+                type="button"
+                class="shrink-0 text-xs font-semibold uppercase tracking-widest text-neutral-500 hover:text-neutral-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded"
+              >
+                Reset
+              </button>
+            </div>
+            <div id="settings-list" class="flex flex-col gap-3"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div
+      id="gallery-modal"
+      class="hidden fixed inset-0 z-50 bg-neutral-950/95 flex flex-col"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo gallery"
+    >
+      <div
+        class="flex items-center justify-between px-5 py-4 border-b border-neutral-900 shrink-0"
+      >
+        <span class="font-belgiano text-lg text-white">Gallery</span>
+        <div class="flex items-center gap-2">
+          <div
+            id="download-format"
+            class="flex items-center gap-1 mr-2"
+            role="group"
+            aria-label="Download format"
+          ></div>
+          <button
+            id="gallery-clear"
+            class="inline-flex items-center gap-1.5 text-sm text-neutral-500 hover:text-rose-400 px-3 py-1.5 rounded-lg hover:bg-neutral-900 transition-colors"
+            aria-label="Clear all captures"
+          >
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>Clear all</span>
+          </button>
+          <button
+            id="gallery-close"
+            class="inline-flex items-center justify-center w-8 h-8 text-neutral-400 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors"
+            aria-label="Close gallery"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4">
+        <p class="text-xs text-neutral-500 mb-4">
+          Captures are saved in this browser on this device. Clearing this
+          browser's site data will remove them.
+        </p>
+        <div
+          id="gallery-empty"
+          class="hidden flex-col items-center justify-center h-full gap-3 text-center py-16"
+        >
+          <i data-lucide="camera-off" class="w-10 h-10 text-neutral-700"></i>
+          <p class="text-neutral-500 text-sm">
+            No captures yet.<br />Take a photo to get started.
+          </p>
+        </div>
+        <div
+          id="gallery-grid"
+          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3"
+        ></div>
+      </div>
+    </div>
+
+    <div
+      id="capture-flash"
+      class="hidden fixed inset-0 z-40 bg-white pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      id="stats"
+      class="hidden fixed top-3 left-3 z-40 whitespace-pre font-mono text-xs text-green-400 bg-black/70 px-2.5 py-1.5 rounded-md pointer-events-none"
+    ></div>
+
+    <div
+      id="fullscreen-hint"
+      class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 text-xs text-neutral-100 bg-neutral-900/80 px-3 py-1.5 rounded-full pointer-events-none"
+    ></div>
+
+    <script src="./bundle/app.js" defer></script>
+    <script>
+      lucide.createIcons({
+        icons: [
+          "Images",
+          "ArrowLeft",
+          "Camera",
+          "CameraOff",
+          "X",
+          "RotateCcw",
+          "Trash2",
+          "Loader",
+          "AlertCircle",
+          "Download",
+          "Maximize",
+          "Search",
+          "ChevronDown",
+          "Image",
+        ].reduce((acc, icon) => {
+          acc[icon] = lucide[icon];
+          return acc;
+        }, {}),
+      });
+    </script>
+  </body>
+</html>
