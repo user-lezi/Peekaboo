@@ -1,4 +1,55 @@
-"use strict";(()=>{var g=class{stream=null;requestId=0;videoEl;constructor(e){this.videoEl=e}async start(e){this.stop();let t=++this.requestId,r=null;try{if(r=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:60},...e?{deviceId:{exact:e}}:{facingMode:"user"}},audio:!1}),t!==this.requestId){this.stopTracks(r);return}this.stream=r,this.videoEl.srcObject=r,await this.videoEl.play(),t!==this.requestId&&this.stopStream(r)}catch(i){if(t!==this.requestId){r&&this.stopTracks(r);return}if(this.stop(),i instanceof DOMException){if(i.name==="NotAllowedError"||i.name==="PermissionDeniedError")throw new Error("Camera permission denied");if(i.name==="NotFoundError"||i.name==="DevicesNotFoundError"||i.name==="NotReadableError")throw new Error("No camera found")}throw i}}stop(){this.requestId++,this.stopStream(this.stream)}stopStream(e){if(!e){this.videoEl.srcObject=null;return}this.stopTracks(e),this.stream===e&&(this.stream=null),this.videoEl.srcObject===e&&(this.videoEl.srcObject=null)}stopTracks(e){for(let t of e.getTracks())t.stop()}get isActive(){return this.stream!==null&&this.stream.active}get settings(){return this.stream?.getVideoTracks()[0]?.getSettings()??null}get videoElement(){return this.videoEl}};var re={hash21:`
+(()=>{function o({uniforms:e={},functions:t=[],body:r}){return`#version 300 es
+  precision highp float;
+  in vec2 vUv;
+  out vec4 fragColor;
+  uniform sampler2D uTexture;
+  uniform float uTime; // seconds since the renderer was created
+  uniform vec2 uCrop;
+  ${Object.entries(e).map(([e,t])=>`uniform ${t} ${e};`).join(`
+`)}
+  ${(e=>{let a=[],i=new Set,s=e=>{if(!a.includes(e)){var t,r=l[e];if(void 0===r)throw new Error(`Unknown helper function "${e}". Known: `+Object.keys(l).join(", "));if(i.has(e))throw new Error(`Helper function "${e}" depends on itself`);i.add(e);for(t of Object.keys(l))t!==e&&new RegExp(`\\b${t}\\b`).test(r)&&s(t);i.delete(e),a.push(e)}};return e.forEach(s),a})(t).map(e=>l[e]).join(`
+`)}
+
+  void main() {
+    vec4 color = texture(uTexture, vUv);
+    ${r}
+    fragColor = color;
+  }
+  `}function n(e,t,r){t=e.createShader(t);if(e.shaderSource(t,r),e.compileShader(t),e.getShaderParameter(t,e.COMPILE_STATUS))return t;throw r=e.getShaderInfoLog(t),e.deleteShader(t),new Error(`Shader compile failed:
+`+r)}async function a(e,i){var s,l,o,n,c,u=new Map;if(0!==i.length){let t=new Map,r=document.createElement("canvas"),a=null;for(var d of e){var h=i[Math.floor(Math.random()*i.length)];try{let e=t.get(h);e||(e=(s=await(a=>new Promise((e,t)=>{let r=new Image;r.onload=()=>e(r),r.onerror=()=>t(new Error("Could not load "+a)),r.src=a}))(h),c=n=o=l=void 0,(l=document.createElement("canvas")).width=f,l.height=f,o=Math.min(s.naturalWidth,s.naturalHeight),n=(s.naturalWidth-o)/2,c=(s.naturalHeight-o)/2,l.getContext("2d").drawImage(s,n,c,o,o,0,0,f,f),l),t.set(h,e)),a?a.setSource(e):a=new g(r,e),a.setFilter(d);for(var[m,p]of Object.entries(d.values??{}))a.setUniform(m,p);a.renderOnce(),u.set(d.id,r.toDataURL("image/jpeg",.85))}catch(e){console.warn(`Preview for "${d.id}" failed:`,e)}}r.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext()}return u}function c(){try{var e=localStorage.getItem(b);return e?JSON.parse(e):[]}catch{return[]}}function u(e){try{var t=JSON.stringify(e);return!(20971520<new Blob([t]).size)&&(localStorage.setItem(b,t),1)}catch{}}function e(e,t){try{var r=e.toDataURL("image/jpeg",.9);return a=r,i=t,50<=(s=c()).length&&s.splice(0,s.length-50+1),a={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),dataUrl:a,timestamp:Date.now(),filterId:i},s.push(a),u(s)?a:null}catch{}var a,i,s}function d(e,t){var r=(String(e.step).split(".")[1]??"").length;return""+t.toFixed(r)+(e.unit??"")}function r(e){var t=document.getElementById(e);if(t)return t;throw new Error(`Element #${e} not found`)}function h(e){return new Date(e).toLocaleString(void 0,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}var t,l,g,i,s,m,p,v,f,b,y,x,w,S;t=class{stream=null;requestId=0;videoEl;constructor(e){this.videoEl=e}async start(e){this.stop();let t=++this.requestId,r=null;try{(r=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:60},...e?{deviceId:{exact:e}}:{facingMode:"user"}},audio:!1}),t!==this.requestId)?this.stopTracks(r):(this.stream=r,this.videoEl.srcObject=r,await this.videoEl.play(),t!==this.requestId&&this.stopStream(r))}catch(e){if(t===this.requestId){if(this.stop(),e instanceof DOMException){if("NotAllowedError"===e.name||"PermissionDeniedError"===e.name)throw new Error("Camera permission denied");if("NotFoundError"===e.name||"DevicesNotFoundError"===e.name||"NotReadableError"===e.name)throw new Error("No camera found")}throw e}r&&this.stopTracks(r)}}stop(){this.requestId++,this.stopStream(this.stream)}stopStream(e){(!e||(this.stopTracks(e),this.stream===e&&(this.stream=null),this.videoEl.srcObject===e))&&(this.videoEl.srcObject=null)}stopTracks(e){for(var t of e.getTracks())t.stop()}get isActive(){return null!==this.stream&&this.stream.active}get settings(){return this.stream?.getVideoTracks()[0]?.getSettings()??null}get videoElement(){return this.videoEl}},g=class{constructor(e,t){this.canvas=e,this.source=t;t=e.getContext("webgl2",{preserveDrawingBuffer:!0});if(!t)throw new Error("WebGL2 is not supported");e=(this.gl=t).createBuffer();t.bindBuffer(t.ARRAY_BUFFER,e),t.bufferData(t.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),t.STATIC_DRAW),this.texture=t.createTexture(),t.bindTexture(t.TEXTURE_2D,this.texture),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MIN_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MAG_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_S,t.CLAMP_TO_EDGE),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_T,t.CLAMP_TO_EDGE)}canvas;source;gl;program=null;locations=new Map;types={};values=new Map;texture;frameId=0;running=!1;videoCallbackId=0;callbackVideo=null;presentedWindowStart=0;presentedWindowFrames=0;measuredSourceFps=0;lastDrawMs=0;get sourceFps(){return 1e3<performance.now()-this.lastDraw?0:this.measuredSourceFps}get drawMs(){return this.lastDrawMs}startTime=performance.now();aspect=null;measuredFps=0;frameCount=0;statsStart=performance.now();lastDraw=0;get fps(){return 1e3<performance.now()-this.lastDraw?0:this.measuredFps}setFilter(e){var t,r=this.gl,a=n(r,r.VERTEX_SHADER,`#version 300 es
+in vec2 aPos;
+uniform vec2 uCrop;
+out vec2 vUv;
+void main() {
+  // y is flipped so the top of the video is the top of the canvas
+  vec2 uv = vec2(aPos.x * 0.5 + 0.5, 0.5 - aPos.y * 0.5);
+  // uCrop < 1 zooms into the middle of the source (used for aspect ratios)
+  vUv = 0.5 + (uv - 0.5) * uCrop;
+  gl_Position = vec4(aPos, 0.0, 1.0);
+}
+`),i=n(r,r.FRAGMENT_SHADER,o(e)),s=r.createProgram();if(r.attachShader(s,a),r.attachShader(s,i),r.bindAttribLocation(s,0,"aPos"),r.linkProgram(s),r.deleteShader(a),r.deleteShader(i),!r.getProgramParameter(s,r.LINK_STATUS))throw new Error(`Program link failed:
+`+r.getProgramInfoLog(s));this.program&&r.deleteProgram(this.program),this.program=s,this.types=e.uniforms??{},this.locations.clear(),this.values.clear();for(t of Object.keys(this.types)){var l=r.getUniformLocation(s,t);l&&this.locations.set(t,l)}}setUniform(e,t){this.values.set(e,t)}setSource(e){this.source=e}renderOnce(){this.draw()}start(){if(!this.running){this.running=!0,this.draw();let i=this.source;if(i instanceof HTMLVideoElement&&"requestVideoFrameCallback"in i){this.callbackVideo=i;let a=(e,t)=>{var r;this.running&&(r=performance.now(),this.draw(),this.lastDrawMs=performance.now()-r,this.trackPresented(t.presentedFrames,r),this.videoCallbackId=i.requestVideoFrameCallback(a))};this.videoCallbackId=i.requestVideoFrameCallback(a)}else{let e=()=>{this.draw(),this.frameId=requestAnimationFrame(e)};this.frameId=requestAnimationFrame(e)}}}trackPresented(e,t){var r;0===this.presentedWindowStart?(this.presentedWindowStart=t,this.presentedWindowFrames=e):500<=(r=t-this.presentedWindowStart)&&(this.measuredSourceFps=1e3*(e-this.presentedWindowFrames)/r,this.presentedWindowStart=t,this.presentedWindowFrames=e)}stop(){this.running=!1,cancelAnimationFrame(this.frameId),this.callbackVideo?.cancelVideoFrameCallback(this.videoCallbackId),this.callbackVideo=null}sourceSize(){var e=this.source;return e instanceof HTMLVideoElement?2<=e.readyState?[e.videoWidth,e.videoHeight]:null:e instanceof HTMLImageElement?e.complete&&0<e.naturalWidth?[e.naturalWidth,e.naturalHeight]:null:[e.width,e.height]}draw(){var{gl:l,source:o,canvas:n,program:c}=this,u=this.sourceSize();if(c&&u){let[e,t]=u,r=e,a=t,i=1,s=1;this.aspect&&(this.aspect>e/t?(a=Math.round(e/this.aspect),s=a/t):(r=Math.round(t*this.aspect),i=r/e)),n.width===r&&n.height===a||(n.width=r,n.height=a),l.viewport(0,0,r,a),l.bindTexture(l.TEXTURE_2D,this.texture),l.texImage2D(l.TEXTURE_2D,0,l.RGBA,l.RGBA,l.UNSIGNED_BYTE,o),l.useProgram(c),l.uniform1i(l.getUniformLocation(c,"uTexture"),0),l.uniform2f(l.getUniformLocation(c,"uCrop"),i,s),l.uniform1f(l.getUniformLocation(c,"uTime"),(performance.now()-this.startTime)/1e3);for(var[d,h]of this.values)this.applyUniform(d,h);l.enableVertexAttribArray(0),l.vertexAttribPointer(0,2,l.FLOAT,!1,0,0),l.drawArrays(l.TRIANGLES,0,3);u=performance.now();this.lastDraw=u,this.frameCount++,500<=u-this.statsStart&&(this.measuredFps=1e3*this.frameCount/(u-this.statsStart),this.frameCount=0,this.statsStart=u)}}applyUniform(e,t){var r=this.gl,a=this.locations.get(e);if(a){var i="boolean"==typeof t?Number(t):t;switch(this.types[e]){case"float":r.uniform1f(a,i);break;case"int":case"bool":r.uniform1i(a,i);break;case"vec2":r.uniform2fv(a,i);break;case"vec3":r.uniform3fv(a,i);break;case"vec4":r.uniform4fv(a,i)}}}},s=class{constructor(e,t){this.video=e,this.canvas=t}video;canvas;renderer=null;active=null;running=!1;aspect=null;get fps(){return this.renderer?.fps??0}get sourceFps(){return this.renderer?.sourceFps??0}get drawMs(){return this.renderer?.drawMs??0}get currentFilter(){return this.active}setFilter(e){this.active=e;try{this.apply()}catch(e){throw this.active=null,this.apply(),e}}setUniform(e,t){this.renderer?.setUniform(e,t)}setAspect(e){this.aspect=e,this.renderer&&(this.renderer.aspect=e)}start(){if(!this.running){this.renderer??=new g(this.canvas,this.video),this.renderer.aspect=this.aspect;try{this.apply()}catch(e){console.error(e),this.active=null,this.apply()}this.renderer.start(),this.running=!0}}stop(){this.renderer?.stop(),this.running=!1}apply(){if(this.renderer){this.renderer.setFilter(this.active??i);for(var[e,t]of Object.entries(this.active?.values??{}))this.renderer.setUniform(e,t)}}},m=[{id:"edge-detect",name:"Edge Detect",description:"Sobel outlines",category:"analysis",functions:["luma"],uniforms:{uThickness:"float",uStrength:"float",uThreshold:"float",uKeepImage:"float",uEdgeColor:"vec3",uInvert:"bool"},values:{uThickness:1,uStrength:2,uThreshold:.2,uKeepImage:0,uEdgeColor:[1,1,1],uInvert:!(i={body:""})},controls:{uThickness:{type:"range",label:"Thickness",min:.5,max:4,step:.1,unit:"px"},uStrength:{type:"range",label:"Strength",min:.5,max:8,step:.1},uThreshold:{type:"range",label:"Threshold",min:0,max:1,step:.01},uKeepImage:{type:"range",label:"Keep image",min:0,max:1,step:.01},uEdgeColor:{type:"color",label:"Edge color"},uInvert:{type:"toggle",label:"Invert"}},body:`
+    vec2 t = uThickness / vec2(textureSize(uTexture, 0));
+
+    float tl = luma(texture(uTexture, vUv + vec2(-t.x, -t.y)).rgb);
+    float tc = luma(texture(uTexture, vUv + vec2( 0.0, -t.y)).rgb);
+    float tr = luma(texture(uTexture, vUv + vec2( t.x, -t.y)).rgb);
+    float ml = luma(texture(uTexture, vUv + vec2(-t.x,  0.0)).rgb);
+    float mr = luma(texture(uTexture, vUv + vec2( t.x,  0.0)).rgb);
+    float bl = luma(texture(uTexture, vUv + vec2(-t.x,  t.y)).rgb);
+    float bc = luma(texture(uTexture, vUv + vec2( 0.0,  t.y)).rgb);
+    float br = luma(texture(uTexture, vUv + vec2( t.x,  t.y)).rgb);
+
+    float gx = (tr + 2.0 * mr + br) - (tl + 2.0 * ml + bl);
+    float gy = (bl + 2.0 * bc + br) - (tl + 2.0 * tc + tr);
+    float magnitude = length(vec2(gx, gy)) * uStrength;
+    float edge = smoothstep(uThreshold, uThreshold + 0.15, magnitude);
+
+    vec3 base = color.rgb * uKeepImage;
+    vec3 result = mix(base, uEdgeColor, edge);
+    if (uInvert) result = 1.0 - result;
+    color.rgb = result;
+  `},{id:"pseudo-depth",name:"Pseudo Depth",description:"Depth map estimated from brightness and focus",category:"analysis",functions:["luma","turbo"],uniforms:{uSmooth:"float",uFocus:"float",uPosition:"float",uContrast:"float",uColormap:"bool",uInvert:"bool"},values:{uSmooth:3,uFocus:.35,uPosition:.2,uContrast:1.4,uColormap:!0,uInvert:!(l={hash21:`
 float hash21(vec2 p) {
   return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
 }`,luma:`
@@ -69,109 +120,75 @@ vec3 adjustSaturation(vec3 c, float amount) {
   vec3 hsv = rgbToHsv(c);
   hsv.y *= amount;
   return hsvToRgb(hsv);
-}`},v=re;function ie(o){let e=[],t=new Set,r=i=>{if(e.includes(i))return;let a=v[i];if(a===void 0)throw new Error(`Unknown helper function "${i}". Known: ${Object.keys(v).join(", ")}`);if(t.has(i))throw new Error(`Helper function "${i}" depends on itself`);t.add(i);for(let s of Object.keys(v))s!==i&&new RegExp(`\\b${s}\\b`).test(a)&&r(s);t.delete(i),e.push(i)};return o.forEach(r),e}function T({uniforms:o={},functions:e=[],body:t}){let r=Object.entries(o).map(([a,s])=>`uniform ${s} ${a};`).join(`
-`),i=ie(e).map(a=>v[a]).join(`
-`);return`#version 300 es
-  precision highp float;
-  in vec2 vUv;
-  out vec4 fragColor;
-  uniform sampler2D uTexture;
-  uniform float uTime; // seconds since the renderer was created
-  uniform vec2 uCrop;
-  ${r}
-  ${i}
+}`})},controls:{uSmooth:{type:"range",label:"Smoothing",min:1,max:12,step:.5,unit:"px"},uFocus:{type:"range",label:"Focus cue",min:0,max:1,step:.01},uPosition:{type:"range",label:"Bottom = near",min:0,max:1,step:.01},uContrast:{type:"range",label:"Contrast",min:.5,max:3,step:.05},uColormap:{type:"toggle",label:"Color map"},uInvert:{type:"toggle",label:"Invert"}},body:`
+    vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
+    vec2 stride = texel * uSmooth;
 
-  void main() {
-    vec4 color = texture(uTexture, vUv);
-    ${t}
-    fragColor = color;
+    // 3x3 neighbourhood brightness
+    float l[9];
+    float mean = 0.0;
+    for (int i = 0; i < 9; i++) {
+      vec2 o = vec2(float(i % 3 - 1), float(i / 3 - 1)) * stride;
+      l[i] = luma(texture(uTexture, vUv + o).rgb);
+      mean += l[i];
+    }
+    mean /= 9.0;
+
+    // focus: how much the neighbourhood varies (sharp = high)
+    float detail = 0.0;
+    for (int i = 0; i < 9; i++) detail += abs(l[i] - mean);
+    detail = clamp(detail / 9.0 * 12.0, 0.0, 1.0);
+
+    vec2 screenUv = (vUv - 0.5) / uCrop + 0.5;      // 0 at the top of the visible frame
+
+    float depth = mix(mean, detail, uFocus);
+    depth = mix(depth, screenUv.y, uPosition);
+    depth = clamp((depth - 0.5) * uContrast + 0.5, 0.0, 1.0);
+    if (uInvert) depth = 1.0 - depth;
+
+    color.rgb = uColormap ? turbo(depth) : vec3(depth);
+  `},{id:"buckshot",name:"Buckshot",description:"Buckshot roulette filter.",category:"stylize",functions:["bayer4x4"],uniforms:{uExposure:"float",uContrast:"float",uSaturation:"float",uPixelate:"bool",uPixelSize:"float",uPosterize:"bool",uLevels:"float",uDither:"float",uChroma:"float",uVignette:"float",uGrain:"float",uTint:"vec3",uTintStrength:"float"},values:{uExposure:1,uContrast:1.05,uSaturation:.9,uPixelate:!0,uPixelSize:3,uPosterize:!0,uLevels:16,uDither:.35,uChroma:.07,uVignette:1,uGrain:.2,uTint:[.95,1.03,.9],uTintStrength:.15},controls:{uExposure:{type:"range",label:"Exposure",min:.5,max:2,step:.01},uContrast:{type:"range",label:"Contrast",min:.5,max:2,step:.01},uSaturation:{type:"range",label:"Saturation",min:0,max:2,step:.01},uPixelate:{type:"toggle",label:"Pixelate"},uPixelSize:{type:"range",label:"Pixel size",min:.5,max:6,step:.1,unit:"px"},uPosterize:{type:"toggle",label:"Posterize"},uLevels:{type:"range",label:"Color levels",min:2,max:16,step:1},uDither:{type:"range",label:"Dither",min:0,max:1,step:.01},uChroma:{type:"range",label:"Aberration",min:0,max:2,step:.01},uVignette:{type:"range",label:"Vignette",min:0,max:2,step:.01},uGrain:{type:"range",label:"Grain",min:0,max:1,step:.01},uTint:{type:"color",label:"Tint"},uTintStrength:{type:"range",label:"Tint strength",min:0,max:1,step:.01}},body:`
+  vec2 px = 1.0 / vec2(textureSize(uTexture, 0));
+  vec2 uv = vUv;
+
+  if (uPixelate) {
+    vec2 cell = px * uPixelSize;
+    uv = floor(uv / cell) * cell + cell * 0.5;
   }
-  `}var ae=`#version 300 es
-in vec2 aPos;
-uniform vec2 uCrop;
-out vec2 vUv;
-void main() {
-  // y is flipped so the top of the video is the top of the canvas
-  vec2 uv = vec2(aPos.x * 0.5 + 0.5, 0.5 - aPos.y * 0.5);
-  // uCrop < 1 zooms into the middle of the source (used for aspect ratios)
-  vUv = 0.5 + (uv - 0.5) * uCrop;
-  gl_Position = vec4(aPos, 0.0, 1.0);
-}
-`;function k(o,e,t){let r=o.createShader(e);if(o.shaderSource(r,t),o.compileShader(r),!o.getShaderParameter(r,o.COMPILE_STATUS)){let i=o.getShaderInfoLog(r);throw o.deleteShader(r),new Error(`Shader compile failed:
-${i}`)}return r}var f=class{constructor(e,t){this.canvas=e;this.source=t;let r=e.getContext("webgl2",{preserveDrawingBuffer:!0});if(!r)throw new Error("WebGL2 is not supported");this.gl=r;let i=r.createBuffer();r.bindBuffer(r.ARRAY_BUFFER,i),r.bufferData(r.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),r.STATIC_DRAW),this.texture=r.createTexture(),r.bindTexture(r.TEXTURE_2D,this.texture),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MIN_FILTER,r.LINEAR),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MAG_FILTER,r.LINEAR),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_WRAP_S,r.CLAMP_TO_EDGE),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_WRAP_T,r.CLAMP_TO_EDGE)}canvas;source;gl;program=null;locations=new Map;types={};values=new Map;texture;frameId=0;running=!1;videoCallbackId=0;callbackVideo=null;presentedWindowStart=0;presentedWindowFrames=0;measuredSourceFps=0;lastDrawMs=0;get sourceFps(){return performance.now()-this.lastDraw>1e3?0:this.measuredSourceFps}get drawMs(){return this.lastDrawMs}startTime=performance.now();aspect=null;measuredFps=0;frameCount=0;statsStart=performance.now();lastDraw=0;get fps(){return performance.now()-this.lastDraw>1e3?0:this.measuredFps}setFilter(e){let t=this.gl,r=k(t,t.VERTEX_SHADER,ae),i=k(t,t.FRAGMENT_SHADER,T(e)),a=t.createProgram();if(t.attachShader(a,r),t.attachShader(a,i),t.bindAttribLocation(a,0,"aPos"),t.linkProgram(a),t.deleteShader(r),t.deleteShader(i),!t.getProgramParameter(a,t.LINK_STATUS))throw new Error(`Program link failed:
-${t.getProgramInfoLog(a)}`);this.program&&t.deleteProgram(this.program),this.program=a,this.types=e.uniforms??{},this.locations.clear(),this.values.clear();for(let s of Object.keys(this.types)){let n=t.getUniformLocation(a,s);n&&this.locations.set(s,n)}}setUniform(e,t){this.values.set(e,t)}setSource(e){this.source=e}renderOnce(){this.draw()}start(){if(this.running)return;this.running=!0,this.draw();let e=this.source;if(e instanceof HTMLVideoElement&&"requestVideoFrameCallback"in e){this.callbackVideo=e;let t=(r,i)=>{if(!this.running)return;let a=performance.now();this.draw(),this.lastDrawMs=performance.now()-a,this.trackPresented(i.presentedFrames,a),this.videoCallbackId=e.requestVideoFrameCallback(t)};this.videoCallbackId=e.requestVideoFrameCallback(t)}else{let t=()=>{this.draw(),this.frameId=requestAnimationFrame(t)};this.frameId=requestAnimationFrame(t)}}trackPresented(e,t){if(this.presentedWindowStart===0){this.presentedWindowStart=t,this.presentedWindowFrames=e;return}let r=t-this.presentedWindowStart;r>=500&&(this.measuredSourceFps=(e-this.presentedWindowFrames)*1e3/r,this.presentedWindowStart=t,this.presentedWindowFrames=e)}stop(){this.running=!1,cancelAnimationFrame(this.frameId),this.callbackVideo?.cancelVideoFrameCallback(this.videoCallbackId),this.callbackVideo=null}sourceSize(){let e=this.source;return e instanceof HTMLVideoElement?e.readyState>=2?[e.videoWidth,e.videoHeight]:null:e instanceof HTMLImageElement?e.complete&&e.naturalWidth>0?[e.naturalWidth,e.naturalHeight]:null:[e.width,e.height]}draw(){let{gl:e,source:t,canvas:r,program:i}=this,a=this.sourceSize();if(!i||!a)return;let[s,n]=a,l=s,c=n,d=1,m=1;this.aspect&&(this.aspect>s/n?(c=Math.round(s/this.aspect),m=c/n):(l=Math.round(n*this.aspect),d=l/s)),(r.width!==l||r.height!==c)&&(r.width=l,r.height=c),e.viewport(0,0,l,c),e.bindTexture(e.TEXTURE_2D,this.texture),e.texImage2D(e.TEXTURE_2D,0,e.RGBA,e.RGBA,e.UNSIGNED_BYTE,t),e.useProgram(i),e.uniform1i(e.getUniformLocation(i,"uTexture"),0),e.uniform2f(e.getUniformLocation(i,"uCrop"),d,m),e.uniform1f(e.getUniformLocation(i,"uTime"),(performance.now()-this.startTime)/1e3);for(let[ee,te]of this.values)this.applyUniform(ee,te);e.enableVertexAttribArray(0),e.vertexAttribPointer(0,2,e.FLOAT,!1,0,0),e.drawArrays(e.TRIANGLES,0,3);let h=performance.now();this.lastDraw=h,this.frameCount++,h-this.statsStart>=500&&(this.measuredFps=this.frameCount*1e3/(h-this.statsStart),this.frameCount=0,this.statsStart=h)}applyUniform(e,t){let r=this.gl,i=this.locations.get(e);if(!i)return;let a=typeof t=="boolean"?Number(t):t;switch(this.types[e]){case"float":r.uniform1f(i,a);break;case"int":case"bool":r.uniform1i(i,a);break;case"vec2":r.uniform2fv(i,a);break;case"vec3":r.uniform3fv(i,a);break;case"vec4":r.uniform4fv(i,a);break}}};var se={body:""},y=class{constructor(e,t){this.video=e;this.canvas=t}video;canvas;renderer=null;active=null;running=!1;aspect=null;get fps(){return this.renderer?.fps??0}get sourceFps(){return this.renderer?.sourceFps??0}get drawMs(){return this.renderer?.drawMs??0}get currentFilter(){return this.active}setFilter(e){this.active=e;try{this.apply()}catch(t){throw this.active=null,this.apply(),t}}setUniform(e,t){this.renderer?.setUniform(e,t)}setAspect(e){this.aspect=e,this.renderer&&(this.renderer.aspect=e)}start(){if(!this.running){this.renderer??=new f(this.canvas,this.video),this.renderer.aspect=this.aspect;try{this.apply()}catch(e){console.error(e),this.active=null,this.apply()}this.renderer.start(),this.running=!0}}stop(){this.renderer?.stop(),this.running=!1}apply(){if(this.renderer){this.renderer.setFilter(this.active??se);for(let[e,t]of Object.entries(this.active?.values??{}))this.renderer.setUniform(e,t)}}};var R={id:"invert",name:"Invert",description:"Flips every color",category:"color",body:`
-      color.rgb = 1.0 - color.rgb;
-    `};var M={id:"sepia",name:"Sepia",description:"Old photo tone",category:"color",body:`
-    vec3 tone = vec3(
-      dot(color.rgb, vec3(0.393, 0.769, 0.189)),
-      dot(color.rgb, vec3(0.349, 0.686, 0.168)),
-      dot(color.rgb, vec3(0.272, 0.534, 0.131))
-    );
-    color.rgb = clamp(tone, 0.0, 1.0);
-  `};var D={id:"data-mosh",name:"Data Mosh",description:"Broken video blocks",category:"noise",uniforms:{uBlockSize:"float",uAmount:"float",uSmear:"float",uSpeed:"float"},values:{uBlockSize:32,uAmount:.3,uSmear:.5,uSpeed:6},controls:{uBlockSize:{type:"range",label:"Block size",min:8,max:96,step:1,unit:"px"},uAmount:{type:"range",label:"Amount",min:0,max:1,step:.01},uSmear:{type:"range",label:"Smear",min:0,max:1,step:.01},uSpeed:{type:"range",label:"Speed",min:0,max:20,step:.5,unit:"/s"}},body:`
-      vec2 size = vec2(textureSize(uTexture, 0));
-      vec2 block = uBlockSize / size;                 
-      vec2 cell = floor(vUv / block);                
-      float tick = floor(uTime * uSpeed);             
-  
-      vec2 seed = cell + tick * 1.7;
-      float r1 = fract(sin(dot(seed, vec2(127.1, 311.7))) * 43758.5453);
-      float r2 = fract(sin(dot(seed, vec2(269.5, 183.3))) * 43758.5453);
-      float r3 = fract(sin(dot(seed, vec2(419.2, 371.9))) * 43758.5453);
-  
-      float hit = step(r1, uAmount);                 
-      vec2 mv = (vec2(r2, r3) - 0.5) * block * 4.0;  
-      vec2 fine = block * 0.25;
-      vec2 coarse = (floor(vUv / fine) + 0.5) * fine; 
-      vec2 uv = mix(vUv, coarse, hit) + mv * hit;
-  
-      float drag = hit * uSmear * 24.0 / size.x;
-      vec4 sum = vec4(0.0);
-      for (int i = 0; i < 8; i++) {
-        sum += texture(uTexture, uv - vec2(float(i) * drag, 0.0));
-      }
-      color = sum / 8.0;
-    `};var A={id:"film-grain",name:"Film Grain",description:"Animated noise",category:"noise",uniforms:{uAmount:"float",uSize:"float"},values:{uAmount:.25,uSize:1.5},controls:{uAmount:{type:"range",label:"Amount",min:0,max:1,step:.01},uSize:{type:"range",label:"Grain size",min:1,max:6,step:.1,unit:"px"}},body:`
-  vec2 texSize = vec2(textureSize(uTexture, 0));
-  float grainSize = max(uSize, 1.0);
-  vec2 cell = floor(vUv * texSize / grainSize);
 
-  // Step time at ~24 fps and wrap to prevent large-value precision artifacts
-  float frame = mod(floor(uTime * 24.0), 1024.0);
-  vec3 p3 = fract(vec3(cell.xy, frame) * 0.1031);
-  p3 += dot(p3, p3.yzx + 33.33);
-  float h = fract((p3.x + p3.y) * p3.z);
+  vec2 dir = uv - vec2(0.5);
+  float dist = length(dir / uCrop);   
+  float ca = uChroma * dist * dist;
 
-  float noise = (h - 0.5) * 2.0;
-  color.rgb += noise * uAmount * 0.5;
-`};var P={id:"directional-blur",name:"Directional Blur",description:"Streaks in one direction",category:"blur",uniforms:{uLength:"float",uAngle:"float"},values:{uLength:30,uAngle:0},controls:{uLength:{type:"range",label:"Length",min:0,max:120,step:1,unit:"px"},uAngle:{type:"range",label:"Angle",min:0,max:180,step:1,unit:"\xB0"}},body:`
-    vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
-    float a = radians(uAngle);
-    vec2 line = vec2(cos(a), sin(a)) * texel * uLength;
-    vec4 sum = vec4(0.0);
-    for (int i = 0; i < 32; i++) {
-      float t = float(i) / 31.0 - 0.5;
-      sum += texture(uTexture, vUv + line * t);
-    }
-    color = sum / 32.0;
-  `};var I={id:"gaussian-blur",name:"Gaussian Blur",description:"Soft, even blur",category:"blur",uniforms:{uRadius:"float"},values:{uRadius:8},controls:{uRadius:{type:"range",label:"Radius",min:0,max:40,step:.5,unit:"px"}},body:`
-    vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
-    vec2 stride = texel * uRadius / 4.0;
-    vec4 sum = vec4(0.0);
-    float total = 0.0;
-    for (int x = -4; x <= 4; x++) {
-      for (int y = -4; y <= 4; y++) {
-        float w = exp(-float(x * x + y * y) / 8.0);
-        sum += texture(uTexture, vUv + vec2(x, y) * stride) * w;
-        total += w;
-      }
-    }
-    color = sum / total;
-  `};var U={id:"duotone",name:"Duotone",description:"Two color gradient map",category:"color",uniforms:{uShadow:"vec3",uHighlight:"vec3",uMix:"float"},values:{uShadow:[.1,.05,.3],uHighlight:[1,.6,.3],uMix:1},controls:{uShadow:{type:"color",label:"Shadows"},uHighlight:{type:"color",label:"Highlights"},uMix:{type:"range",label:"Strength",min:0,max:1,step:.01}},body:`
-    float lum = dot(color.rgb, vec3(0.299, 0.587, 0.114));
-    vec3 mapped = mix(uShadow, uHighlight, lum);
-    color.rgb = mix(color.rgb, mapped, uMix);
-  `};var H={id:"kuwahara",name:"Kuwahara",description:"Painterly oil paint look",category:"stylize",uniforms:{uRadius:"int",uOffset:"vec3"},values:{uRadius:4,uOffset:[0,0,0]},controls:{uRadius:{type:"range",label:"Radius",min:1,max:16,step:1,unit:"px"}},body:`
+  vec3 col;
+  col.r = texture(uTexture, uv + dir * ca).r;
+  col.g = texture(uTexture, uv).g;
+  col.b = texture(uTexture, uv - dir * ca).b;
+
+  col *= uExposure;
+  col = mix(col, col * uTint, uTintStrength);
+
+  if (uPosterize) {
+    float threshold = bayer4x4(floor(uv / px));
+    vec3 q = floor(col * uLevels + threshold * uDither);
+    col = q / (uLevels - 1.0);
+  }
+
+  col = (col - 0.5) * uContrast + 0.5;
+  float peak = max(col.r, max(col.g, col.b));
+  col = peak <= 1e-5
+    ? vec3(peak)
+    : vec3(peak) - (vec3(peak) - col) * uSaturation;
+  col = clamp(col, 0.0, 1.0);
+
+  float vignette = smoothstep(0.5, 0.9, dist) * uVignette;
+  col *= clamp(1.0 - vignette, 0.0, 1.0);
+
+  float n = fract(sin(dot(floor(uv / px), vec2(12.9898, 78.233)) + uTime * 37.0) * 43758.5453);
+  col += (n - 0.5) * (px.x + px.y) * 2.0 * uGrain;
+
+  color = vec4(clamp(col, 0.0, 1.0), 1.0);
+`},{id:"kuwahara",name:"Kuwahara",description:"Painterly oil paint look",category:"stylize",uniforms:{uRadius:"int",uOffset:"vec3"},values:{uRadius:4,uOffset:[0,0,0]},controls:{uRadius:{type:"range",label:"Radius",min:1,max:16,step:1,unit:"px"}},body:`
     vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
 
     vec3 m0 = uOffset; vec3 m1 = uOffset; vec3 m2 = uOffset; vec3 m3 = uOffset;
@@ -213,48 +230,39 @@ ${t.getProgramInfoLog(a)}`);this.program&&t.deleteProgram(this.program),this.pro
     if (sigma3 < minSigma2) { minSigma2 = sigma3; best = m3; }
 
     color = vec4(best, 1.0);
-  `};var B={id:"buckshot",name:"Buckshot",description:"Buckshot roulette filter.",category:"stylize",functions:["bayer4x4"],uniforms:{uExposure:"float",uContrast:"float",uSaturation:"float",uPixelate:"bool",uPixelSize:"float",uPosterize:"bool",uLevels:"float",uDither:"float",uChroma:"float",uVignette:"float",uGrain:"float",uTint:"vec3",uTintStrength:"float"},values:{uExposure:1,uContrast:1.05,uSaturation:.9,uPixelate:!0,uPixelSize:3,uPosterize:!0,uLevels:16,uDither:.35,uChroma:.07,uVignette:1,uGrain:.2,uTint:[.95,1.03,.9],uTintStrength:.15},controls:{uExposure:{type:"range",label:"Exposure",min:.5,max:2,step:.01},uContrast:{type:"range",label:"Contrast",min:.5,max:2,step:.01},uSaturation:{type:"range",label:"Saturation",min:0,max:2,step:.01},uPixelate:{type:"toggle",label:"Pixelate"},uPixelSize:{type:"range",label:"Pixel size",min:.5,max:6,step:.1,unit:"px"},uPosterize:{type:"toggle",label:"Posterize"},uLevels:{type:"range",label:"Color levels",min:2,max:16,step:1},uDither:{type:"range",label:"Dither",min:0,max:1,step:.01},uChroma:{type:"range",label:"Aberration",min:0,max:2,step:.01},uVignette:{type:"range",label:"Vignette",min:0,max:2,step:.01},uGrain:{type:"range",label:"Grain",min:0,max:1,step:.01},uTint:{type:"color",label:"Tint"},uTintStrength:{type:"range",label:"Tint strength",min:0,max:1,step:.01}},body:`
-  vec2 px = 1.0 / vec2(textureSize(uTexture, 0));
-  vec2 uv = vUv;
+  `},{id:"oil-painting",name:"Oil Painting",description:"Blotchy brush strokes",category:"stylize",functions:["luma"],uniforms:{uRadius:"int",uLevels:"int"},values:{uRadius:4,uLevels:14},controls:{uRadius:{type:"range",label:"Brush size",min:1,max:8,step:1,unit:"px"},uLevels:{type:"range",label:"Detail levels",min:4,max:24,step:1}},body:`
+    vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
+    float levels = float(uLevels);
 
-  if (uPixelate) {
-    vec2 cell = px * uPixelSize;
-    uv = floor(uv / cell) * cell + cell * 0.5;
-  }
+    float count[24];
+    vec3 sum[24];
+    for (int i = 0; i < 24; i++) {
+      count[i] = 0.0;
+      sum[i] = vec3(0.0);
+    }
 
-  vec2 dir = uv - vec2(0.5);
-  float dist = length(dir / uCrop);   
-  float ca = uChroma * dist * dist;
+    for (int dy = -uRadius; dy <= uRadius; dy++) {
+      for (int dx = -uRadius; dx <= uRadius; dx++) {
+        if (dx * dx + dy * dy > uRadius * uRadius) continue; // round brush
 
-  vec3 col;
-  col.r = texture(uTexture, uv + dir * ca).r;
-  col.g = texture(uTexture, uv).g;
-  col.b = texture(uTexture, uv - dir * ca).b;
+        vec3 c = texture(uTexture, vUv + vec2(float(dx), float(dy)) * texel).rgb;
+        int bin = int(min(luma(c) * levels, levels - 1.0));
+        count[bin] += 1.0;
+        sum[bin] += c;
+      }
+    }
 
-  col *= uExposure;
-  col = mix(col, col * uTint, uTintStrength);
-
-  if (uPosterize) {
-    float threshold = bayer4x4(floor(uv / px));
-    vec3 q = floor(col * uLevels + threshold * uDither);
-    col = q / (uLevels - 1.0);
-  }
-
-  col = (col - 0.5) * uContrast + 0.5;
-  float peak = max(col.r, max(col.g, col.b));
-  col = peak <= 1e-5
-    ? vec3(peak)
-    : vec3(peak) - (vec3(peak) - col) * uSaturation;
-  col = clamp(col, 0.0, 1.0);
-
-  float vignette = smoothstep(0.5, 0.9, dist) * uVignette;
-  col *= clamp(1.0 - vignette, 0.0, 1.0);
-
-  float n = fract(sin(dot(floor(uv / px), vec2(12.9898, 78.233)) + uTime * 37.0) * 43758.5453);
-  col += (n - 0.5) * (px.x + px.y) * 2.0 * uGrain;
-
-  color = vec4(clamp(col, 0.0, 1.0), 1.0);
-`};var z={id:"psx-horror",name:"PSX Horror",description:"Low-res dithered dark vignette",category:"stylize",functions:["hash21","bayer4x4"],uniforms:{uPixelRes:"float",uColorSteps:"int",uNoise:"float",uDither:"bool",uDitherStrength:"float",uGlow:"bool",uGlowStrength:"float",uGlowSpread:"float",uVintage:"bool",uVintageStrength:"float"},values:{uPixelRes:240,uColorSteps:16,uNoise:.1,uDither:!0,uDitherStrength:.3,uGlow:!0,uGlowStrength:.4,uGlowSpread:.005,uVintage:!0,uVintageStrength:.8},controls:{uPixelRes:{type:"range",label:"Resolution",min:64,max:512,step:1,unit:"px"},uColorSteps:{type:"range",label:"Color steps",min:2,max:64,step:1},uNoise:{type:"range",label:"Noise",min:0,max:1,step:.01},uDither:{type:"toggle",label:"Dither"},uDitherStrength:{type:"range",label:"Dither strength",min:0,max:1,step:.01},uGlow:{type:"toggle",label:"Glow"},uGlowStrength:{type:"range",label:"Glow strength",min:0,max:1,step:.01},uGlowSpread:{type:"range",label:"Glow spread",min:.001,max:.01,step:5e-4},uVintage:{type:"toggle",label:"Dark edges"},uVintageStrength:{type:"range",label:"Edge strength",min:0,max:1,step:.01}},body:`
+    // paint with the busiest brightness group
+    float bestCount = 0.0;
+    vec3 painted = color.rgb;
+    for (int i = 0; i < 24; i++) {
+      if (count[i] > bestCount) {
+        bestCount = count[i];
+        painted = sum[i] / count[i];
+      }
+    }
+    color.rgb = painted;
+  `},{id:"psx-horror",name:"PSX Horror",description:"Low-res dithered dark vignette",category:"stylize",functions:["hash21","bayer4x4"],uniforms:{uPixelRes:"float",uColorSteps:"int",uNoise:"float",uDither:"bool",uDitherStrength:"float",uGlow:"bool",uGlowStrength:"float",uGlowSpread:"float",uVintage:"bool",uVintageStrength:"float"},values:{uPixelRes:240,uColorSteps:16,uNoise:.1,uDither:!0,uDitherStrength:.3,uGlow:!0,uGlowStrength:.4,uGlowSpread:.005,uVintage:!0,uVintageStrength:.8},controls:{uPixelRes:{type:"range",label:"Resolution",min:64,max:512,step:1,unit:"px"},uColorSteps:{type:"range",label:"Color steps",min:2,max:64,step:1},uNoise:{type:"range",label:"Noise",min:0,max:1,step:.01},uDither:{type:"toggle",label:"Dither"},uDitherStrength:{type:"range",label:"Dither strength",min:0,max:1,step:.01},uGlow:{type:"toggle",label:"Glow"},uGlowStrength:{type:"range",label:"Glow strength",min:0,max:1,step:.01},uGlowSpread:{type:"range",label:"Glow spread",min:.001,max:.01,step:5e-4},uVintage:{type:"toggle",label:"Dark edges"},uVintageStrength:{type:"range",label:"Edge strength",min:0,max:1,step:.01}},body:`
       vec2 uv = (vUv - 0.5) / uCrop + 0.5;
   
       vec2 snapped = floor(uv * uPixelRes) / uPixelRes;
@@ -288,7 +296,66 @@ ${t.getProgramInfoLog(a)}`);this.program&&t.deleteProgram(this.program),this.pro
       }
   
       color.rgb = clamp(c, 0.0, 1.0);
-    `};var G={id:"jpeg-artifacts",name:"JPEG Artifacts",description:"Compression blocks and ringing",category:"noise",functions:["dct8","rgbToYcbcr","ycbcrToRgb"],uniforms:{uQuality:"int",uBlockSize:"int"},values:{uQuality:8,uBlockSize:8},controls:{uQuality:{type:"range",label:"Quality",min:1,max:100,step:1},uBlockSize:{type:"range",label:"Block size",min:2,max:64,step:2,unit:"px"}},body:`
+    `},{id:"invert",name:"Invert",description:"Flips every color",category:"color",body:`
+      color.rgb = 1.0 - color.rgb;
+    `},{id:"threshold",name:"Threshold",description:"Black and white",category:"color",uniforms:{threshold:"float",noise:"float",invert:"bool"},values:{threshold:.5,noise:0,invert:!1},controls:{threshold:{type:"range",label:"Threshold",min:0,max:1,step:.01},noise:{type:"range",label:"Noise",min:0,max:1,step:.01},invert:{type:"toggle",label:"Invert"}},body:`
+      vec2 px = 1.0 / vec2(textureSize(uTexture, 0));
+      float lum = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
+      float frame = mod(floor(uTime * 24.0), 1024.0);
+      float n = fract(sin(dot(floor(vUv / px), vec2(123.9898, 78.233)) + frame * 37.0) * 143758.5453);
+      n *= n;
+      lum += (n * 2.0 - 1.0) * noise;
+      int val = lum <= threshold ? 0 : 1;
+      if(invert) val = 1 - val;
+      color.rgb = vec3(val);
+    `},{id:"sepia",name:"Sepia",description:"Old photo tone",category:"color",body:`
+    vec3 tone = vec3(
+      dot(color.rgb, vec3(0.393, 0.769, 0.189)),
+      dot(color.rgb, vec3(0.349, 0.686, 0.168)),
+      dot(color.rgb, vec3(0.272, 0.534, 0.131))
+    );
+    color.rgb = clamp(tone, 0.0, 1.0);
+  `},{id:"duotone",name:"Duotone",description:"Two color gradient map",category:"color",uniforms:{uShadow:"vec3",uHighlight:"vec3",uMix:"float"},values:{uShadow:[.1,.05,.3],uHighlight:[1,.6,.3],uMix:1},controls:{uShadow:{type:"color",label:"Shadows"},uHighlight:{type:"color",label:"Highlights"},uMix:{type:"range",label:"Strength",min:0,max:1,step:.01}},body:`
+    float lum = dot(color.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 mapped = mix(uShadow, uHighlight, lum);
+    color.rgb = mix(color.rgb, mapped, uMix);
+  `},{id:"data-mosh",name:"Data Mosh",description:"Broken video blocks",category:"noise",uniforms:{uBlockSize:"float",uAmount:"float",uSmear:"float",uSpeed:"float"},values:{uBlockSize:32,uAmount:.3,uSmear:.5,uSpeed:6},controls:{uBlockSize:{type:"range",label:"Block size",min:8,max:96,step:1,unit:"px"},uAmount:{type:"range",label:"Amount",min:0,max:1,step:.01},uSmear:{type:"range",label:"Smear",min:0,max:1,step:.01},uSpeed:{type:"range",label:"Speed",min:0,max:20,step:.5,unit:"/s"}},body:`
+      vec2 size = vec2(textureSize(uTexture, 0));
+      vec2 block = uBlockSize / size;                 
+      vec2 cell = floor(vUv / block);                
+      float tick = floor(uTime * uSpeed);             
+  
+      vec2 seed = cell + tick * 1.7;
+      float r1 = fract(sin(dot(seed, vec2(127.1, 311.7))) * 43758.5453);
+      float r2 = fract(sin(dot(seed, vec2(269.5, 183.3))) * 43758.5453);
+      float r3 = fract(sin(dot(seed, vec2(419.2, 371.9))) * 43758.5453);
+  
+      float hit = step(r1, uAmount);                 
+      vec2 mv = (vec2(r2, r3) - 0.5) * block * 4.0;  
+      vec2 fine = block * 0.25;
+      vec2 coarse = (floor(vUv / fine) + 0.5) * fine; 
+      vec2 uv = mix(vUv, coarse, hit) + mv * hit;
+  
+      float drag = hit * uSmear * 24.0 / size.x;
+      vec4 sum = vec4(0.0);
+      for (int i = 0; i < 8; i++) {
+        sum += texture(uTexture, uv - vec2(float(i) * drag, 0.0));
+      }
+      color = sum / 8.0;
+    `},{id:"film-grain",name:"Film Grain",description:"Animated noise",category:"noise",uniforms:{uAmount:"float",uSize:"float"},values:{uAmount:.25,uSize:1.5},controls:{uAmount:{type:"range",label:"Amount",min:0,max:1,step:.01},uSize:{type:"range",label:"Grain size",min:1,max:6,step:.1,unit:"px"}},body:`
+  vec2 texSize = vec2(textureSize(uTexture, 0));
+  float grainSize = max(uSize, 1.0);
+  vec2 cell = floor(vUv * texSize / grainSize);
+
+  // Step time at ~24 fps and wrap to prevent large-value precision artifacts
+  float frame = mod(floor(uTime * 24.0), 1024.0);
+  vec3 p3 = fract(vec3(cell.xy, frame) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  float h = fract((p3.x + p3.y) * p3.z);
+
+  float noise = (h - 0.5) * 2.0;
+  color.rgb += noise * uAmount * 0.5;
+`},{id:"jpeg-artifacts",name:"JPEG Artifacts",description:"Compression blocks and ringing",category:"noise",functions:["dct8","rgbToYcbcr","ycbcrToRgb"],uniforms:{uQuality:"int",uBlockSize:"int"},values:{uQuality:8,uBlockSize:8},controls:{uQuality:{type:"range",label:"Quality",min:1,max:100,step:1},uBlockSize:{type:"range",label:"Block size",min:2,max:64,step:2,unit:"px"}},body:`
       vec2 viewSize = round(vec2(textureSize(uTexture, 0)) * uCrop);
       vec2 screenUv = (vUv - 0.5) / uCrop + 0.5;
       ivec2 pixel = ivec2(floor(screenUv * viewSize));
@@ -331,98 +398,32 @@ ${t.getProgramInfoLog(a)}`);this.program&&t.deleteProgram(this.program),this.pro
       }
   
       color = vec4(clamp(ycbcrToRgb(result), 0.0, 1.0), 1.0);
-    `};var V={id:"threshold",name:"Threshold",description:"Black and white",category:"color",uniforms:{threshold:"float",noise:"float"},values:{threshold:.5,noise:0},controls:{threshold:{type:"range",label:"Threshold",min:0,max:1,step:.01},noise:{type:"range",label:"Noise",min:0,max:1,step:.01}},body:`
-      vec2 px = 1.0 / vec2(textureSize(uTexture, 0));
-      float lum = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
-      float frame = mod(floor(uTime * 24.0), 1024.0);
-      float n = fract(sin(dot(floor(vUv / px), vec2(123.9898, 78.233)) + frame * 37.0) * 143758.5453);
-      n *= n;
-      lum += (n * 2.0 - 1.0) * noise;
-      int val = lum <= threshold ? 0 : 1;
-      color.rgb = vec3(val);
-    `};var N={id:"oil-painting",name:"Oil Painting",description:"Blotchy brush strokes",category:"stylize",functions:["luma"],uniforms:{uRadius:"int",uLevels:"int"},values:{uRadius:4,uLevels:14},controls:{uRadius:{type:"range",label:"Brush size",min:1,max:8,step:1,unit:"px"},uLevels:{type:"range",label:"Detail levels",min:4,max:24,step:1}},body:`
+    `},{id:"directional-blur",name:"Directional Blur",description:"Streaks in one direction",category:"blur",uniforms:{uLength:"float",uAngle:"float"},values:{uLength:30,uAngle:0},controls:{uLength:{type:"range",label:"Length",min:0,max:120,step:1,unit:"px"},uAngle:{type:"range",label:"Angle",min:0,max:180,step:1,unit:"°"}},body:`
     vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
-    float levels = float(uLevels);
-
-    float count[24];
-    vec3 sum[24];
-    for (int i = 0; i < 24; i++) {
-      count[i] = 0.0;
-      sum[i] = vec3(0.0);
+    float a = radians(uAngle);
+    vec2 line = vec2(cos(a), sin(a)) * texel * uLength;
+    vec4 sum = vec4(0.0);
+    for (int i = 0; i < 32; i++) {
+      float t = float(i) / 31.0 - 0.5;
+      sum += texture(uTexture, vUv + line * t);
     }
-
-    for (int dy = -uRadius; dy <= uRadius; dy++) {
-      for (int dx = -uRadius; dx <= uRadius; dx++) {
-        if (dx * dx + dy * dy > uRadius * uRadius) continue; // round brush
-
-        vec3 c = texture(uTexture, vUv + vec2(float(dx), float(dy)) * texel).rgb;
-        int bin = int(min(luma(c) * levels, levels - 1.0));
-        count[bin] += 1.0;
-        sum[bin] += c;
+    color = sum / 32.0;
+  `},{id:"gaussian-blur",name:"Gaussian Blur",description:"Soft, even blur",category:"blur",uniforms:{uRadius:"float"},values:{uRadius:8},controls:{uRadius:{type:"range",label:"Radius",min:0,max:40,step:.5,unit:"px"}},body:`
+    vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
+    vec2 stride = texel * uRadius / 4.0;
+    vec4 sum = vec4(0.0);
+    float total = 0.0;
+    for (int x = -4; x <= 4; x++) {
+      for (int y = -4; y <= 4; y++) {
+        float w = exp(-float(x * x + y * y) / 8.0);
+        sum += texture(uTexture, vUv + vec2(x, y) * stride) * w;
+        total += w;
       }
     }
-
-    // paint with the busiest brightness group
-    float bestCount = 0.0;
-    vec3 painted = color.rgb;
-    for (int i = 0; i < 24; i++) {
-      if (count[i] > bestCount) {
-        bestCount = count[i];
-        painted = sum[i] / count[i];
-      }
-    }
-    color.rgb = painted;
-  `};var O={id:"edge-detect",name:"Edge Detect",description:"Sobel outlines",category:"analysis",functions:["luma"],uniforms:{uThickness:"float",uStrength:"float",uThreshold:"float",uKeepImage:"float",uEdgeColor:"vec3",uInvert:"bool"},values:{uThickness:1,uStrength:2,uThreshold:.2,uKeepImage:0,uEdgeColor:[1,1,1],uInvert:!1},controls:{uThickness:{type:"range",label:"Thickness",min:.5,max:4,step:.1,unit:"px"},uStrength:{type:"range",label:"Strength",min:.5,max:8,step:.1},uThreshold:{type:"range",label:"Threshold",min:0,max:1,step:.01},uKeepImage:{type:"range",label:"Keep image",min:0,max:1,step:.01},uEdgeColor:{type:"color",label:"Edge color"},uInvert:{type:"toggle",label:"Invert"}},body:`
-    vec2 t = uThickness / vec2(textureSize(uTexture, 0));
-
-    float tl = luma(texture(uTexture, vUv + vec2(-t.x, -t.y)).rgb);
-    float tc = luma(texture(uTexture, vUv + vec2( 0.0, -t.y)).rgb);
-    float tr = luma(texture(uTexture, vUv + vec2( t.x, -t.y)).rgb);
-    float ml = luma(texture(uTexture, vUv + vec2(-t.x,  0.0)).rgb);
-    float mr = luma(texture(uTexture, vUv + vec2( t.x,  0.0)).rgb);
-    float bl = luma(texture(uTexture, vUv + vec2(-t.x,  t.y)).rgb);
-    float bc = luma(texture(uTexture, vUv + vec2( 0.0,  t.y)).rgb);
-    float br = luma(texture(uTexture, vUv + vec2( t.x,  t.y)).rgb);
-
-    float gx = (tr + 2.0 * mr + br) - (tl + 2.0 * ml + bl);
-    float gy = (bl + 2.0 * bc + br) - (tl + 2.0 * tc + tr);
-    float magnitude = length(vec2(gx, gy)) * uStrength;
-    float edge = smoothstep(uThreshold, uThreshold + 0.15, magnitude);
-
-    vec3 base = color.rgb * uKeepImage;
-    vec3 result = mix(base, uEdgeColor, edge);
-    if (uInvert) result = 1.0 - result;
-    color.rgb = result;
-  `};var j={id:"pseudo-depth",name:"Pseudo Depth",description:"Depth map estimated from brightness and focus",category:"analysis",functions:["luma","turbo"],uniforms:{uSmooth:"float",uFocus:"float",uPosition:"float",uContrast:"float",uColormap:"bool",uInvert:"bool"},values:{uSmooth:3,uFocus:.35,uPosition:.2,uContrast:1.4,uColormap:!0,uInvert:!1},controls:{uSmooth:{type:"range",label:"Smoothing",min:1,max:12,step:.5,unit:"px"},uFocus:{type:"range",label:"Focus cue",min:0,max:1,step:.01},uPosition:{type:"range",label:"Bottom = near",min:0,max:1,step:.01},uContrast:{type:"range",label:"Contrast",min:.5,max:3,step:.05},uColormap:{type:"toggle",label:"Color map"},uInvert:{type:"toggle",label:"Invert"}},body:`
-    vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
-    vec2 stride = texel * uSmooth;
-
-    // 3x3 neighbourhood brightness
-    float l[9];
-    float mean = 0.0;
-    for (int i = 0; i < 9; i++) {
-      vec2 o = vec2(float(i % 3 - 1), float(i / 3 - 1)) * stride;
-      l[i] = luma(texture(uTexture, vUv + o).rgb);
-      mean += l[i];
-    }
-    mean /= 9.0;
-
-    // focus: how much the neighbourhood varies (sharp = high)
-    float detail = 0.0;
-    for (int i = 0; i < 9; i++) detail += abs(l[i] - mean);
-    detail = clamp(detail / 9.0 * 12.0, 0.0, 1.0);
-
-    vec2 screenUv = (vUv - 0.5) / uCrop + 0.5;      // 0 at the top of the visible frame
-
-    float depth = mix(mean, detail, uFocus);
-    depth = mix(depth, screenUv.y, uPosition);
-    depth = clamp((depth - 0.5) * uContrast + 0.5, 0.0, 1.0);
-    if (uInvert) depth = 1.0 - depth;
-
-    color.rgb = uColormap ? turbo(depth) : vec3(depth);
-  `};var _=[O,j,B,H,N,z,R,V,M,U,D,A,G,P,I];var p=["stylize","analysis","blur","noise","color"],S=class{filters=new Map;nativeLoaded=!1;register(e){if(this.filters.has(e.id))throw new Error(`Filter "${e.id}" is already registered`);return this.filters.set(e.id,e),this}loadNative(){if(this.nativeLoaded)return this;this.nativeLoaded=!0;for(let e of _)this.register(e);return this}get(e){return this.filters.get(e)}has(e){return this.filters.has(e)}list(){return[...this.filters.values()]}},b=new S;b.loadNative();var x=160;function oe(o){return new Promise((e,t)=>{let r=new Image;r.onload=()=>e(r),r.onerror=()=>t(new Error(`Could not load ${o}`)),r.src=o})}function ne(o){let e=document.createElement("canvas");e.width=x,e.height=x;let t=Math.min(o.naturalWidth,o.naturalHeight),r=(o.naturalWidth-t)/2,i=(o.naturalHeight-t)/2;return e.getContext("2d").drawImage(o,r,i,t,t,0,0,x,x),e}async function q(o,e){let t=new Map;if(e.length===0)return t;let r=new Map,i=document.createElement("canvas"),a=null;for(let s of o){let n=e[Math.floor(Math.random()*e.length)];try{let l=r.get(n);l||(l=ne(await oe(n)),r.set(n,l)),a?a.setSource(l):a=new f(i,l),a.setFilter(s);for(let[c,d]of Object.entries(s.values??{}))a.setUniform(c,d);a.renderOnce(),t.set(s.id,i.toDataURL("image/jpeg",.85))}catch(l){console.warn(`Preview for "${s.id}" failed:`,l)}}return i.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext(),t}var L="peekaboo_gallery";function C(){try{let o=localStorage.getItem(L);return o?JSON.parse(o):[]}catch{return[]}}function $(o){try{let e=JSON.stringify(o);return new Blob([e]).size>20*1024*1024?!1:(localStorage.setItem(L,e),!0)}catch{return!1}}function le(o,e){let t=C();t.length>=50&&t.splice(0,t.length-50+1);let r={id:`${Date.now()}-${Math.random().toString(36).slice(2,7)}`,dataUrl:o,timestamp:Date.now(),filterId:e};return t.push(r),$(t)?r:null}function w(){return C()}function W(o){let e=C().filter(t=>t.id!==o);$(e)}function K(){localStorage.removeItem(L)}function X(o,e){try{let t=o.toDataURL("image/jpeg",.9);return le(t,e)}catch{return null}}var ce=["img/cat.jpg"],E=[{id:"1:1",label:"1:1",ratio:1},{id:"full",label:"Full",ratio:null},{id:"4:3",label:"4:3",ratio:4/3},{id:"3:4",label:"3:4",ratio:3/4},{id:"16:9",label:"16:9",ratio:16/9},{id:"9:16",label:"9:16",ratio:9/16}],Y={stylize:"Stylize",analysis:"Analysis",blur:"Blur",noise:"Noise",color:"Color"},ue='<svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';function de(o){return[...o].sort((e,t)=>p.indexOf(e.category)-p.indexOf(t.category)||e.name.localeCompare(t.name))}function pe(o){let e={};for(let[t,r]of Object.entries(o))e[t]=Array.isArray(r)?[...r]:r;return e}function me(o){return"#"+o.slice(0,3).map(e=>Math.round(Math.min(1,Math.max(0,e))*255).toString(16).padStart(2,"0")).join("")}function he(o){let e=parseInt(o.slice(1),16);return[(e>>16&255)/255,(e>>8&255)/255,(e&255)/255]}function Q(o,e){let t=(String(o.step).split(".")[1]??"").length;return`${e.toFixed(t)}${o.unit??""}`}var Z="peekaboo:format";function fe(){try{return localStorage.getItem(Z)==="png"?"png":"jpg"}catch{return"jpg"}}function ge(o,e){return new Promise((t,r)=>{let i=new Image;i.onload=()=>{let a=document.createElement("canvas");a.width=i.naturalWidth,a.height=i.naturalHeight,a.getContext("2d").drawImage(i,0,0),a.toBlob(s=>s?t(s):r(new Error("Could not convert image")),e,.95)},i.onerror=()=>r(new Error("Could not read image")),i.src=o})}function u(o){let e=document.getElementById(o);if(!e)throw new Error(`Element #${o} not found`);return e}function J(o){return new Date(o).toLocaleString(void 0,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}var F=class{canvas=u("preview-canvas");captureBtn=u("capture-btn");clearFilterBtn=u("clear-filter-btn");galleryBtn=u("gallery-btn");galleryModal=u("gallery-modal");galleryGrid=u("gallery-grid");galleryClose=u("gallery-close");galleryClear=u("gallery-clear");galleryEmpty=u("gallery-empty");galleryCount=u("gallery-count");cameraOverlay=u("camera-overlay");overlayLoading=u("overlay-loading");overlayError=u("overlay-error");cameraStatus=u("camera-status");retryBtn=u("retry-btn");captureFlash=u("capture-flash");fullscreenBtn=u("fullscreen-btn");cameraSelect=u("camera-select");cameraSelectStatus=u("camera-select-status");fullscreenHint=u("fullscreen-hint");aspectList=u("aspect-list");formatList=u("download-format");statsEl=u("stats");searchInput=u("filter-search");searchHint=u("search-hint");filterEmpty=u("filter-empty");categoryBtn=u("category-btn");categoryLabel=u("category-label");categoryPanel=u("category-panel");categoryList=u("category-list");categorySelectAll=u("category-select-all");settingsPanel=u("settings-panel");settingsList=u("settings-list");settingsTitle=u("settings-title");settingsReset=u("settings-reset");video;webcam;pipeline;filters=de(b.list());visibleFilters=this.filters;selectedCategories=new Set(p);categoryRows=new Map;filterValues=new Map;settingsFilter=null;filterButtons=new Map;previewImages=new Map;aspectButtons=new Map;aspectId="full";cameraStartSequence=0;hintTimer=0;statsTimer=0;format=fe();formatButtons=new Map;constructor(){this.video=document.createElement("video"),this.video.playsInline=!0,this.video.muted=!0,this.webcam=new g(this.video),this.pipeline=new y(this.video,this.canvas),this.buildFilterPanel(),this.buildCategoryPanel(),this.refreshFilterList(),this.buildAspectPanel(),this.buildFormatPanel(),this.bindEvents(),this.updateGalleryCount(),this.applyAspect(),this.loadPreviews()}async init(){await this.startCamera()}async startCamera(e){let t=++this.cameraStartSequence;this.showLoading();try{if(this.pipeline.start(),await this.webcam.start(e),t!==this.cameraStartSequence)return;this.hideOverlay(),this.captureBtn.disabled=!1,await this.refreshCameraList(t)}catch(r){if(t!==this.cameraStartSequence)return;this.pipeline.stop(),this.webcam.stop();let i=r instanceof Error?r.message:"Could not access camera";this.showError(i)}}async refreshCameraList(e){try{let t=await navigator.mediaDevices.enumerateDevices();if(e!==this.cameraStartSequence)return;let r=t.filter(a=>a.kind==="videoinput"),i=this.webcam.settings?.deviceId??"";this.cameraSelect.replaceChildren();for(let[a,s]of r.entries()){let n=document.createElement("option");n.value=s.deviceId,n.textContent=s.label||`Camera ${a+1}`,this.cameraSelect.appendChild(n)}i&&r.some(a=>a.deviceId===i)&&(this.cameraSelect.value=i),this.cameraSelect.disabled=r.length<2,this.cameraSelectStatus.textContent=r.length===0?"No cameras found":""}catch(t){if(e!==this.cameraStartSequence)return;console.error("Could not list cameras:",t),this.cameraSelect.disabled=!0,this.cameraSelectStatus.textContent="Could not list cameras"}}showLoading(){this.cameraOverlay.classList.remove("hidden"),this.overlayLoading.classList.remove("hidden"),this.overlayError.classList.add("hidden"),this.overlayError.classList.remove("flex"),this.captureBtn.disabled=!0}showError(e){this.cameraStatus.textContent=e,this.cameraOverlay.classList.remove("hidden"),this.overlayLoading.classList.add("hidden"),this.overlayError.classList.remove("hidden"),this.overlayError.classList.add("flex")}hideOverlay(){this.cameraOverlay.classList.add("hidden")}buildFilterPanel(){let e=u("filter-list");for(let t of this.filters)e.appendChild(this.createFilterButton(t))}createFilterButton(e){let t=document.createElement("button");t.dataset.filterId=e.id,t.className=["text-left px-3 py-2.5 rounded-lg border transition-colors","border-neutral-800 hover:border-neutral-700 hover:bg-neutral-800/50","focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"].join(" "),t.innerHTML=`
+    color = sum / total;
+  `}],p=["stylize","analysis","blur","noise","color"],(v=new class{filters=new Map;nativeLoaded=!1;register(e){if(this.filters.has(e.id))throw new Error(`Filter "${e.id}" is already registered`);return this.filters.set(e.id,e),this}loadNative(){if(!this.nativeLoaded){this.nativeLoaded=!0;for(var e of m)this.register(e)}return this}get(e){return this.filters.get(e)}has(e){return this.filters.has(e)}list(){return[...this.filters.values()]}}).loadNative(),f=160,b="peekaboo_gallery",y=["img/cat.jpg"],x=[{id:"1:1",label:"1:1",ratio:1},{id:"full",label:"Full",ratio:null},{id:"4:3",label:"4:3",ratio:4/3},{id:"3:4",label:"3:4",ratio:.75},{id:"16:9",label:"16:9",ratio:16/9},{id:"9:16",label:"9:16",ratio:9/16}],w={stylize:"Stylize",analysis:"Analysis",blur:"Blur",noise:"Noise",color:"Color"},S="peekaboo:format",(new class{canvas=r("preview-canvas");captureBtn=r("capture-btn");clearFilterBtn=r("clear-filter-btn");galleryBtn=r("gallery-btn");galleryModal=r("gallery-modal");galleryGrid=r("gallery-grid");galleryClose=r("gallery-close");galleryClear=r("gallery-clear");galleryEmpty=r("gallery-empty");galleryCount=r("gallery-count");cameraOverlay=r("camera-overlay");overlayLoading=r("overlay-loading");overlayError=r("overlay-error");cameraStatus=r("camera-status");retryBtn=r("retry-btn");captureFlash=r("capture-flash");fullscreenBtn=r("fullscreen-btn");cameraSelect=r("camera-select");cameraSelectStatus=r("camera-select-status");fullscreenHint=r("fullscreen-hint");aspectList=r("aspect-list");formatList=r("download-format");statsEl=r("stats");searchInput=r("filter-search");searchHint=r("search-hint");filterEmpty=r("filter-empty");categoryBtn=r("category-btn");categoryLabel=r("category-label");categoryPanel=r("category-panel");categoryList=r("category-list");categorySelectAll=r("category-select-all");settingsPanel=r("settings-panel");settingsList=r("settings-list");settingsTitle=r("settings-title");settingsReset=r("settings-reset");video;webcam;pipeline;filters=(e=>[...e].sort((e,t)=>p.indexOf(e.category)-p.indexOf(t.category)||e.name.localeCompare(t.name)))(v.list());visibleFilters=this.filters;selectedCategories=new Set(p);categoryRows=new Map;filterValues=new Map;settingsFilter=null;filterButtons=new Map;previewImages=new Map;aspectButtons=new Map;aspectId="full";cameraStartSequence=0;hintTimer=0;statsTimer=0;format=(()=>{try{return"png"===localStorage.getItem(S)?"png":"jpg"}catch{return"jpg"}})();formatButtons=new Map;constructor(){this.video=document.createElement("video"),this.video.playsInline=!0,this.video.muted=!0,this.webcam=new t(this.video),this.pipeline=new s(this.video,this.canvas),this.buildFilterPanel(),this.buildCategoryPanel(),this.refreshFilterList(),this.buildAspectPanel(),this.buildFormatPanel(),this.bindEvents(),this.updateGalleryCount(),this.applyAspect(),this.loadPreviews()}async init(){await this.startCamera()}async startCamera(t){var r=++this.cameraStartSequence;this.showLoading();try{this.pipeline.start(),await this.webcam.start(t),r===this.cameraStartSequence&&(this.hideOverlay(),this.captureBtn.disabled=!1,await this.refreshCameraList(r))}catch(e){r===this.cameraStartSequence&&(this.pipeline.stop(),this.webcam.stop(),t=e instanceof Error?e.message:"Could not access camera",this.showError(t))}}async refreshCameraList(t){try{var r=await navigator.mediaDevices.enumerateDevices();if(t===this.cameraStartSequence){let e=r.filter(e=>"videoinput"===e.kind),t=this.webcam.settings?.deviceId??"";this.cameraSelect.replaceChildren();for(var[a,i]of e.entries()){var s=document.createElement("option");s.value=i.deviceId,s.textContent=i.label||"Camera "+(a+1),this.cameraSelect.appendChild(s)}t&&e.some(e=>e.deviceId===t)&&(this.cameraSelect.value=t),this.cameraSelect.disabled=e.length<2,this.cameraSelectStatus.textContent=0===e.length?"No cameras found":""}}catch(e){t===this.cameraStartSequence&&(console.error("Could not list cameras:",e),this.cameraSelect.disabled=!0,this.cameraSelectStatus.textContent="Could not list cameras")}}showLoading(){this.cameraOverlay.classList.remove("hidden"),this.overlayLoading.classList.remove("hidden"),this.overlayError.classList.add("hidden"),this.overlayError.classList.remove("flex"),this.captureBtn.disabled=!0}showError(e){this.cameraStatus.textContent=e,this.cameraOverlay.classList.remove("hidden"),this.overlayLoading.classList.add("hidden"),this.overlayError.classList.remove("hidden"),this.overlayError.classList.add("flex")}hideOverlay(){this.cameraOverlay.classList.add("hidden")}buildFilterPanel(){var e,t=r("filter-list");for(e of this.filters)t.appendChild(this.createFilterButton(e))}createFilterButton(e){let t=document.createElement("button");t.dataset.filterId=e.id,t.className=["text-left px-3 py-2.5 rounded-lg border transition-colors","border-neutral-800 hover:border-neutral-700 hover:bg-neutral-800/50","focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"].join(" "),t.innerHTML=`
       <img alt="" class="block w-full aspect-square object-cover rounded-md bg-neutral-800 mb-2 opacity-0 transition-opacity duration-300" />
       <span class="block text-sm text-neutral-200 leading-snug">${e.name}</span>
       <span class="block text-xs text-neutral-500 leading-snug mt-0.5">${e.description}</span>
-    `;let r=t.querySelector("img");return r&&this.previewImages.set(e.id,r),t.addEventListener("click",()=>{this.selectFilter(e),t.blur()}),this.filterButtons.set(e.id,t),t}selectFilter(e){if(this.pipeline.currentFilter?.id===e.id){this.clearFilter();return}this.applyFilter(e)}applyFilter(e){try{this.pipeline.setFilter(e)}catch(t){console.error(`Filter "${e.id}" failed:`,t),this.highlightFilter(null),this.hideSettings();return}this.highlightFilter(e.id),this.pushValues(e),this.showSettings(e),this.hint(e.name)}stepFilter(e){let t=this.visibleFilters;if(t.length===0)return;let r=t.findIndex(a=>a.id===this.pipeline.currentFilter?.id),i;r===-1?i=e===1?0:t.length-1:i=(r+e+t.length)%t.length,this.applyFilter(t[i])}clearFilter(){this.pipeline.setFilter(null),this.highlightFilter(null),this.hideSettings(),this.hint("No filter")}highlightFilter(e){for(let[t,r]of this.filterButtons){let i=t===e;r.classList.toggle("border-rose-600",i),r.classList.toggle("bg-rose-950/30",i),r.classList.toggle("border-neutral-800",!i),i&&r.scrollIntoView({block:"nearest"})}}valuesFor(e){let t=this.filterValues.get(e.id);return t||(t=pe(e.values??{}),this.filterValues.set(e.id,t)),t}pushValues(e){for(let[t,r]of Object.entries(this.valuesFor(e)))this.pipeline.setUniform(t,r)}hideSettings(){this.settingsFilter=null,this.settingsPanel.classList.add("hidden"),this.settingsList.innerHTML=""}showSettings(e){let t=Object.entries(e.controls??{});if(t.length===0){this.hideSettings();return}this.settingsFilter=e,this.settingsTitle.textContent=e.name,this.settingsList.innerHTML="";let r=this.valuesFor(e);for(let[i,a]of t){let s;a.type==="range"?s=this.createRangeRow(i,a,r):a.type==="color"?s=this.createColorRow(i,a,r):s=this.createToggleRow(i,a,r),this.settingsList.appendChild(s)}this.settingsPanel.classList.remove("hidden")}createRangeRow(e,t,r){let i=document.createElement("div");i.className="flex flex-col gap-1.5";let a=document.createElement("div");a.className="flex items-baseline justify-between";let s=document.createElement("span");s.className="text-sm text-neutral-300",s.textContent=t.label;let n=document.createElement("span");n.className="text-xs text-neutral-500 tabular-nums",a.append(s,n);let l=Number(r[e]??t.min);n.textContent=Q(t,l);let c=document.createElement("input");c.type="range",c.min=String(t.min),c.max=String(t.max),c.step=String(t.step),c.value=String(l),c.className="peek-range",c.setAttribute("aria-label",t.label);let d=()=>{let m=t.max-t.min||1,h=(Number(c.value)-t.min)/m*100;c.style.setProperty("--fill",`${h}%`)};return d(),c.addEventListener("input",()=>{let m=Number(c.value);r[e]=m,this.pipeline.setUniform(e,m),n.textContent=Q(t,m),d()}),c.addEventListener("pointerup",()=>c.blur()),i.append(a,c),i}createColorRow(e,t,r){let i=document.createElement("div");i.className="flex items-center justify-between";let a=document.createElement("span");a.className="text-sm text-neutral-300",a.textContent=t.label;let s=r[e],n=document.createElement("input");return n.type="color",n.value=me(Array.isArray(s)?s:[0,0,0]),n.className="peek-swatch",n.setAttribute("aria-label",t.label),n.addEventListener("input",()=>{let l=he(n.value);r[e]=l,this.pipeline.setUniform(e,l)}),n.addEventListener("change",()=>n.blur()),i.append(a,n),i}createToggleRow(e,t,r){let i=document.createElement("div");i.className="flex items-center justify-between";let a=document.createElement("span");a.className="text-sm text-neutral-300",a.textContent=t.label;let s=document.createElement("button");return s.type="button",s.className="peek-switch",s.setAttribute("role","switch"),s.setAttribute("aria-label",t.label),s.setAttribute("aria-checked",String(!!r[e])),s.addEventListener("click",n=>{let l=s.getAttribute("aria-checked")!=="true";s.setAttribute("aria-checked",String(l)),r[e]=l,this.pipeline.setUniform(e,l),n.detail>0&&s.blur()}),i.append(a,s),i}resetSettings(){let e=this.settingsFilter;e&&(this.filterValues.delete(e.id),this.pushValues(e),this.showSettings(e))}matchScore(e,t){let r=e.name.toLowerCase(),i=e.description.toLowerCase(),a=r.split(/[^a-z0-9]+/),s=i.split(/[^a-z0-9]+/),n=0;for(let l of t){let c=0;if(r.startsWith(l)?c=100:a.some(d=>d.startsWith(l))?c=60:r.includes(l)?c=30:s.some(d=>d.startsWith(l))?c=15:i.includes(l)&&(c=5),c===0)return 0;n+=c}return n}refreshFilterList(){let e=this.searchInput.value.toLowerCase().split(/\s+/).filter(Boolean),t=e.length>0,r=new Map,i=[];for(let a of this.filters){let s=t?this.matchScore(a,e):1;if(s===0){this.filterButtons.get(a.id)?.classList.add("hidden");continue}r.set(a.category,(r.get(a.category)??0)+1);let n=this.selectedCategories.has(a.category);this.filterButtons.get(a.id)?.classList.toggle("hidden",!n),n&&i.push({filter:a,score:s})}t&&i.sort((a,s)=>s.score-a.score),this.visibleFilters=i.map(a=>a.filter),i.forEach(({filter:a},s)=>{let n=this.filterButtons.get(a.id);n&&(n.style.order=t?String(s):"")}),this.filterEmpty.classList.toggle("hidden",i.length>0),this.updateCategoryPanel(r)}buildCategoryPanel(){for(let e of p){let t=document.createElement("button");t.type="button",t.setAttribute("role","checkbox"),t.className=["w-full flex items-center gap-3 py-2 text-left rounded-md","focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500","disabled:cursor-default"].join(" ");let r=document.createElement("span");r.className="flex items-center justify-center w-6 h-6 rounded-md bg-neutral-800 text-neutral-100 shrink-0 transition-colors";let i=document.createElement("span");i.className="flex items-baseline gap-1.5";let a=document.createElement("span");a.className="text-sm",a.textContent=Y[e];let s=document.createElement("span");s.className="text-xs text-neutral-500",i.append(a,s),t.append(r,i),t.addEventListener("click",()=>{this.selectedCategories.has(e)?this.selectedCategories.delete(e):this.selectedCategories.add(e),this.refreshFilterList()}),this.categoryRows.set(e,{button:t,box:r,label:a,count:s}),this.categoryList.appendChild(t)}}updateCategoryPanel(e){let t=0,r=0;for(let[s,n]of this.categoryRows){let l=e.get(s)??0,c=l===0,d=!c&&this.selectedCategories.has(s);n.button.disabled=c,n.button.setAttribute("aria-checked",String(d)),n.button.classList.toggle("opacity-40",c),n.label.classList.toggle("text-neutral-200",!c),n.label.classList.toggle("text-neutral-500",c),n.count.textContent=`(${l})`,n.box.innerHTML=d?ue:"",c||(t++,d&&r++)}let i=t>0&&r===t;this.categorySelectAll.textContent=i?"Clear all":"Select all",this.categorySelectAll.disabled=t===0;let a=p.filter(s=>this.selectedCategories.has(s));this.categoryLabel.textContent=a.length===p.length?"All categories":a.length===0?"No categories":a.map(s=>Y[s]).join(", ")}toggleAllCategories(){let e=p.every(t=>this.selectedCategories.has(t));this.selectedCategories=new Set(e?[]:p),this.refreshFilterList()}get isCategoryPanelOpen(){return!this.categoryPanel.classList.contains("hidden")}setCategoryPanel(e){if(this.categoryPanel.classList.toggle("hidden",!e),this.categoryBtn.setAttribute("aria-expanded",String(e)),e)([...this.categoryRows.values()].find(r=>!r.button.disabled)?.button??this.categorySelectAll).focus();else{let t=document.activeElement;t&&this.categoryPanel.parentElement?.contains(t)&&t.blur()}}focusSearch(){this.searchInput.focus(),this.searchInput.select()}async loadPreviews(){try{let e=await q(b.list(),ce);for(let[t,r]of e){let i=this.previewImages.get(t);i&&(i.src=r,i.classList.remove("opacity-0"))}}catch(e){console.warn("Could not build filter previews:",e)}}buildAspectPanel(){for(let e of E){let t=document.createElement("button");t.type="button",t.textContent=e.label,t.className=["text-xs text-neutral-300 px-3 py-1.5 rounded-lg border transition-colors","hover:bg-neutral-800/50","focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"].join(" "),t.addEventListener("click",()=>{this.aspectId=e.id,this.applyAspect(),t.blur()}),this.aspectButtons.set(e.id,t),this.aspectList.appendChild(t)}}applyAspect(){let e=E.find(t=>t.id===this.aspectId)??E[0];this.pipeline.setAspect(e.ratio??screen.width/screen.height);for(let[t,r]of this.aspectButtons){let i=t===e.id;r.classList.toggle("border-rose-600",i),r.classList.toggle("bg-rose-950/30",i),r.classList.toggle("border-neutral-800",!i)}}buildFormatPanel(){for(let e of["jpg","png"]){let t=document.createElement("button");t.type="button",t.textContent=e.toUpperCase(),t.className=["text-xs text-neutral-300 px-2.5 py-1 rounded-md border transition-colors","hover:bg-neutral-800/50","focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"].join(" "),t.addEventListener("click",()=>{this.format=e;try{localStorage.setItem(Z,e)}catch{}this.highlightFormat()}),this.formatButtons.set(e,t),this.formatList.appendChild(t)}this.highlightFormat()}highlightFormat(){for(let[e,t]of this.formatButtons){let r=e===this.format;t.classList.toggle("border-rose-600",r),t.classList.toggle("bg-rose-950/30",r),t.classList.toggle("border-neutral-800",!r)}}async downloadCapture(e){let t=this.format==="png"?"image/png":"image/jpeg",r=e.dataUrl,i=null;try{e.dataUrl.startsWith(`data:${t}`)||(i=URL.createObjectURL(await ge(e.dataUrl,t)),r=i)}catch(s){console.error(s);return}let a=document.createElement("a");if(a.href=r,a.download=`peekaboo-${e.id}.${this.format}`,document.body.appendChild(a),a.click(),a.remove(),i){let s=i;setTimeout(()=>URL.revokeObjectURL(s),1e4)}}toggleStats(){let e=this.statsEl.classList.contains("hidden");this.statsEl.classList.toggle("hidden",!e),window.clearInterval(this.statsTimer),e&&(this.updateStats(),this.statsTimer=window.setInterval(()=>this.updateStats(),500))}updateStats(){let e=E.find(i=>i.id===this.aspectId),t=this.webcam.settings,r=t?`${t.width??"?"}\xD7${t.height??"?"} @ ${Math.round(t.frameRate??0)||"?"}`:"-";this.statsEl.textContent=[`FPS     ${Math.round(this.pipeline.fps)}`,`Camera  ${r}`,`Frames  ${Math.round(this.pipeline.sourceFps)||"-"} in / ${Math.round(this.pipeline.fps)} drawn`,`Draw    ${this.pipeline.drawMs.toFixed(1)}ms`,`Size    ${this.canvas.width}\xD7${this.canvas.height}`,`Ratio   ${e?.label??"-"}`,`Filter  ${this.pipeline.currentFilter?.name??"none"}`].join(`
-`)}get isFullLayout(){return document.body.classList.contains("booth-full")}toggleFullLayout(){this.isFullLayout?this.exitFullLayout():this.enterFullLayout()}enterFullLayout(){document.body.classList.add("booth-full"),document.documentElement.requestFullscreen?.()?.catch(()=>{}),this.hint("Esc to exit \xB7 Space to capture \xB7 \u2190 \u2192 filters")}exitFullLayout(){document.body.classList.remove("booth-full"),document.fullscreenElement&&document.exitFullscreen()}toggleMirror(){let e=this.canvas.classList.toggle("mirrored");this.hint(e?"Mirror on":"Mirror off")}hint(e){this.isFullLayout&&(this.fullscreenHint.textContent=e,this.fullscreenHint.classList.remove("hidden"),window.clearTimeout(this.hintTimer),this.hintTimer=window.setTimeout(()=>this.fullscreenHint.classList.add("hidden"),2500))}onKey(e){if(e.ctrlKey||e.metaKey||e.altKey)return;let t=e.target;if(t?.closest("input, textarea, select, [contenteditable]"))return;let r=!this.galleryModal.classList.contains("hidden");if(e.key==="Escape"){this.isCategoryPanelOpen?this.setCategoryPanel(!1):r?this.closeGallery():this.isFullLayout&&this.exitFullLayout();return}if(!r&&!t?.closest("#category-panel, #settings-panel"))switch(e.key){case"/":if(this.isFullLayout)break;e.preventDefault(),this.focusSearch();break;case" ":e.preventDefault(),!e.repeat&&!this.captureBtn.disabled&&this.capture();break;case"ArrowLeft":case"ArrowUp":e.preventDefault(),this.stepFilter(-1);break;case"ArrowRight":case"ArrowDown":e.preventDefault(),this.stepFilter(1);break;case"f":case"F":e.repeat||this.toggleFullLayout();break;case"m":case"M":e.repeat||this.toggleMirror();break;case"n":case"N":e.repeat||this.toggleStats();break}}async capture(){if(!X(this.canvas,this.pipeline.currentFilter?.id??null)){this.cameraStatus.textContent="Storage full \u2014 delete some captures first";return}this.flashCapture(),this.updateGalleryCount(),this.hint("Saved to gallery")}flashCapture(){this.captureFlash.classList.remove("hidden"),this.captureFlash.style.opacity="0.7",requestAnimationFrame(()=>{this.captureFlash.style.transition="opacity 300ms ease",this.captureFlash.style.opacity="0",setTimeout(()=>{this.captureFlash.classList.add("hidden"),this.captureFlash.style.transition="",this.captureFlash.style.opacity=""},300)})}updateGalleryCount(){let e=w().length;e>0?(this.galleryCount.textContent=String(e),this.galleryCount.classList.remove("hidden")):this.galleryCount.classList.add("hidden")}openGallery(){this.galleryModal.classList.remove("hidden"),this.renderGallery(),document.body.style.overflow="hidden"}closeGallery(){this.galleryModal.classList.add("hidden"),document.body.style.overflow=""}renderGallery(){let e=w().slice().reverse();if(this.galleryGrid.innerHTML="",e.length===0)this.galleryEmpty.classList.remove("hidden"),this.galleryEmpty.classList.add("flex"),this.galleryClear.disabled=!0;else{this.galleryEmpty.classList.add("hidden"),this.galleryEmpty.classList.remove("flex"),this.galleryClear.disabled=!1;for(let t of e)this.galleryGrid.appendChild(this.createCaptureTile(t))}}createCaptureTile(e){let t=document.createElement("div");t.className="relative group rounded-lg overflow-hidden bg-neutral-900 aspect-video";let r=document.createElement("img");r.src=e.dataUrl,r.alt=J(e.timestamp),r.className="w-full h-full object-cover",r.loading="lazy";let i=document.createElement("div");i.className=["gallery-tile-overlay absolute inset-0 bg-neutral-950/70 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100","transition-opacity flex flex-col items-end justify-between p-2"].join(" ");let a=document.createElement("span");a.className="text-xs text-neutral-300 w-full text-left leading-snug",a.textContent=J(e.timestamp);let s=document.createElement("div");s.className="flex gap-1";let n=document.createElement("button");n.type="button",n.addEventListener("click",()=>{this.downloadCapture(e)}),n.className="p-1.5 rounded-md bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors",n.setAttribute("aria-label","Download photo"),n.innerHTML='<svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>';let l=document.createElement("button");return l.type="button",l.className="p-1.5 rounded-md bg-neutral-800 hover:bg-rose-700 text-neutral-300 hover:text-white transition-colors",l.setAttribute("aria-label","Delete photo"),l.innerHTML='<svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',l.addEventListener("click",()=>{W(e.id),t.remove(),this.updateGalleryCount(),w().length===0&&(this.galleryEmpty.classList.remove("hidden"),this.galleryEmpty.classList.add("flex"),this.galleryClear.disabled=!0)}),s.appendChild(n),s.appendChild(l),i.appendChild(a),i.appendChild(s),t.appendChild(r),t.appendChild(i),t}bindEvents(){this.captureBtn.addEventListener("click",()=>{this.capture()}),this.clearFilterBtn.addEventListener("click",()=>this.clearFilter()),this.settingsReset.addEventListener("click",()=>{this.resetSettings(),this.settingsReset.blur()}),this.searchInput.addEventListener("input",()=>this.refreshFilterList()),this.searchInput.addEventListener("focus",()=>this.searchHint.classList.add("hidden")),this.searchInput.addEventListener("blur",()=>this.searchHint.classList.toggle("hidden",this.searchInput.value!=="")),this.searchInput.addEventListener("keydown",e=>{if(e.key==="Escape")e.stopPropagation(),this.searchInput.value?(this.searchInput.value="",this.refreshFilterList()):this.searchInput.blur();else if(e.key==="Enter"){let t=this.visibleFilters[0];t&&this.applyFilter(t),this.searchInput.blur()}}),this.categoryBtn.addEventListener("click",()=>this.setCategoryPanel(!this.isCategoryPanelOpen)),this.categorySelectAll.addEventListener("click",()=>this.toggleAllCategories()),document.addEventListener("pointerdown",e=>{if(!this.isCategoryPanelOpen)return;let t=e.target;!this.categoryPanel.contains(t)&&!this.categoryBtn.contains(t)&&this.setCategoryPanel(!1)}),this.galleryBtn.addEventListener("click",()=>this.openGallery()),this.galleryClose.addEventListener("click",()=>this.closeGallery()),this.galleryClear.addEventListener("click",()=>{confirm("Delete all captures?")&&(K(),this.updateGalleryCount(),this.renderGallery())}),this.retryBtn.addEventListener("click",()=>{this.startCamera()}),this.cameraSelect.addEventListener("change",()=>{let e=this.cameraSelect.value;e&&this.startCamera(e)}),document.addEventListener("keydown",e=>this.onKey(e)),document.addEventListener("keyup",e=>{e.key===" "&&!e.target?.closest("input, textarea, select, #category-panel, #settings-panel")&&e.preventDefault()}),this.fullscreenBtn.addEventListener("click",()=>this.toggleFullLayout()),document.addEventListener("fullscreenchange",()=>{document.fullscreenElement||document.body.classList.remove("booth-full")}),window.addEventListener("resize",()=>{this.aspectId==="full"&&this.applyAspect()}),this.galleryModal.addEventListener("click",e=>{e.target===this.galleryModal&&this.closeGallery()})}},ve=new F;ve.init();})();
+    `;var r=t.querySelector("img");return r&&this.previewImages.set(e.id,r),t.addEventListener("click",()=>{this.selectFilter(e),t.blur()}),this.filterButtons.set(e.id,t),t}selectFilter(e){this.pipeline.currentFilter?.id===e.id?this.clearFilter():this.applyFilter(e)}applyFilter(t){try{this.pipeline.setFilter(t)}catch(e){return console.error(`Filter "${t.id}" failed:`,e),this.highlightFilter(null),void this.hideSettings()}this.highlightFilter(t.id),this.pushValues(t),this.showSettings(t),this.hint(t.name)}stepFilter(r){var a=this.visibleFilters;if(0!==a.length){let e=a.findIndex(e=>e.id===this.pipeline.currentFilter?.id),t;t=-1===e?1===r?0:a.length-1:(e+r+a.length)%a.length,this.applyFilter(a[t])}}clearFilter(){this.pipeline.setFilter(null),this.highlightFilter(null),this.hideSettings(),this.hint("No filter")}highlightFilter(e){for(var[t,r]of this.filterButtons){t=t===e;r.classList.toggle("border-rose-600",t),r.classList.toggle("bg-rose-950/30",t),r.classList.toggle("border-neutral-800",!t),t&&r.scrollIntoView({block:"nearest"})}}valuesFor(e){let t=this.filterValues.get(e.id);return t||(t=(e=>{var t,r,a={};for([t,r]of Object.entries(e))a[t]=Array.isArray(r)?[...r]:r;return a})(e.values??{}),this.filterValues.set(e.id,t)),t}pushValues(e){for(var[t,r]of Object.entries(this.valuesFor(e)))this.pipeline.setUniform(t,r)}hideSettings(){this.settingsFilter=null,this.settingsPanel.classList.add("hidden"),this.settingsList.innerHTML=""}showSettings(e){var t=Object.entries(e.controls??{});if(0===t.length)this.hideSettings();else{this.settingsFilter=e,this.settingsTitle.textContent=e.name,this.settingsList.innerHTML="";var r,a,i=this.valuesFor(e);for([r,a]of t){let e;e="range"===a.type?this.createRangeRow(r,a,i):"color"===a.type?this.createColorRow(r,a,i):this.createToggleRow(r,a,i),this.settingsList.appendChild(e)}this.settingsPanel.classList.remove("hidden")}}createRangeRow(t,r,a){var e=document.createElement("div"),i=(e.className="flex flex-col gap-1.5",document.createElement("div")),s=(i.className="flex items-baseline justify-between",document.createElement("span"));s.className="text-sm text-neutral-300",s.textContent=r.label;let l=document.createElement("span");l.className="text-xs text-neutral-500 tabular-nums",i.append(s,l);s=Number(a[t]??r.min);l.textContent=d(r,s);let o=document.createElement("input"),n=(o.type="range",o.min=String(r.min),o.max=String(r.max),o.step=String(r.step),o.value=String(s),o.className="peek-range",o.setAttribute("aria-label",r.label),()=>{var e=r.max-r.min||1,e=(Number(o.value)-r.min)/e*100;o.style.setProperty("--fill",e+"%")});return n(),o.addEventListener("input",()=>{var e=Number(o.value);a[t]=e,this.pipeline.setUniform(t,e),l.textContent=d(r,e),n()}),o.addEventListener("pointerup",()=>o.blur()),e.append(i,o),e}createColorRow(t,e,r){var a=document.createElement("div"),i=(a.className="flex items-center justify-between",document.createElement("span"));i.className="text-sm text-neutral-300",i.textContent=e.label;let s=r[t],l=document.createElement("input");return l.type="color",l.value="#"+(Array.isArray(s)?s:[0,0,0]).slice(0,3).map(e=>Math.round(255*Math.min(1,Math.max(0,e))).toString(16).padStart(2,"0")).join(""),l.className="peek-swatch",l.setAttribute("aria-label",e.label),l.addEventListener("input",()=>{e=l.value;var e=[((e=parseInt(e.slice(1),16))>>16&255)/255,(e>>8&255)/255,(255&e)/255];r[t]=e,this.pipeline.setUniform(t,e)}),l.addEventListener("change",()=>l.blur()),a.append(i,l),a}createToggleRow(r,e,a){var t=document.createElement("div"),i=(t.className="flex items-center justify-between",document.createElement("span"));i.className="text-sm text-neutral-300",i.textContent=e.label;let s=document.createElement("button");return s.type="button",s.className="peek-switch",s.setAttribute("role","switch"),s.setAttribute("aria-label",e.label),s.setAttribute("aria-checked",String(!!a[r])),s.addEventListener("click",e=>{var t="true"!==s.getAttribute("aria-checked");s.setAttribute("aria-checked",String(t)),a[r]=t,this.pipeline.setUniform(r,t),0<e.detail&&s.blur()}),t.append(i,s),t}resetSettings(){var e=this.settingsFilter;e&&(this.filterValues.delete(e.id),this.pushValues(e),this.showSettings(e))}matchScore(e,r){let a=e.name.toLowerCase(),i=e.description.toLowerCase(),s=a.split(/[^a-z0-9]+/),l=i.split(/[^a-z0-9]+/),o=0;for(let t of r){let e=0;if(a.startsWith(t)?e=100:s.some(e=>e.startsWith(t))?e=60:a.includes(t)?e=30:l.some(e=>e.startsWith(t))?e=15:i.includes(t)&&(e=5),0===e)return 0;o+=e}return o}refreshFilterList(){let e=this.searchInput.value.toLowerCase().split(/\s+/).filter(Boolean),r=0<e.length,t=new Map,a=[];for(var i of this.filters){var s,l=r?this.matchScore(i,e):1;0===l?this.filterButtons.get(i.id)?.classList.add("hidden"):(t.set(i.category,(t.get(i.category)??0)+1),s=this.selectedCategories.has(i.category),this.filterButtons.get(i.id)?.classList.toggle("hidden",!s),s&&a.push({filter:i,score:l}))}r&&a.sort((e,t)=>t.score-e.score),this.visibleFilters=a.map(e=>e.filter),a.forEach(({filter:e},t)=>{e=this.filterButtons.get(e.id);e&&(e.style.order=r?String(t):"")}),this.filterEmpty.classList.toggle("hidden",0<a.length),this.updateCategoryPanel(t)}buildCategoryPanel(){for(let e of p){var t=document.createElement("button"),r=(t.type="button",t.setAttribute("role","checkbox"),t.className=["w-full flex items-center gap-3 py-2 text-left rounded-md","focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500","disabled:cursor-default"].join(" "),document.createElement("span")),a=(r.className="flex items-center justify-center w-6 h-6 rounded-md bg-neutral-800 text-neutral-100 shrink-0 transition-colors",document.createElement("span")),i=(a.className="flex items-baseline gap-1.5",document.createElement("span")),s=(i.className="text-sm",i.textContent=w[e],document.createElement("span"));s.className="text-xs text-neutral-500",a.append(i,s),t.append(r,a),t.addEventListener("click",()=>{this.selectedCategories.has(e)?this.selectedCategories.delete(e):this.selectedCategories.add(e),this.refreshFilterList()}),this.categoryRows.set(e,{button:t,box:r,label:i,count:s}),this.categoryList.appendChild(t)}}updateCategoryPanel(e){let t=0,r=0;for(var[a,i]of this.categoryRows){var s=e.get(a)??0,l=0===s,a=!l&&this.selectedCategories.has(a);i.button.disabled=l,i.button.setAttribute("aria-checked",String(a)),i.button.classList.toggle("opacity-40",l),i.label.classList.toggle("text-neutral-200",!l),i.label.classList.toggle("text-neutral-500",l),i.count.textContent=`(${s})`,i.box.innerHTML=a?'<svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>':"",l||(t++,a&&r++)}var o=0<t&&r===t,o=(this.categorySelectAll.textContent=o?"Clear all":"Select all",this.categorySelectAll.disabled=0===t,p.filter(e=>this.selectedCategories.has(e)));this.categoryLabel.textContent=o.length===p.length?"All categories":0===o.length?"No categories":o.map(e=>w[e]).join(", ")}toggleAllCategories(){var e=p.every(e=>this.selectedCategories.has(e));this.selectedCategories=new Set(e?[]:p),this.refreshFilterList()}get isCategoryPanelOpen(){return!this.categoryPanel.classList.contains("hidden")}setCategoryPanel(e){this.categoryPanel.classList.toggle("hidden",!e),this.categoryBtn.setAttribute("aria-expanded",String(e)),e?([...this.categoryRows.values()].find(e=>!e.button.disabled)?.button??this.categorySelectAll).focus():(e=document.activeElement)&&this.categoryPanel.parentElement?.contains(e)&&e.blur()}focusSearch(){this.searchInput.focus(),this.searchInput.select()}async loadPreviews(){try{var e,t;for([e,t]of await a(v.list(),y)){var r=this.previewImages.get(e);r&&(r.src=t,r.classList.remove("opacity-0"))}}catch(e){console.warn("Could not build filter previews:",e)}}buildAspectPanel(){for(let t of x){let e=document.createElement("button");e.type="button",e.textContent=t.label,e.className=["text-xs text-neutral-300 px-3 py-1.5 rounded-lg border transition-colors","hover:bg-neutral-800/50","focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"].join(" "),e.addEventListener("click",()=>{this.aspectId=t.id,this.applyAspect(),e.blur()}),this.aspectButtons.set(t.id,e),this.aspectList.appendChild(e)}}applyAspect(){var e,t,r=x.find(e=>e.id===this.aspectId)??x[0];this.pipeline.setAspect(r.ratio??screen.width/screen.height);for([e,t]of this.aspectButtons){var a=e===r.id;t.classList.toggle("border-rose-600",a),t.classList.toggle("bg-rose-950/30",a),t.classList.toggle("border-neutral-800",!a)}}buildFormatPanel(){for(let e of["jpg","png"]){var t=document.createElement("button");t.type="button",t.textContent=e.toUpperCase(),t.className=["text-xs text-neutral-300 px-2.5 py-1 rounded-md border transition-colors","hover:bg-neutral-800/50","focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"].join(" "),t.addEventListener("click",()=>{this.format=e;try{localStorage.setItem(S,e)}catch{}this.highlightFormat()}),this.formatButtons.set(e,t),this.formatList.appendChild(t)}this.highlightFormat()}highlightFormat(){for(var[e,t]of this.formatButtons){e=e===this.format;t.classList.toggle("border-rose-600",e),t.classList.toggle("bg-rose-950/30",e),t.classList.toggle("border-neutral-800",!e)}}async downloadCapture(e){let t="png"===this.format?"image/png":"image/jpeg",r=e.dataUrl,a=null;try{e.dataUrl.startsWith("data:"+t)||(a=URL.createObjectURL((i=e.dataUrl,s=t,await new Promise((t,r)=>{let a=new Image;a.onload=()=>{var e=document.createElement("canvas");e.width=a.naturalWidth,e.height=a.naturalHeight,e.getContext("2d").drawImage(a,0,0),e.toBlob(e=>e?t(e):r(new Error("Could not convert image")),s,.95)},a.onerror=()=>r(new Error("Could not read image")),a.src=i}))),r=a)}catch(e){return void console.error(e)}var i,s,l=document.createElement("a");if(l.href=r,l.download=`peekaboo-${e.id}.`+this.format,document.body.appendChild(l),l.click(),l.remove(),a){let e=a;setTimeout(()=>URL.revokeObjectURL(e),1e4)}}toggleStats(){var e=this.statsEl.classList.contains("hidden");this.statsEl.classList.toggle("hidden",!e),window.clearInterval(this.statsTimer),e&&(this.updateStats(),this.statsTimer=window.setInterval(()=>this.updateStats(),500))}updateStats(){var e=x.find(e=>e.id===this.aspectId),t=this.webcam.settings,t=t?`${t.width??"?"}×${t.height??"?"} @ `+(Math.round(t.frameRate??0)||"?"):"-";this.statsEl.textContent=["FPS     "+Math.round(this.pipeline.fps),"Camera  "+t,`Frames  ${Math.round(this.pipeline.sourceFps)||"-"} in / ${Math.round(this.pipeline.fps)} drawn`,`Draw    ${this.pipeline.drawMs.toFixed(1)}ms`,`Size    ${this.canvas.width}×`+this.canvas.height,"Ratio   "+(e?.label??"-"),"Filter  "+(this.pipeline.currentFilter?.name??"none")].join(`
+`)}get isFullLayout(){return document.body.classList.contains("booth-full")}toggleFullLayout(){this.isFullLayout?this.exitFullLayout():this.enterFullLayout()}enterFullLayout(){document.body.classList.add("booth-full"),document.documentElement.requestFullscreen?.()?.catch(()=>{}),this.hint("Esc to exit · Space to capture · ← → filters")}exitFullLayout(){document.body.classList.remove("booth-full"),document.fullscreenElement&&document.exitFullscreen()}toggleMirror(){var e=this.canvas.classList.toggle("mirrored");this.hint(e?"Mirror on":"Mirror off")}hint(e){this.isFullLayout&&(this.fullscreenHint.textContent=e,this.fullscreenHint.classList.remove("hidden"),window.clearTimeout(this.hintTimer),this.hintTimer=window.setTimeout(()=>this.fullscreenHint.classList.add("hidden"),2500))}onKey(e){if(!(e.ctrlKey||e.metaKey||e.altKey)){var t=e.target;if(!t?.closest("input, textarea, select, [contenteditable]")){var r=!this.galleryModal.classList.contains("hidden");if("Escape"===e.key)this.isCategoryPanelOpen?this.setCategoryPanel(!1):r?this.closeGallery():this.isFullLayout&&this.exitFullLayout();else if(!r&&!t?.closest("#category-panel, #settings-panel"))switch(e.key){case"/":this.isFullLayout||(e.preventDefault(),this.focusSearch());break;case" ":e.preventDefault(),e.repeat||this.captureBtn.disabled||this.capture();break;case"ArrowLeft":case"ArrowUp":e.preventDefault(),this.stepFilter(-1);break;case"ArrowRight":case"ArrowDown":e.preventDefault(),this.stepFilter(1);break;case"f":case"F":e.repeat||this.toggleFullLayout();break;case"m":case"M":e.repeat||this.toggleMirror();break;case"n":case"N":e.repeat||this.toggleStats()}}}}async capture(){e(this.canvas,this.pipeline.currentFilter?.id??null)?(this.flashCapture(),this.updateGalleryCount(),this.hint("Saved to gallery")):this.cameraStatus.textContent="Storage full — delete some captures first"}flashCapture(){this.captureFlash.classList.remove("hidden"),this.captureFlash.style.opacity="0.7",requestAnimationFrame(()=>{this.captureFlash.style.transition="opacity 300ms ease",this.captureFlash.style.opacity="0",setTimeout(()=>{this.captureFlash.classList.add("hidden"),this.captureFlash.style.transition="",this.captureFlash.style.opacity=""},300)})}updateGalleryCount(){var e=c().length;0<e?(this.galleryCount.textContent=String(e),this.galleryCount.classList.remove("hidden")):this.galleryCount.classList.add("hidden")}openGallery(){this.galleryModal.classList.remove("hidden"),this.renderGallery(),document.body.style.overflow="hidden"}closeGallery(){this.galleryModal.classList.add("hidden"),document.body.style.overflow=""}renderGallery(){var e=c().slice().reverse();if(this.galleryGrid.innerHTML="",0===e.length)this.galleryEmpty.classList.remove("hidden"),this.galleryEmpty.classList.add("flex"),this.galleryClear.disabled=!0;else{this.galleryEmpty.classList.add("hidden"),this.galleryEmpty.classList.remove("flex"),this.galleryClear.disabled=!1;for(var t of e)this.galleryGrid.appendChild(this.createCaptureTile(t))}}createCaptureTile(e){let r=document.createElement("div");r.className="relative group rounded-lg overflow-hidden bg-neutral-900 aspect-video";var t=document.createElement("img"),a=(t.src=e.dataUrl,t.alt=h(e.timestamp),t.className="w-full h-full object-cover",t.loading="lazy",document.createElement("div")),i=(a.className=["gallery-tile-overlay absolute inset-0 bg-neutral-950/70 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100","transition-opacity flex flex-col items-end justify-between p-2"].join(" "),document.createElement("span")),s=(i.className="text-xs text-neutral-300 w-full text-left leading-snug",i.textContent=h(e.timestamp),document.createElement("div")),l=(s.className="flex gap-1",document.createElement("button")),o=(l.type="button",l.addEventListener("click",()=>{this.downloadCapture(e)}),l.className="p-1.5 rounded-md bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors",l.setAttribute("aria-label","Download photo"),l.innerHTML='<svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',document.createElement("button"));return o.type="button",o.className="p-1.5 rounded-md bg-neutral-800 hover:bg-rose-700 text-neutral-300 hover:text-white transition-colors",o.setAttribute("aria-label","Delete photo"),o.innerHTML='<svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',o.addEventListener("click",()=>{var t;t=e.id,u(c().filter(e=>e.id!==t)),r.remove(),this.updateGalleryCount(),0===c().length&&(this.galleryEmpty.classList.remove("hidden"),this.galleryEmpty.classList.add("flex"),this.galleryClear.disabled=!0)}),s.appendChild(l),s.appendChild(o),a.appendChild(i),a.appendChild(s),r.appendChild(t),r.appendChild(a),r}bindEvents(){this.captureBtn.addEventListener("click",()=>{this.capture()}),this.clearFilterBtn.addEventListener("click",()=>this.clearFilter()),this.settingsReset.addEventListener("click",()=>{this.resetSettings(),this.settingsReset.blur()}),this.searchInput.addEventListener("input",()=>this.refreshFilterList()),this.searchInput.addEventListener("focus",()=>this.searchHint.classList.add("hidden")),this.searchInput.addEventListener("blur",()=>this.searchHint.classList.toggle("hidden",""!==this.searchInput.value)),this.searchInput.addEventListener("keydown",e=>{"Escape"===e.key?(e.stopPropagation(),this.searchInput.value?(this.searchInput.value="",this.refreshFilterList()):this.searchInput.blur()):"Enter"===e.key&&((e=this.visibleFilters[0])&&this.applyFilter(e),this.searchInput.blur())}),this.categoryBtn.addEventListener("click",()=>this.setCategoryPanel(!this.isCategoryPanelOpen)),this.categorySelectAll.addEventListener("click",()=>this.toggleAllCategories()),document.addEventListener("pointerdown",e=>{this.isCategoryPanelOpen&&(e=e.target,this.categoryPanel.contains(e)||this.categoryBtn.contains(e)||this.setCategoryPanel(!1))}),this.galleryBtn.addEventListener("click",()=>this.openGallery()),this.galleryClose.addEventListener("click",()=>this.closeGallery()),this.galleryClear.addEventListener("click",()=>{confirm("Delete all captures?")&&(localStorage.removeItem(b),this.updateGalleryCount(),this.renderGallery())}),this.retryBtn.addEventListener("click",()=>{this.startCamera()}),this.cameraSelect.addEventListener("change",()=>{var e=this.cameraSelect.value;e&&this.startCamera(e)}),document.addEventListener("keydown",e=>this.onKey(e)),document.addEventListener("keyup",e=>{" "!==e.key||e.target?.closest("input, textarea, select, #category-panel, #settings-panel")||e.preventDefault()}),this.fullscreenBtn.addEventListener("click",()=>this.toggleFullLayout()),document.addEventListener("fullscreenchange",()=>{document.fullscreenElement||document.body.classList.remove("booth-full")}),window.addEventListener("resize",()=>{"full"===this.aspectId&&this.applyAspect()}),this.galleryModal.addEventListener("click",e=>{e.target===this.galleryModal&&this.closeGallery()})}}).init();})()
