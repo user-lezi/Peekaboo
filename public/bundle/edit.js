@@ -1,4 +1,4 @@
-(()=>{function n({uniforms:e={},functions:t=[],body:r}){return`#version 300 es
+(()=>{function l({uniforms:e={},functions:t=[],body:r}){return`#version 300 es
   precision highp float;
   in vec2 vUv;
   out vec4 fragColor;
@@ -7,7 +7,7 @@
   uniform vec2 uCrop;
   ${Object.entries(e).map(([e,t])=>`uniform ${t} ${e};`).join(`
 `)}
-  ${(e=>{let i=[],a=new Set,o=e=>{if(!i.includes(e)){var t,r=s[e];if(void 0===r)throw new Error(`Unknown helper function "${e}". Known: `+Object.keys(s).join(", "));if(a.has(e))throw new Error(`Helper function "${e}" depends on itself`);a.add(e);for(t of Object.keys(s))t!==e&&new RegExp(`\\b${t}\\b`).test(r)&&o(t);a.delete(e),i.push(e)}};return e.forEach(o),i})(t).map(e=>s[e]).join(`
+  ${(e=>{let a=[],o=new Set,i=e=>{if(!a.includes(e)){var t,r=s[e];if(void 0===r)throw new Error(`Unknown helper function "${e}". Known: `+Object.keys(s).join(", "));if(o.has(e))throw new Error(`Helper function "${e}" depends on itself`);o.add(e);for(t of Object.keys(s))t!==e&&new RegExp(`\\b${t}\\b`).test(r)&&i(t);o.delete(e),a.push(e)}};return e.forEach(i),a})(t).map(e=>s[e]).join(`
 `)}
 
   void main() {
@@ -15,8 +15,8 @@
     ${r}
     fragColor = color;
   }
-  `}function l(e,t,r){t=e.createShader(t);if(e.shaderSource(t,r),e.compileShader(t),e.getShaderParameter(t,e.COMPILE_STATUS))return t;throw r=e.getShaderInfoLog(t),e.deleteShader(t),new Error(`Shader compile failed:
-`+r)}function e(e){var t=document.getElementById(e);if(t)return t;throw new Error(`Element #${e} not found`)}var t,r,s,a,i;t=[{id:"edge-detect",name:"Edge Detect",description:"Sobel outlines",category:"analysis",functions:["luma"],uniforms:{uThickness:"float",uStrength:"float",uThreshold:"float",uKeepImage:"float",uEdgeColor:"vec3",uInvert:"bool"},values:{uThickness:1,uStrength:2,uThreshold:.2,uKeepImage:0,uEdgeColor:[1,1,1],uInvert:!1},controls:{uThickness:{type:"range",label:"Thickness",min:.5,max:4,step:.1,unit:"px"},uStrength:{type:"range",label:"Strength",min:.5,max:8,step:.1},uThreshold:{type:"range",label:"Threshold",min:0,max:1,step:.01},uKeepImage:{type:"range",label:"Keep image",min:0,max:1,step:.01},uEdgeColor:{type:"color",label:"Edge color"},uInvert:{type:"toggle",label:"Invert"}},body:`
+  `}function n(e,t,r){t=e.createShader(t);if(e.shaderSource(t,r),e.compileShader(t),e.getShaderParameter(t,e.COMPILE_STATUS))return t;throw r=e.getShaderInfoLog(t),e.deleteShader(t),new Error(`Shader compile failed:
+`+r)}function e(e){var t=document.getElementById(e);if(t)return t;throw new Error(`Element #${e} not found`)}var t,r,s,o,a;t=[{id:"edge-detect",name:"Edge Detect",description:"Sobel outlines",category:"analysis",functions:["luma"],uniforms:{uThickness:"float",uStrength:"float",uThreshold:"float",uKeepImage:"float",uEdgeColor:"vec3",uInvert:"bool"},values:{uThickness:1,uStrength:2,uThreshold:.2,uKeepImage:0,uEdgeColor:[1,1,1],uInvert:!1},controls:{uThickness:{type:"range",label:"Thickness",min:.5,max:4,step:.1,unit:"px"},uStrength:{type:"range",label:"Strength",min:.5,max:8,step:.1},uThreshold:{type:"range",label:"Threshold",min:0,max:1,step:.01},uKeepImage:{type:"range",label:"Keep image",min:0,max:1,step:.01},uEdgeColor:{type:"color",label:"Edge color"},uInvert:{type:"toggle",label:"Invert"}},body:`
     vec2 t = uThickness / vec2(textureSize(uTexture, 0));
 
     float tl = luma(texture(uTexture, vUv + vec2(-t.x, -t.y)).rgb);
@@ -64,158 +64,67 @@
     if (uInvert) depth = 1.0 - depth;
 
     color.rgb = uColormap ? turbo(depth) : vec3(depth);
-  `},{id:"buckshot",name:"Buckshot",description:"Buckshot roulette filter.",category:"stylize",functions:["bayer4x4"],uniforms:{uExposure:"float",uContrast:"float",uSaturation:"float",uPixelate:"bool",uPixelSize:"float",uPosterize:"bool",uLevels:"float",uDither:"float",uChroma:"float",uVignette:"float",uGrain:"float",uTint:"vec3",uTintStrength:"float"},values:{uExposure:1,uContrast:1.05,uSaturation:.9,uPixelate:!0,uPixelSize:3,uPosterize:!0,uLevels:16,uDither:.35,uChroma:.07,uVignette:1,uGrain:.2,uTint:[.95,1.03,.9],uTintStrength:.15},controls:{uExposure:{type:"range",label:"Exposure",min:.5,max:2,step:.01},uContrast:{type:"range",label:"Contrast",min:.5,max:2,step:.01},uSaturation:{type:"range",label:"Saturation",min:0,max:2,step:.01},uPixelate:{type:"toggle",label:"Pixelate"},uPixelSize:{type:"range",label:"Pixel size",min:.5,max:6,step:.1,unit:"px"},uPosterize:{type:"toggle",label:"Posterize"},uLevels:{type:"range",label:"Color levels",min:2,max:16,step:1},uDither:{type:"range",label:"Dither",min:0,max:1,step:.01},uChroma:{type:"range",label:"Aberration",min:0,max:2,step:.01},uVignette:{type:"range",label:"Vignette",min:0,max:2,step:.01},uGrain:{type:"range",label:"Grain",min:0,max:1,step:.01},uTint:{type:"color",label:"Tint"},uTintStrength:{type:"range",label:"Tint strength",min:0,max:1,step:.01}},body:`
-  vec2 px = 1.0 / vec2(textureSize(uTexture, 0));
-  vec2 uv = vUv;
-
-  if (uPixelate) {
-    vec2 cell = px * uPixelSize;
-    uv = floor(uv / cell) * cell + cell * 0.5;
-  }
-
-  vec2 dir = uv - vec2(0.5);
-  float dist = length(dir / uCrop);   
-  float ca = uChroma * dist * dist;
-
-  vec3 col;
-  col.r = texture(uTexture, uv + dir * ca).r;
-  col.g = texture(uTexture, uv).g;
-  col.b = texture(uTexture, uv - dir * ca).b;
-
-  col *= uExposure;
-  col = mix(col, col * uTint, uTintStrength);
-
-  if (uPosterize) {
-    float threshold = bayer4x4(floor(uv / px));
-    vec3 q = floor(col * uLevels + threshold * uDither);
-    col = q / (uLevels - 1.0);
-  }
-
-  col = (col - 0.5) * uContrast + 0.5;
-  float peak = max(col.r, max(col.g, col.b));
-  col = peak <= 1e-5
-    ? vec3(peak)
-    : vec3(peak) - (vec3(peak) - col) * uSaturation;
-  col = clamp(col, 0.0, 1.0);
-
-  float vignette = smoothstep(0.5, 0.9, dist) * uVignette;
-  col *= clamp(1.0 - vignette, 0.0, 1.0);
-
-  float n = fract(sin(dot(floor(uv / px), vec2(12.9898, 78.233)) + uTime * 37.0) * 43758.5453);
-  col += (n - 0.5) * (px.x + px.y) * 2.0 * uGrain;
-
-  color = vec4(clamp(col, 0.0, 1.0), 1.0);
-`},{id:"kuwahara",name:"Kuwahara",description:"Painterly oil paint look",category:"stylize",uniforms:{uRadius:"int",uOffset:"vec3"},values:{uRadius:4,uOffset:[0,0,0]},controls:{uRadius:{type:"range",label:"Radius",min:1,max:16,step:1,unit:"px"}},body:`
+  `},{id:"box-blur",name:"Box Blur",description:"A simple, fast blur",category:"blur",uniforms:{uSize:"float"},values:{uSize:3},controls:{uSize:{type:"range",label:"Size",min:0,max:20,step:.5,unit:"px"}},body:`
+  if (uSize <= 0.001) {
+    // if zero lol
+    color = texture(uTexture, vUv);
+  } else {
     vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
+    vec2 stride = texel * uSize / 4.0;
+    vec4 sum = vec4(0.0);
+    int samples = 0;
 
-    vec3 m0 = uOffset; vec3 m1 = uOffset; vec3 m2 = uOffset; vec3 m3 = uOffset;
-    vec3 s0 = uOffset; vec3 s1 = uOffset; vec3 s2 = uOffset; vec3 s3 = uOffset;
-    float n0 = 0.0; float n1 = 0.0; float n2 = 0.0; float n3 = 0.0;
-
-    for (int j = -uRadius; j <= uRadius; j++) {
-      for (int i = -uRadius; i <= uRadius; i++) {
-        vec2 ofs = vec2(float(i), float(j));
-        vec3 c = texture(uTexture, vUv + ofs * texel).rgb;
-        float w = 1.0 / (1.0 + length(ofs)); // weight_for_dist, swap for another curve
-        vec3 cw = c * w;
-        vec3 ccw = c * c * w;
-
-        if (i <= 0 && j <= 0) { m0 += cw; s0 += ccw; n0 += w; }
-        if (i >= 0 && j <= 0) { m1 += cw; s1 += ccw; n1 += w; }
-        if (i >= 0 && j >= 0) { m2 += cw; s2 += ccw; n2 += w; }
-        if (i <= 0 && j >= 0) { m3 += cw; s3 += ccw; n3 += w; }
+    for (int x = -4; x <= 4; x++) {
+      for (int y = -4; y <= 4; y++) {
+        sum += texture(uTexture, vUv + vec2(x, y) * stride);
+        samples++;
       }
     }
 
-    float minSigma2 = 1e20;
-    vec3 best = color.rgb;
-
-    m0 /= n0; s0 = abs(s0 / n0 - m0 * m0);
-    float sigma0 = s0.r + s0.g + s0.b;
-    if (sigma0 < minSigma2) { minSigma2 = sigma0; best = m0; }
-
-    m1 /= n1; s1 = abs(s1 / n1 - m1 * m1);
-    float sigma1 = s1.r + s1.g + s1.b;
-    if (sigma1 < minSigma2) { minSigma2 = sigma1; best = m1; }
-
-    m2 /= n2; s2 = abs(s2 / n2 - m2 * m2);
-    float sigma2 = s2.r + s2.g + s2.b;
-    if (sigma2 < minSigma2) { minSigma2 = sigma2; best = m2; }
-
-    m3 /= n3; s3 = abs(s3 / n3 - m3 * m3);
-    float sigma3 = s3.r + s3.g + s3.b;
-    if (sigma3 < minSigma2) { minSigma2 = sigma3; best = m3; }
-
-    color = vec4(best, 1.0);
-  `},{id:"oil-painting",name:"Oil Painting",description:"Blotchy brush strokes",category:"stylize",functions:["luma"],uniforms:{uRadius:"int",uLevels:"int"},values:{uRadius:4,uLevels:14},controls:{uRadius:{type:"range",label:"Brush size",min:1,max:8,step:1,unit:"px"},uLevels:{type:"range",label:"Detail levels",min:4,max:24,step:1}},body:`
+    color = sum / float(samples);
+  }
+  `},{id:"directional-blur",name:"Directional Blur",description:"Streaks in one direction",category:"blur",uniforms:{uLength:"float",uAngle:"float"},values:{uLength:30,uAngle:0},controls:{uLength:{type:"range",label:"Length",min:0,max:120,step:1,unit:"px"},uAngle:{type:"range",label:"Angle",min:0,max:180,step:1,unit:"°"}},body:`
     vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
-    float levels = float(uLevels);
-
-    float count[24];
-    vec3 sum[24];
-    for (int i = 0; i < 24; i++) {
-      count[i] = 0.0;
-      sum[i] = vec3(0.0);
+    float a = radians(uAngle);
+    vec2 line = vec2(cos(a), sin(a)) * texel * uLength;
+    vec4 sum = vec4(0.0);
+    for (int i = 0; i < 32; i++) {
+      float t = float(i) / 31.0 - 0.5;
+      sum += texture(uTexture, vUv + line * t);
     }
-
-    for (int dy = -uRadius; dy <= uRadius; dy++) {
-      for (int dx = -uRadius; dx <= uRadius; dx++) {
-        if (dx * dx + dy * dy > uRadius * uRadius) continue; // round brush
-
-        vec3 c = texture(uTexture, vUv + vec2(float(dx), float(dy)) * texel).rgb;
-        int bin = int(min(luma(c) * levels, levels - 1.0));
-        count[bin] += 1.0;
-        sum[bin] += c;
-      }
-    }
-
-    // paint with the busiest brightness group
-    float bestCount = 0.0;
-    vec3 painted = color.rgb;
-    for (int i = 0; i < 24; i++) {
-      if (count[i] > bestCount) {
-        bestCount = count[i];
-        painted = sum[i] / count[i];
+    color = sum / 32.0;
+  `},{id:"gaussian-blur",name:"Gaussian Blur",description:"Soft, even blur",category:"blur",uniforms:{uRadius:"float"},values:{uRadius:8},controls:{uRadius:{type:"range",label:"Radius",min:0,max:40,step:.5,unit:"px"}},body:`
+    vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
+    vec2 stride = texel * uRadius / 4.0;
+    vec4 sum = vec4(0.0);
+    float total = 0.0;
+    for (int x = -4; x <= 4; x++) {
+      for (int y = -4; y <= 4; y++) {
+        float w = exp(-float(x * x + y * y) / 8.0);
+        sum += texture(uTexture, vUv + vec2(x, y) * stride) * w;
+        total += w;
       }
     }
-    color.rgb = painted;
-  `},{id:"psx-horror",name:"PSX Horror",description:"Low-res dithered dark vignette",category:"stylize",functions:["hash21","bayer4x4"],uniforms:{uPixelRes:"float",uColorSteps:"int",uNoise:"float",uDither:"bool",uDitherStrength:"float",uGlow:"bool",uGlowStrength:"float",uGlowSpread:"float",uVintage:"bool",uVintageStrength:"float"},values:{uPixelRes:240,uColorSteps:16,uNoise:.1,uDither:!0,uDitherStrength:.3,uGlow:!0,uGlowStrength:.4,uGlowSpread:.005,uVintage:!0,uVintageStrength:.8},controls:{uPixelRes:{type:"range",label:"Resolution",min:64,max:512,step:1,unit:"px"},uColorSteps:{type:"range",label:"Color steps",min:2,max:64,step:1},uNoise:{type:"range",label:"Noise",min:0,max:1,step:.01},uDither:{type:"toggle",label:"Dither"},uDitherStrength:{type:"range",label:"Dither strength",min:0,max:1,step:.01},uGlow:{type:"toggle",label:"Glow"},uGlowStrength:{type:"range",label:"Glow strength",min:0,max:1,step:.01},uGlowSpread:{type:"range",label:"Glow spread",min:.001,max:.01,step:5e-4},uVintage:{type:"toggle",label:"Dark edges"},uVintageStrength:{type:"range",label:"Edge strength",min:0,max:1,step:.01}},body:`
-      vec2 uv = (vUv - 0.5) / uCrop + 0.5;
-  
-      vec2 snapped = floor(uv * uPixelRes) / uPixelRes;
-      vec3 c = texture(uTexture, 0.5 + (snapped - 0.5) * uCrop).rgb;
-  
-      if (uGlow) {
-        vec3 glow = vec3(0.0);
-        for (int x = -1; x <= 1; x++) {
-          for (int y = -1; y <= 1; y++) {
-            vec2 ofs = vec2(float(x), float(y)) * uGlowSpread;
-            glow += texture(uTexture, vUv + ofs * uCrop).rgb;
-          }
-        }
-        c += glow / 9.0 * uGlowStrength;
-      }
-  
-      float steps = float(uColorSteps);
-      c = floor(c * steps + 0.5) / steps;
-  
-      c += (hash21(uv + uTime) - 0.5) * uNoise;
-  
-      if (uDither) {
-        // the original matrix is index / 16, the shared helper is (index + 0.5) / 16
-        float threshold = bayer4x4(gl_FragCoord.xy) - 0.5 / 16.0;
-        c += uDitherStrength * (threshold - 0.5);
-      }
-  
-      if (uVintage) {
-        float edge = smoothstep(0.4, 0.8, distance(uv, vec2(0.5)));
-        c = mix(c, vec3(0.0), edge * uVintageStrength);
-      }
-  
-      color.rgb = clamp(c, 0.0, 1.0);
-    `},{id:"invert",name:"Invert",description:"Flips every color",category:"color",body:`
+    color = sum / total;
+  `},{id:"duotone",name:"Duotone",description:"Two color gradient map",category:"color",uniforms:{uShadow:"vec3",uHighlight:"vec3",uMix:"float"},values:{uShadow:[.1,.05,.3],uHighlight:[1,.6,.3],uMix:1},controls:{uShadow:{type:"color",label:"Shadows"},uHighlight:{type:"color",label:"Highlights"},uMix:{type:"range",label:"Strength",min:0,max:1,step:.01}},body:`
+    float lum = dot(color.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 mapped = mix(uShadow, uHighlight, lum);
+    color.rgb = mix(color.rgb, mapped, uMix);
+  `},{id:"invert",name:"Invert",description:"Flips every color",category:"color",body:`
       color.rgb = 1.0 - color.rgb;
-    `},{id:"threshold",name:"Threshold",description:"Black and white",category:"color",uniforms:{threshold:"float",noise:"float",invert:"bool"},values:{threshold:.5,noise:0,invert:!1},controls:{threshold:{type:"range",label:"Threshold",min:0,max:1,step:.01},noise:{type:"range",label:"Noise",min:0,max:1,step:.01},invert:{type:"toggle",label:"Invert"}},body:`
+    `},{id:"posterize",name:"Posterize",description:"Reduces color levels per channel for a flat, poster-like look",category:"color",uniforms:{uLevels:"float"},values:{uLevels:4},controls:{uLevels:{type:"range",label:"Levels",min:2,max:32,step:1}},body:`
+    vec4 texColor = texture(uTexture, vUv);
+    float steps = max(2.0, uLevels) - 1.0;
+    vec3 posterized = floor(texColor.rgb * steps + 0.5) / steps;
+    color = vec4(posterized, texColor.a);
+  `},{id:"sepia",name:"Sepia",description:"Old photo tone",category:"color",body:`
+    vec3 tone = vec3(
+      dot(color.rgb, vec3(0.393, 0.769, 0.189)),
+      dot(color.rgb, vec3(0.349, 0.686, 0.168)),
+      dot(color.rgb, vec3(0.272, 0.534, 0.131))
+    );
+    color.rgb = clamp(tone, 0.0, 1.0);
+  `},{id:"threshold",name:"Threshold",description:"Black and white",category:"color",uniforms:{threshold:"float",noise:"float",invert:"bool"},values:{threshold:.5,noise:0,invert:!1},controls:{threshold:{type:"range",label:"Threshold",min:0,max:1,step:.01},noise:{type:"range",label:"Noise",min:0,max:1,step:.01},invert:{type:"toggle",label:"Invert"}},body:`
       vec2 px = 1.0 / vec2(textureSize(uTexture, 0));
       float lum = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
       float frame = mod(floor(uTime * 24.0), 1024.0);
@@ -225,18 +134,7 @@
       int val = lum <= threshold ? 0 : 1;
       if(invert) val = 1 - val;
       color.rgb = vec3(val);
-    `},{id:"sepia",name:"Sepia",description:"Old photo tone",category:"color",body:`
-    vec3 tone = vec3(
-      dot(color.rgb, vec3(0.393, 0.769, 0.189)),
-      dot(color.rgb, vec3(0.349, 0.686, 0.168)),
-      dot(color.rgb, vec3(0.272, 0.534, 0.131))
-    );
-    color.rgb = clamp(tone, 0.0, 1.0);
-  `},{id:"duotone",name:"Duotone",description:"Two color gradient map",category:"color",uniforms:{uShadow:"vec3",uHighlight:"vec3",uMix:"float"},values:{uShadow:[.1,.05,.3],uHighlight:[1,.6,.3],uMix:1},controls:{uShadow:{type:"color",label:"Shadows"},uHighlight:{type:"color",label:"Highlights"},uMix:{type:"range",label:"Strength",min:0,max:1,step:.01}},body:`
-    float lum = dot(color.rgb, vec3(0.299, 0.587, 0.114));
-    vec3 mapped = mix(uShadow, uHighlight, lum);
-    color.rgb = mix(color.rgb, mapped, uMix);
-  `},{id:"data-mosh",name:"Data Mosh",description:"Broken video blocks",category:"noise",uniforms:{uBlockSize:"float",uAmount:"float",uSmear:"float",uSpeed:"float"},values:{uBlockSize:32,uAmount:.3,uSmear:.5,uSpeed:6},controls:{uBlockSize:{type:"range",label:"Block size",min:8,max:96,step:1,unit:"px"},uAmount:{type:"range",label:"Amount",min:0,max:1,step:.01},uSmear:{type:"range",label:"Smear",min:0,max:1,step:.01},uSpeed:{type:"range",label:"Speed",min:0,max:20,step:.5,unit:"/s"}},body:`
+    `},{id:"data-mosh",name:"Data Mosh",description:"Broken video blocks",category:"noise",uniforms:{uBlockSize:"float",uAmount:"float",uSmear:"float",uSpeed:"float"},values:{uBlockSize:32,uAmount:.3,uSmear:.5,uSpeed:6},controls:{uBlockSize:{type:"range",label:"Block size",min:8,max:96,step:1,unit:"px"},uAmount:{type:"range",label:"Amount",min:0,max:1,step:.01},uSmear:{type:"range",label:"Smear",min:0,max:1,step:.01},uSpeed:{type:"range",label:"Speed",min:0,max:20,step:.5,unit:"/s"}},body:`
       vec2 size = vec2(textureSize(uTexture, 0));
       vec2 block = uBlockSize / size;                 
       vec2 cell = floor(vUv / block);                
@@ -315,29 +213,273 @@
       }
   
       color = vec4(clamp(ycbcrToRgb(result), 0.0, 1.0), 1.0);
-    `},{id:"directional-blur",name:"Directional Blur",description:"Streaks in one direction",category:"blur",uniforms:{uLength:"float",uAngle:"float"},values:{uLength:30,uAngle:0},controls:{uLength:{type:"range",label:"Length",min:0,max:120,step:1,unit:"px"},uAngle:{type:"range",label:"Angle",min:0,max:180,step:1,unit:"°"}},body:`
+    `},{id:"buckshot",name:"Buckshot",description:"Buckshot roulette filter.",category:"stylize",functions:["bayer4x4"],uniforms:{uExposure:"float",uContrast:"float",uSaturation:"float",uPixelate:"bool",uPixelSize:"float",uPosterize:"bool",uLevels:"float",uDither:"float",uChroma:"float",uVignette:"float",uGrain:"float",uTint:"vec3",uTintStrength:"float"},values:{uExposure:1,uContrast:1.05,uSaturation:.9,uPixelate:!0,uPixelSize:3,uPosterize:!0,uLevels:16,uDither:.35,uChroma:.07,uVignette:1,uGrain:.2,uTint:[.95,1.03,.9],uTintStrength:.15},controls:{uExposure:{type:"range",label:"Exposure",min:.5,max:2,step:.01},uContrast:{type:"range",label:"Contrast",min:.5,max:2,step:.01},uSaturation:{type:"range",label:"Saturation",min:0,max:2,step:.01},uPixelate:{type:"toggle",label:"Pixelate"},uPixelSize:{type:"range",label:"Pixel size",min:.5,max:6,step:.1,unit:"px"},uPosterize:{type:"toggle",label:"Posterize"},uLevels:{type:"range",label:"Color levels",min:2,max:16,step:1},uDither:{type:"range",label:"Dither",min:0,max:1,step:.01},uChroma:{type:"range",label:"Aberration",min:0,max:2,step:.01},uVignette:{type:"range",label:"Vignette",min:0,max:2,step:.01},uGrain:{type:"range",label:"Grain",min:0,max:1,step:.01},uTint:{type:"color",label:"Tint"},uTintStrength:{type:"range",label:"Tint strength",min:0,max:1,step:.01}},body:`
+  vec2 px = 1.0 / vec2(textureSize(uTexture, 0));
+  vec2 uv = vUv;
+
+  if (uPixelate) {
+    vec2 cell = px * uPixelSize;
+    uv = floor(uv / cell) * cell + cell * 0.5;
+  }
+
+  vec2 dir = uv - vec2(0.5);
+  float dist = length(dir / uCrop);   
+  float ca = uChroma * dist * dist;
+
+  vec3 col;
+  col.r = texture(uTexture, uv + dir * ca).r;
+  col.g = texture(uTexture, uv).g;
+  col.b = texture(uTexture, uv - dir * ca).b;
+
+  col *= uExposure;
+  col = mix(col, col * uTint, uTintStrength);
+
+  if (uPosterize) {
+    float threshold = bayer4x4(floor(uv / px));
+    vec3 q = floor(col * uLevels + threshold * uDither);
+    col = q / (uLevels - 1.0);
+  }
+
+  col = (col - 0.5) * uContrast + 0.5;
+  float peak = max(col.r, max(col.g, col.b));
+  col = peak <= 1e-5
+    ? vec3(peak)
+    : vec3(peak) - (vec3(peak) - col) * uSaturation;
+  col = clamp(col, 0.0, 1.0);
+
+  float vignette = smoothstep(0.5, 0.9, dist) * uVignette;
+  col *= clamp(1.0 - vignette, 0.0, 1.0);
+
+  float n = fract(sin(dot(floor(uv / px), vec2(12.9898, 78.233)) + uTime * 37.0) * 43758.5453);
+  col += (n - 0.5) * (px.x + px.y) * 2.0 * uGrain;
+
+  color = vec4(clamp(col, 0.0, 1.0), 1.0);
+`},{id:"hex-pixelate",name:"Hex Pixelate",description:"Honeycomb hexagonal mosaic pixelation",category:"stylize",uniforms:{uSize:"float",uAngle:"float"},values:{uSize:20,uAngle:0},controls:{uSize:{type:"range",label:"Size",min:4,max:120,step:1,unit:"px"},uAngle:{type:"range",label:"Rotation",min:-180,max:180,step:1,unit:"deg"}},body:`
+    vec2 res = vec2(textureSize(uTexture, 0));
+    float scale = max(2.0, uSize);
+    vec2 center = res * 0.5;
+    vec2 pos = vUv * res - center;
+
+    float rad = radians(uAngle);
+    float c = cos(rad);
+    float s = sin(rad);
+    mat2 rot = mat2(c, -s, s, c);
+    mat2 invRot = mat2(c, s, -s, c);
+
+    vec2 p = (rot * pos) / scale;
+
+    vec2 r = vec2(1.0, 1.7320508); // 1 : sqrt(3)
+    vec2 h = r * 0.5;
+
+    vec2 a = mod(p, r) - h;
+    vec2 b = mod(p - h, r) - h;
+
+    vec2 gv = dot(a, a) < dot(b, b) ? a : b;
+    vec2 hexCenter = p - gv;
+
+    vec2 samplePos = invRot * (hexCenter * scale) + center;
+    vec2 sampleUv = clamp(samplePos / res, 0.0, 1.0);
+    color = texture(uTexture, sampleUv);
+  `},{id:"kuwahara",name:"Kuwahara",description:"Painterly oil paint look",category:"stylize",uniforms:{uRadius:"int",uOffset:"vec3"},values:{uRadius:4,uOffset:[0,0,0]},controls:{uRadius:{type:"range",label:"Radius",min:1,max:16,step:1,unit:"px"}},body:`
     vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
-    float a = radians(uAngle);
-    vec2 line = vec2(cos(a), sin(a)) * texel * uLength;
-    vec4 sum = vec4(0.0);
-    for (int i = 0; i < 32; i++) {
-      float t = float(i) / 31.0 - 0.5;
-      sum += texture(uTexture, vUv + line * t);
-    }
-    color = sum / 32.0;
-  `},{id:"gaussian-blur",name:"Gaussian Blur",description:"Soft, even blur",category:"blur",uniforms:{uRadius:"float"},values:{uRadius:8},controls:{uRadius:{type:"range",label:"Radius",min:0,max:40,step:.5,unit:"px"}},body:`
-    vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
-    vec2 stride = texel * uRadius / 4.0;
-    vec4 sum = vec4(0.0);
-    float total = 0.0;
-    for (int x = -4; x <= 4; x++) {
-      for (int y = -4; y <= 4; y++) {
-        float w = exp(-float(x * x + y * y) / 8.0);
-        sum += texture(uTexture, vUv + vec2(x, y) * stride) * w;
-        total += w;
+
+    vec3 m0 = uOffset; vec3 m1 = uOffset; vec3 m2 = uOffset; vec3 m3 = uOffset;
+    vec3 s0 = uOffset; vec3 s1 = uOffset; vec3 s2 = uOffset; vec3 s3 = uOffset;
+    float n0 = 0.0; float n1 = 0.0; float n2 = 0.0; float n3 = 0.0;
+
+    for (int j = -uRadius; j <= uRadius; j++) {
+      for (int i = -uRadius; i <= uRadius; i++) {
+        vec2 ofs = vec2(float(i), float(j));
+        vec3 c = texture(uTexture, vUv + ofs * texel).rgb;
+        float w = 1.0 / (1.0 + length(ofs)); // weight_for_dist, swap for another curve
+        vec3 cw = c * w;
+        vec3 ccw = c * c * w;
+
+        if (i <= 0 && j <= 0) { m0 += cw; s0 += ccw; n0 += w; }
+        if (i >= 0 && j <= 0) { m1 += cw; s1 += ccw; n1 += w; }
+        if (i >= 0 && j >= 0) { m2 += cw; s2 += ccw; n2 += w; }
+        if (i <= 0 && j >= 0) { m3 += cw; s3 += ccw; n3 += w; }
       }
     }
-    color = sum / total;
+
+    float minSigma2 = 1e20;
+    vec3 best = color.rgb;
+
+    m0 /= n0; s0 = abs(s0 / n0 - m0 * m0);
+    float sigma0 = s0.r + s0.g + s0.b;
+    if (sigma0 < minSigma2) { minSigma2 = sigma0; best = m0; }
+
+    m1 /= n1; s1 = abs(s1 / n1 - m1 * m1);
+    float sigma1 = s1.r + s1.g + s1.b;
+    if (sigma1 < minSigma2) { minSigma2 = sigma1; best = m1; }
+
+    m2 /= n2; s2 = abs(s2 / n2 - m2 * m2);
+    float sigma2 = s2.r + s2.g + s2.b;
+    if (sigma2 < minSigma2) { minSigma2 = sigma2; best = m2; }
+
+    m3 /= n3; s3 = abs(s3 / n3 - m3 * m3);
+    float sigma3 = s3.r + s3.g + s3.b;
+    if (sigma3 < minSigma2) { minSigma2 = sigma3; best = m3; }
+
+    color = vec4(best, 1.0);
+  `},{id:"oil-painting",name:"Oil Painting",description:"Blotchy brush strokes",category:"stylize",functions:["luma"],uniforms:{uRadius:"int",uLevels:"int"},values:{uRadius:4,uLevels:14},controls:{uRadius:{type:"range",label:"Brush size",min:1,max:8,step:1,unit:"px"},uLevels:{type:"range",label:"Detail levels",min:4,max:24,step:1}},body:`
+    vec2 texel = 1.0 / vec2(textureSize(uTexture, 0));
+    float levels = float(uLevels);
+
+    float count[24];
+    vec3 sum[24];
+    for (int i = 0; i < 24; i++) {
+      count[i] = 0.0;
+      sum[i] = vec3(0.0);
+    }
+
+    for (int dy = -uRadius; dy <= uRadius; dy++) {
+      for (int dx = -uRadius; dx <= uRadius; dx++) {
+        if (dx * dx + dy * dy > uRadius * uRadius) continue; // round brush
+
+        vec3 c = texture(uTexture, vUv + vec2(float(dx), float(dy)) * texel).rgb;
+        int bin = int(min(luma(c) * levels, levels - 1.0));
+        count[bin] += 1.0;
+        sum[bin] += c;
+      }
+    }
+
+    // paint with the busiest brightness group
+    float bestCount = 0.0;
+    vec3 painted = color.rgb;
+    for (int i = 0; i < 24; i++) {
+      if (count[i] > bestCount) {
+        bestCount = count[i];
+        painted = sum[i] / count[i];
+      }
+    }
+    color.rgb = painted;
+  `},{id:"pixelate",name:"Pixelate",description:"Classic square block mosaic pixelation",category:"stylize",uniforms:{uSize:"float",uAngle:"float"},values:{uSize:16,uAngle:0},controls:{uSize:{type:"range",label:"Size",min:1,max:120,step:1,unit:"px"},uAngle:{type:"range",label:"Rotation",min:-180,max:180,step:1,unit:"deg"}},body:`
+    vec2 res = vec2(textureSize(uTexture, 0));
+    float size = max(1.0, uSize);
+    vec2 center = res * 0.5;
+    vec2 pos = vUv * res - center;
+
+    float rad = radians(uAngle);
+    float c = cos(rad);
+    float s = sin(rad);
+    mat2 rot = mat2(c, -s, s, c);
+    mat2 invRot = mat2(c, s, -s, c);
+
+    vec2 rotPos = rot * pos;
+    vec2 cell = floor(rotPos / size);
+    vec2 rotCenter = (cell + 0.5) * size;
+
+    vec2 samplePos = invRot * rotCenter + center;
+    vec2 sampleUv = clamp(samplePos / res, 0.0, 1.0);
+    color = texture(uTexture, sampleUv);
+  `},{id:"prism-tear",name:"Prism Tear",description:"Refractive fault slices with directional shear and prism split",category:"stylize",uniforms:{uSlices:"float",uAngle:"float",uShear:"float",uDispersion:"float"},values:{uSlices:12,uAngle:28,uShear:36,uDispersion:8},controls:{uSlices:{type:"range",label:"Slices",min:3,max:40,step:1},uAngle:{type:"range",label:"Angle",min:-180,max:180,step:1,unit:"deg"},uShear:{type:"range",label:"Shear",min:0,max:120,step:1,unit:"px"},uDispersion:{type:"range",label:"Prism Split",min:0,max:30,step:.5,unit:"px"}},body:`
+    vec2 res = vec2(textureSize(uTexture, 0));
+    vec2 center = res * 0.5;
+    vec2 p = vUv * res - center;
+
+    float rad = radians(uAngle);
+    float c = cos(rad);
+    float s = sin(rad);
+
+    // Axis perpendicular to the cut planes and tangent along the slice direction
+    vec2 n = vec2(c, s);
+    vec2 t = vec2(-s, c);
+
+    float bandHeight = max(8.0, res.y / max(1.0, uSlices));
+    float coordAlongNormal = dot(p, n);
+    float bandIdx = floor(coordAlongNormal / bandHeight);
+    float edgeDist = min(
+      fract(coordAlongNormal / bandHeight),
+      1.0 - fract(coordAlongNormal / bandHeight)
+    ) * bandHeight;
+
+    // Deterministic pseudo-random offset per slice band
+    float h = fract(sin(bandIdx * 127.1 + 311.7) * 43758.5453123) * 2.0 - 1.0;
+    float shiftPx = h * uShear;
+
+    // Boost chromatic spread right near slice seams for a glass-edge glint
+    float seamGlint = 1.0 - smoothstep(0.0, 4.0, edgeDist);
+    float splitPx = uDispersion * (0.35 + 1.4 * seamGlint);
+
+    vec2 basePos = p + t * shiftPx + center;
+    vec2 rUv = clamp((basePos + t * splitPx) / res, 0.0, 1.0);
+    vec2 gUv = clamp(basePos / res, 0.0, 1.0);
+    vec2 bUv = clamp((basePos - t * splitPx) / res, 0.0, 1.0);
+
+    float r = texture(uTexture, rUv).r;
+    float g = texture(uTexture, gUv).g;
+    float b = texture(uTexture, bUv).b;
+    float a = texture(uTexture, gUv).a;
+
+    // Subtle specular catchlight along the fracture lines
+    vec3 glint = vec3(0.85, 0.92, 1.0) * seamGlint * (uDispersion > 0.0 ? 0.14 : 0.0);
+
+    color = vec4(clamp(vec3(r, g, b) + glint, 0.0, 1.0), a);
+  `},{id:"psx-horror",name:"PSX Horror",description:"Low-res dithered dark vignette",category:"stylize",functions:["hash21","bayer4x4"],uniforms:{uPixelRes:"float",uColorSteps:"int",uNoise:"float",uDither:"bool",uDitherStrength:"float",uGlow:"bool",uGlowStrength:"float",uGlowSpread:"float",uVintage:"bool",uVintageStrength:"float"},values:{uPixelRes:240,uColorSteps:16,uNoise:.1,uDither:!0,uDitherStrength:.3,uGlow:!0,uGlowStrength:.4,uGlowSpread:.005,uVintage:!0,uVintageStrength:.8},controls:{uPixelRes:{type:"range",label:"Resolution",min:64,max:512,step:1,unit:"px"},uColorSteps:{type:"range",label:"Color steps",min:2,max:64,step:1},uNoise:{type:"range",label:"Noise",min:0,max:1,step:.01},uDither:{type:"toggle",label:"Dither"},uDitherStrength:{type:"range",label:"Dither strength",min:0,max:1,step:.01},uGlow:{type:"toggle",label:"Glow"},uGlowStrength:{type:"range",label:"Glow strength",min:0,max:1,step:.01},uGlowSpread:{type:"range",label:"Glow spread",min:.001,max:.01,step:5e-4},uVintage:{type:"toggle",label:"Dark edges"},uVintageStrength:{type:"range",label:"Edge strength",min:0,max:1,step:.01}},body:`
+      vec2 uv = (vUv - 0.5) / uCrop + 0.5;
+  
+      vec2 snapped = floor(uv * uPixelRes) / uPixelRes;
+      vec3 c = texture(uTexture, 0.5 + (snapped - 0.5) * uCrop).rgb;
+  
+      if (uGlow) {
+        vec3 glow = vec3(0.0);
+        for (int x = -1; x <= 1; x++) {
+          for (int y = -1; y <= 1; y++) {
+            vec2 ofs = vec2(float(x), float(y)) * uGlowSpread;
+            glow += texture(uTexture, vUv + ofs * uCrop).rgb;
+          }
+        }
+        c += glow / 9.0 * uGlowStrength;
+      }
+  
+      float steps = float(uColorSteps);
+      c = floor(c * steps + 0.5) / steps;
+  
+      c += (hash21(uv + uTime) - 0.5) * uNoise;
+  
+      if (uDither) {
+        // the original matrix is index / 16, the shared helper is (index + 0.5) / 16
+        float threshold = bayer4x4(gl_FragCoord.xy) - 0.5 / 16.0;
+        c += uDitherStrength * (threshold - 0.5);
+      }
+  
+      if (uVintage) {
+        float edge = smoothstep(0.4, 0.8, distance(uv, vec2(0.5)));
+        c = mix(c, vec3(0.0), edge * uVintageStrength);
+      }
+  
+      color.rgb = clamp(c, 0.0, 1.0);
+    `},{id:"triangle-pixelate",name:"Triangle Pixelate",description:"Mosaic effect made of interlocking right triangles",category:"stylize",uniforms:{uSize:"float",uAngle:"float"},values:{uSize:24,uAngle:0},controls:{uSize:{type:"range",label:"Size",min:4,max:120,step:1,unit:"px"},uAngle:{type:"range",label:"Rotation",min:-180,max:180,step:1,unit:"deg"}},body:`
+    vec2 res = vec2(textureSize(uTexture, 0));
+    float size = max(2.0, uSize);
+    vec2 center = res * 0.5;
+    vec2 pos = vUv * res - center;
+
+    float rad = radians(uAngle);
+    float c = cos(rad);
+    float s = sin(rad);
+    mat2 rot = mat2(c, -s, s, c);
+    mat2 invRot = mat2(c, s, -s, c);
+
+    vec2 rotPos = rot * pos;
+    vec2 cell = floor(rotPos / size);
+    vec2 local = fract(rotPos / size);
+
+    bool flipDiag = mod(cell.x + cell.y, 2.0) < 0.5;
+    bool upperTri = flipDiag ? (local.x + local.y < 1.0) : (local.x < local.y);
+
+    vec2 sampleOffset;
+    if (flipDiag) {
+      sampleOffset = upperTri ? vec2(0.33, 0.33) : vec2(0.67, 0.67);
+    } else {
+      sampleOffset = upperTri ? vec2(0.33, 0.67) : vec2(0.67, 0.33);
+    }
+
+    vec2 rotSamplePos = (cell + sampleOffset) * size;
+    vec2 samplePos = invRot * rotSamplePos + center;
+    vec2 sampleUv = clamp(samplePos / res, 0.0, 1.0);
+    color = texture(uTexture, sampleUv);
   `}],(r=new class{filters=new Map;nativeLoaded=!1;register(e){if(this.filters.has(e.id))throw new Error(`Filter "${e.id}" is already registered`);return this.filters.set(e.id,e),this}loadNative(){if(!this.nativeLoaded){this.nativeLoaded=!0;for(var e of t)this.register(e)}return this}get(e){return this.filters.get(e)}has(e){return this.filters.has(e)}list(){return[...this.filters.values()]}}).loadNative(),s={hash21:`
 float hash21(vec2 p) {
   return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -409,7 +551,7 @@ vec3 adjustSaturation(vec3 c, float amount) {
   vec3 hsv = rgbToHsv(c);
   hsv.y *= amount;
   return hsvToRgb(hsv);
-}`},a=class{constructor(e,t){this.canvas=e,this.source=t;t=e.getContext("webgl2",{preserveDrawingBuffer:!0});if(!t)throw new Error("WebGL2 is not supported");e=(this.gl=t).createBuffer();t.bindBuffer(t.ARRAY_BUFFER,e),t.bufferData(t.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),t.STATIC_DRAW),this.texture=t.createTexture(),t.bindTexture(t.TEXTURE_2D,this.texture),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MIN_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MAG_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_S,t.CLAMP_TO_EDGE),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_T,t.CLAMP_TO_EDGE)}canvas;source;gl;program=null;locations=new Map;types={};values=new Map;texture;frameId=0;running=!1;videoCallbackId=0;callbackVideo=null;presentedWindowStart=0;presentedWindowFrames=0;measuredSourceFps=0;lastDrawMs=0;get sourceFps(){return 1e3<performance.now()-this.lastDraw?0:this.measuredSourceFps}get drawMs(){return this.lastDrawMs}startTime=performance.now();aspect=null;measuredFps=0;frameCount=0;statsStart=performance.now();lastDraw=0;get fps(){return 1e3<performance.now()-this.lastDraw?0:this.measuredFps}setFilter(e){var t,r=this.gl,i=l(r,r.VERTEX_SHADER,`#version 300 es
+}`},o=class{constructor(e,t){this.canvas=e,this.source=t;t=e.getContext("webgl2",{preserveDrawingBuffer:!0});if(!t)throw new Error("WebGL2 is not supported");e=(this.gl=t).createBuffer();t.bindBuffer(t.ARRAY_BUFFER,e),t.bufferData(t.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),t.STATIC_DRAW),this.texture=t.createTexture(),t.bindTexture(t.TEXTURE_2D,this.texture),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MIN_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MAG_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_S,t.CLAMP_TO_EDGE),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_T,t.CLAMP_TO_EDGE)}canvas;source;gl;program=null;locations=new Map;types={};values=new Map;texture;frameId=0;running=!1;videoCallbackId=0;callbackVideo=null;presentedWindowStart=0;presentedWindowFrames=0;measuredSourceFps=0;lastDrawMs=0;get sourceFps(){return 1e3<performance.now()-this.lastDraw?0:this.measuredSourceFps}get drawMs(){return this.lastDrawMs}startTime=performance.now();aspect=null;measuredFps=0;frameCount=0;statsStart=performance.now();lastDraw=0;get fps(){return 1e3<performance.now()-this.lastDraw?0:this.measuredFps}setFilter(e){var t,r=this.gl,a=n(r,r.VERTEX_SHADER,`#version 300 es
 in vec2 aPos;
 uniform vec2 uCrop;
 out vec2 vUv;
@@ -420,5 +562,5 @@ void main() {
   vUv = 0.5 + (uv - 0.5) * uCrop;
   gl_Position = vec4(aPos, 0.0, 1.0);
 }
-`),a=l(r,r.FRAGMENT_SHADER,n(e)),o=r.createProgram();if(r.attachShader(o,i),r.attachShader(o,a),r.bindAttribLocation(o,0,"aPos"),r.linkProgram(o),r.deleteShader(i),r.deleteShader(a),!r.getProgramParameter(o,r.LINK_STATUS))throw new Error(`Program link failed:
-`+r.getProgramInfoLog(o));this.program&&r.deleteProgram(this.program),this.program=o,this.types=e.uniforms??{},this.locations.clear(),this.values.clear();for(t of Object.keys(this.types)){var s=r.getUniformLocation(o,t);s&&this.locations.set(t,s)}}setUniform(e,t){this.values.set(e,t)}setSource(e){this.source=e}renderOnce(){this.draw()}start(){if(!this.running){this.running=!0,this.draw();let a=this.source;if(a instanceof HTMLVideoElement&&"requestVideoFrameCallback"in a){this.callbackVideo=a;let i=(e,t)=>{var r;this.running&&(r=performance.now(),this.draw(),this.lastDrawMs=performance.now()-r,this.trackPresented(t.presentedFrames,r),this.videoCallbackId=a.requestVideoFrameCallback(i))};this.videoCallbackId=a.requestVideoFrameCallback(i)}else{let e=()=>{this.draw(),this.frameId=requestAnimationFrame(e)};this.frameId=requestAnimationFrame(e)}}}trackPresented(e,t){var r;0===this.presentedWindowStart?(this.presentedWindowStart=t,this.presentedWindowFrames=e):500<=(r=t-this.presentedWindowStart)&&(this.measuredSourceFps=1e3*(e-this.presentedWindowFrames)/r,this.presentedWindowStart=t,this.presentedWindowFrames=e)}stop(){this.running=!1,cancelAnimationFrame(this.frameId),this.callbackVideo?.cancelVideoFrameCallback(this.videoCallbackId),this.callbackVideo=null}sourceSize(){var e=this.source;return e instanceof HTMLVideoElement?2<=e.readyState?[e.videoWidth,e.videoHeight]:null:e instanceof HTMLImageElement?e.complete&&0<e.naturalWidth?[e.naturalWidth,e.naturalHeight]:null:[e.width,e.height]}draw(){var{gl:s,source:n,canvas:l,program:u}=this,c=this.sourceSize();if(u&&c){let[e,t]=c,r=e,i=t,a=1,o=1;this.aspect&&(this.aspect>e/t?(i=Math.round(e/this.aspect),o=i/t):(r=Math.round(t*this.aspect),a=r/e)),l.width===r&&l.height===i||(l.width=r,l.height=i),s.viewport(0,0,r,i),s.bindTexture(s.TEXTURE_2D,this.texture),s.texImage2D(s.TEXTURE_2D,0,s.RGBA,s.RGBA,s.UNSIGNED_BYTE,n),s.useProgram(u),s.uniform1i(s.getUniformLocation(u,"uTexture"),0),s.uniform2f(s.getUniformLocation(u,"uCrop"),a,o),s.uniform1f(s.getUniformLocation(u,"uTime"),(performance.now()-this.startTime)/1e3);for(var[d,m]of this.values)this.applyUniform(d,m);s.enableVertexAttribArray(0),s.vertexAttribPointer(0,2,s.FLOAT,!1,0,0),s.drawArrays(s.TRIANGLES,0,3);c=performance.now();this.lastDraw=c,this.frameCount++,500<=c-this.statsStart&&(this.measuredFps=1e3*this.frameCount/(c-this.statsStart),this.frameCount=0,this.statsStart=c)}}applyUniform(e,t){var r=this.gl,i=this.locations.get(e);if(i){var a="boolean"==typeof t?Number(t):t;switch(this.types[e]){case"float":r.uniform1f(i,a);break;case"int":case"bool":r.uniform1i(i,a);break;case"vec2":r.uniform2fv(i,a);break;case"vec3":r.uniform3fv(i,a);break;case"vec4":r.uniform4fv(i,a)}}}},i={body:""},new class{canvas=e("edit-canvas");emptyState=e("edit-empty");fileInput=e("image-input");status=e("edit-status");filterSelect=e("edit-filter");settingsPanel=e("edit-settings");settingsTitle=e("edit-settings-title");settingsList=e("edit-settings-list");resetButton=e("edit-reset");downloadJpg=e("download-jpg");downloadPng=e("download-png");filters=r.list().sort((e,t)=>e.name.localeCompare(t.name));valuesByFilter=new Map;renderer=null;currentFilter=null;currentImage=null;currentObjectUrl=null;currentFilename="image";loadSequence=0;constructor(){this.buildFilterSelect(),this.bindEvents()}buildFilterSelect(){for(var e of this.filters){var t=document.createElement("option");t.value=e.id,t.textContent=e.name,this.filterSelect.appendChild(t)}}bindEvents(){this.fileInput.addEventListener("change",()=>{var e=this.fileInput.files?.[0];e&&this.loadFile(e),this.fileInput.value=""}),this.filterSelect.addEventListener("change",()=>{var e=this.filters.find(e=>e.id===this.filterSelect.value)??null;this.selectFilter(e)}),this.resetButton.addEventListener("click",()=>{var e=this.currentFilter;e&&(this.valuesByFilter.delete(e.id),this.applyFilter(e),this.showSettings(e))}),this.downloadJpg.addEventListener("click",()=>{this.download("image/jpeg","jpg")}),this.downloadPng.addEventListener("click",()=>{this.download("image/png","png")}),window.addEventListener("pagehide",()=>{this.renderer?.stop(),this.currentObjectUrl&&URL.revokeObjectURL(this.currentObjectUrl)})}async loadFile(i){if(i.type.startsWith("image/")){let e=++this.loadSequence,t=URL.createObjectURL(i),r=new Image;r.onload=()=>{if(e!==this.loadSequence)URL.revokeObjectURL(t);else{this.currentObjectUrl&&URL.revokeObjectURL(this.currentObjectUrl),this.currentObjectUrl=t,this.currentImage=r,this.currentFilename=i.name.replace(/\.[^.]+$/,"")||"image",this.canvas.classList.remove("hidden"),this.canvas.classList.add("block"),this.emptyState.classList.add("hidden"),this.downloadJpg.disabled=!1,this.downloadPng.disabled=!1,this.status.textContent=""+r.naturalWidth+` × ${r.naturalHeight} · Image stays on this device.`;try{this.renderer?(this.renderer.setSource(r),this.applyFilter(this.currentFilter)):(this.renderer=new a(this.canvas,r),this.applyFilter(this.currentFilter),this.renderer.start())}catch(e){console.error("Could not initialize image rendering:",e),this.renderer?.stop(),this.renderer=null,this.currentImage=null,URL.revokeObjectURL(t),this.currentObjectUrl=null,this.canvas.classList.add("hidden"),this.canvas.classList.remove("block"),this.emptyState.classList.remove("hidden"),this.downloadJpg.disabled=!0,this.downloadPng.disabled=!0,this.status.textContent=e instanceof Error&&e.message.includes("WebGL2")?"WebGL 2 is unavailable. Try a browser or device that supports it.":"Could not render this image. Try another image or filter."}}},r.onerror=()=>{URL.revokeObjectURL(t),e===this.loadSequence&&(this.status.textContent="Could not open that image. Try another file.")},r.src=t}else this.status.textContent="Choose an image file to continue."}selectFilter(e){this.currentFilter=e,this.applyFilter(e),e?this.showSettings(e):(this.settingsPanel.classList.add("hidden"),this.status.textContent=this.currentImage?""+this.currentImage.naturalWidth+` × ${this.currentImage.naturalHeight} · Original image`:"Choose an image to begin. Your image stays on this device.")}applyFilter(e){if(this.renderer)try{if(this.renderer.setFilter(e??i),e){for(var[t,r]of Object.entries(this.valuesFor(e)))this.renderer.setUniform(t,r);this.status.textContent=e.name+" · Changes are previewed locally."}}catch(e){console.error("Could not apply image filter:",e),this.currentFilter=null,this.filterSelect.value="",this.renderer.setFilter(i),this.settingsPanel.classList.add("hidden"),this.status.textContent="That filter could not be applied."}}valuesFor(e){let t=this.valuesByFilter.get(e.id);return t||(t=(e=>{var t,r,i={};for([t,r]of Object.entries(e))i[t]=Array.isArray(r)?[...r]:r;return i})(e.values??{}),this.valuesByFilter.set(e.id,t)),t}showSettings(e){var t=Object.entries(e.controls??{});if(this.settingsList.replaceChildren(),this.settingsTitle.textContent=e.name,this.settingsPanel.classList.toggle("hidden",0===t.length),0!==t.length){var r,i,a=this.valuesFor(e);for([r,i]of t)this.settingsList.appendChild("range"===i.type?this.createRangeControl(e,r,i,a):"color"===i.type?this.createColorControl(e,r,i,a):this.createToggleControl(e,r,i,a))}}createRangeControl(a,o,s,n){var e=document.createElement("label"),t=(e.className="flex flex-col gap-2",document.createElement("span")),r=(t.className="flex items-center justify-between gap-3 text-sm text-neutral-300",document.createElement("span"));r.textContent=s.label;let l=document.createElement("span"),u=(l.className="text-xs text-neutral-500 tabular-nums",document.createElement("input"));u.type="range",u.min=String(s.min),u.max=String(s.max),u.step=String(s.step),u.value=String(Number(n[o]??s.min)),u.className="w-full accent-rose-500";var i=()=>{var e,t,r,i=Number(u.value);n[o]=i,l.textContent=(e=s,t=i,r=(String(e.step).split(".")[1]??"").length,""+t.toFixed(r)+(e.unit??"")),this.renderer?.setUniform(o,i),this.status.textContent=a.name+" · Changes are previewed locally."};return i(),u.addEventListener("input",i),t.append(r,l),e.append(t,u),e}createColorControl(e,t,r,i){var a=document.createElement("label"),o=(a.className="flex items-center justify-between text-sm text-neutral-300",document.createElement("span"));o.textContent=r.label;let s=document.createElement("input");s.type="color";var n=i[t];return s.value="#"+(Array.isArray(n)?n:[0,0,0]).slice(0,3).map(e=>Math.round(255*Math.min(1,Math.max(0,e))).toString(16).padStart(2,"0")).join(""),s.setAttribute("aria-label",r.label),s.addEventListener("input",()=>{e=s.value;var e=[((e=Number.parseInt(e.slice(1),16))>>16&255)/255,(e>>8&255)/255,(255&e)/255];i[t]=e,this.renderer?.setUniform(t,e)}),a.append(o,s),a}createToggleControl(e,t,r,i){var a=document.createElement("label"),o=(a.className="flex items-center justify-between text-sm text-neutral-300",document.createElement("span"));o.textContent=r.label;let s=document.createElement("input");return s.type="checkbox",s.checked=!!i[t],s.className="h-4 w-4 accent-rose-500",s.addEventListener("change",()=>{i[t]=s.checked,this.renderer?.setUniform(t,s.checked)}),a.append(o,s),a}async download(i,a){if(this.currentImage)try{let e=await new Promise((t,r)=>{this.canvas.toBlob(e=>e?t(e):r(new Error("Could not export the image")),i,.95)}),t=URL.createObjectURL(e),r=document.createElement("a");r.href=t,r.download=this.currentFilename+"-peekaboo."+a,r.click(),setTimeout(()=>URL.revokeObjectURL(t),1e3),this.status.textContent=`Downloaded ${a.toUpperCase()} image.`}catch(e){console.error("Could not download edited image:",e),this.status.textContent="Could not export this image."}}};})()
+`),o=n(r,r.FRAGMENT_SHADER,l(e)),i=r.createProgram();if(r.attachShader(i,a),r.attachShader(i,o),r.bindAttribLocation(i,0,"aPos"),r.linkProgram(i),r.deleteShader(a),r.deleteShader(o),!r.getProgramParameter(i,r.LINK_STATUS))throw new Error(`Program link failed:
+`+r.getProgramInfoLog(i));this.program&&r.deleteProgram(this.program),this.program=i,this.types=e.uniforms??{},this.locations.clear(),this.values.clear();for(t of Object.keys(this.types)){var s=r.getUniformLocation(i,t);s&&this.locations.set(t,s)}}setUniform(e,t){this.values.set(e,t)}setSource(e){this.source=e}renderOnce(){this.draw()}start(){if(!this.running){this.running=!0,this.draw();let o=this.source;if(o instanceof HTMLVideoElement&&"requestVideoFrameCallback"in o){this.callbackVideo=o;let a=(e,t)=>{var r;this.running&&(r=performance.now(),this.draw(),this.lastDrawMs=performance.now()-r,this.trackPresented(t.presentedFrames,r),this.videoCallbackId=o.requestVideoFrameCallback(a))};this.videoCallbackId=o.requestVideoFrameCallback(a)}else{let e=()=>{this.draw(),this.frameId=requestAnimationFrame(e)};this.frameId=requestAnimationFrame(e)}}}trackPresented(e,t){var r;0===this.presentedWindowStart?(this.presentedWindowStart=t,this.presentedWindowFrames=e):500<=(r=t-this.presentedWindowStart)&&(this.measuredSourceFps=1e3*(e-this.presentedWindowFrames)/r,this.presentedWindowStart=t,this.presentedWindowFrames=e)}stop(){this.running=!1,cancelAnimationFrame(this.frameId),this.callbackVideo?.cancelVideoFrameCallback(this.videoCallbackId),this.callbackVideo=null}sourceSize(){var e=this.source;return e instanceof HTMLVideoElement?2<=e.readyState?[e.videoWidth,e.videoHeight]:null:e instanceof HTMLImageElement?e.complete&&0<e.naturalWidth?[e.naturalWidth,e.naturalHeight]:null:[e.width,e.height]}draw(){var{gl:s,source:l,canvas:n,program:c}=this,u=this.sourceSize();if(c&&u){let[e,t]=u,r=e,a=t,o=1,i=1;this.aspect&&(this.aspect>e/t?(a=Math.round(e/this.aspect),i=a/t):(r=Math.round(t*this.aspect),o=r/e)),n.width===r&&n.height===a||(n.width=r,n.height=a),s.viewport(0,0,r,a),s.bindTexture(s.TEXTURE_2D,this.texture),s.texImage2D(s.TEXTURE_2D,0,s.RGBA,s.RGBA,s.UNSIGNED_BYTE,l),s.useProgram(c),s.uniform1i(s.getUniformLocation(c,"uTexture"),0),s.uniform2f(s.getUniformLocation(c,"uCrop"),o,i),s.uniform1f(s.getUniformLocation(c,"uTime"),(performance.now()-this.startTime)/1e3);for(var[m,d]of this.values)this.applyUniform(m,d);s.enableVertexAttribArray(0),s.vertexAttribPointer(0,2,s.FLOAT,!1,0,0),s.drawArrays(s.TRIANGLES,0,3);u=performance.now();this.lastDraw=u,this.frameCount++,500<=u-this.statsStart&&(this.measuredFps=1e3*this.frameCount/(u-this.statsStart),this.frameCount=0,this.statsStart=u)}}applyUniform(e,t){var r=this.gl,a=this.locations.get(e);if(a){var o="boolean"==typeof t?Number(t):t;switch(this.types[e]){case"float":r.uniform1f(a,o);break;case"int":case"bool":r.uniform1i(a,o);break;case"vec2":r.uniform2fv(a,o);break;case"vec3":r.uniform3fv(a,o);break;case"vec4":r.uniform4fv(a,o)}}}},a={body:""},new class{canvas=e("edit-canvas");emptyState=e("edit-empty");fileInput=e("image-input");status=e("edit-status");filterSelect=e("edit-filter");settingsPanel=e("edit-settings");settingsTitle=e("edit-settings-title");settingsList=e("edit-settings-list");resetButton=e("edit-reset");downloadJpg=e("download-jpg");downloadPng=e("download-png");filters=r.list().sort((e,t)=>e.name.localeCompare(t.name));valuesByFilter=new Map;renderer=null;currentFilter=null;currentImage=null;currentObjectUrl=null;currentFilename="image";loadSequence=0;constructor(){this.buildFilterSelect(),this.bindEvents()}buildFilterSelect(){for(var e of this.filters){var t=document.createElement("option");t.value=e.id,t.textContent=e.name,this.filterSelect.appendChild(t)}}bindEvents(){this.fileInput.addEventListener("change",()=>{var e=this.fileInput.files?.[0];e&&this.loadFile(e),this.fileInput.value=""}),this.filterSelect.addEventListener("change",()=>{var e=this.filters.find(e=>e.id===this.filterSelect.value)??null;this.selectFilter(e)}),this.resetButton.addEventListener("click",()=>{var e=this.currentFilter;e&&(this.valuesByFilter.delete(e.id),this.applyFilter(e),this.showSettings(e))}),this.downloadJpg.addEventListener("click",()=>{this.download("image/jpeg","jpg")}),this.downloadPng.addEventListener("click",()=>{this.download("image/png","png")}),window.addEventListener("pagehide",()=>{this.renderer?.stop(),this.currentObjectUrl&&URL.revokeObjectURL(this.currentObjectUrl)})}async loadFile(a){if(a.type.startsWith("image/")){let e=++this.loadSequence,t=URL.createObjectURL(a),r=new Image;r.onload=()=>{if(e!==this.loadSequence)URL.revokeObjectURL(t);else{this.currentObjectUrl&&URL.revokeObjectURL(this.currentObjectUrl),this.currentObjectUrl=t,this.currentImage=r,this.currentFilename=a.name.replace(/\.[^.]+$/,"")||"image",this.canvas.classList.remove("hidden"),this.canvas.classList.add("block"),this.emptyState.classList.add("hidden"),this.downloadJpg.disabled=!1,this.downloadPng.disabled=!1,this.status.textContent=""+r.naturalWidth+` × ${r.naturalHeight} · Image stays on this device.`;try{this.renderer?(this.renderer.setSource(r),this.applyFilter(this.currentFilter)):(this.renderer=new o(this.canvas,r),this.applyFilter(this.currentFilter),this.renderer.start())}catch(e){console.error("Could not initialize image rendering:",e),this.renderer?.stop(),this.renderer=null,this.currentImage=null,URL.revokeObjectURL(t),this.currentObjectUrl=null,this.canvas.classList.add("hidden"),this.canvas.classList.remove("block"),this.emptyState.classList.remove("hidden"),this.downloadJpg.disabled=!0,this.downloadPng.disabled=!0,this.status.textContent=e instanceof Error&&e.message.includes("WebGL2")?"WebGL 2 is unavailable. Try a browser or device that supports it.":"Could not render this image. Try another image or filter."}}},r.onerror=()=>{URL.revokeObjectURL(t),e===this.loadSequence&&(this.status.textContent="Could not open that image. Try another file.")},r.src=t}else this.status.textContent="Choose an image file to continue."}selectFilter(e){this.currentFilter=e,this.applyFilter(e),e?this.showSettings(e):(this.settingsPanel.classList.add("hidden"),this.status.textContent=this.currentImage?""+this.currentImage.naturalWidth+` × ${this.currentImage.naturalHeight} · Original image`:"Choose an image to begin. Your image stays on this device.")}applyFilter(e){if(this.renderer)try{if(this.renderer.setFilter(e??a),e){for(var[t,r]of Object.entries(this.valuesFor(e)))this.renderer.setUniform(t,r);this.status.textContent=e.name+" · Changes are previewed locally."}}catch(e){console.error("Could not apply image filter:",e),this.currentFilter=null,this.filterSelect.value="",this.renderer.setFilter(a),this.settingsPanel.classList.add("hidden"),this.status.textContent="That filter could not be applied."}}valuesFor(e){let t=this.valuesByFilter.get(e.id);return t||(t=(e=>{var t,r,a={};for([t,r]of Object.entries(e))a[t]=Array.isArray(r)?[...r]:r;return a})(e.values??{}),this.valuesByFilter.set(e.id,t)),t}showSettings(e){var t=Object.entries(e.controls??{});if(this.settingsList.replaceChildren(),this.settingsTitle.textContent=e.name,this.settingsPanel.classList.toggle("hidden",0===t.length),0!==t.length){var r,a,o=this.valuesFor(e);for([r,a]of t)this.settingsList.appendChild("range"===a.type?this.createRangeControl(e,r,a,o):"color"===a.type?this.createColorControl(e,r,a,o):this.createToggleControl(e,r,a,o))}}createRangeControl(o,i,s,l){var e=document.createElement("label"),t=(e.className="flex flex-col gap-2",document.createElement("span")),r=(t.className="flex items-center justify-between gap-3 text-sm text-neutral-300",document.createElement("span"));r.textContent=s.label;let n=document.createElement("span"),c=(n.className="text-xs text-neutral-500 tabular-nums",document.createElement("input"));c.type="range",c.min=String(s.min),c.max=String(s.max),c.step=String(s.step),c.value=String(Number(l[i]??s.min)),c.className="w-full accent-rose-500";var a=()=>{var e,t,r,a=Number(c.value);l[i]=a,n.textContent=(e=s,t=a,r=(String(e.step).split(".")[1]??"").length,""+t.toFixed(r)+(e.unit??"")),this.renderer?.setUniform(i,a),this.status.textContent=o.name+" · Changes are previewed locally."};return a(),c.addEventListener("input",a),t.append(r,n),e.append(t,c),e}createColorControl(e,t,r,a){var o=document.createElement("label"),i=(o.className="flex items-center justify-between text-sm text-neutral-300",document.createElement("span"));i.textContent=r.label;let s=document.createElement("input");s.type="color";var l=a[t];return s.value="#"+(Array.isArray(l)?l:[0,0,0]).slice(0,3).map(e=>Math.round(255*Math.min(1,Math.max(0,e))).toString(16).padStart(2,"0")).join(""),s.setAttribute("aria-label",r.label),s.addEventListener("input",()=>{e=s.value;var e=[((e=Number.parseInt(e.slice(1),16))>>16&255)/255,(e>>8&255)/255,(255&e)/255];a[t]=e,this.renderer?.setUniform(t,e)}),o.append(i,s),o}createToggleControl(e,t,r,a){var o=document.createElement("label"),i=(o.className="flex items-center justify-between text-sm text-neutral-300",document.createElement("span"));i.textContent=r.label;let s=document.createElement("input");return s.type="checkbox",s.checked=!!a[t],s.className="h-4 w-4 accent-rose-500",s.addEventListener("change",()=>{a[t]=s.checked,this.renderer?.setUniform(t,s.checked)}),o.append(i,s),o}async download(a,o){if(this.currentImage)try{let e=await new Promise((t,r)=>{this.canvas.toBlob(e=>e?t(e):r(new Error("Could not export the image")),a,.95)}),t=URL.createObjectURL(e),r=document.createElement("a");r.href=t,r.download=this.currentFilename+"-peekaboo."+o,r.click(),setTimeout(()=>URL.revokeObjectURL(t),1e3),this.status.textContent=`Downloaded ${o.toUpperCase()} image.`}catch(e){console.error("Could not download edited image:",e),this.status.textContent="Could not export this image."}}};})()

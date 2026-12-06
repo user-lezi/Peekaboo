@@ -10,8 +10,9 @@
     "watch:css": "tailwindcss -i ./public/tailwind.css -o ./public/style.css -c -w",
     "build:js": "node ./scripts/bundle.cjs",
     "build:css": "tailwindcss -i ./public/tailwind.css -o ./public/style.css -c",
-    "build": "pnpm run build:js && pnpm run build:css",
+    "build": "pnpm run generate:filters && pnpm run build:js && pnpm run build:css",
     "build-serve": "pnpm run build && pnpm run serve",
+    "generate:filters": "node scripts/list-filters.cjs",
     "serve": "serve public -d -p 6969"
   },
   "keywords": [],
