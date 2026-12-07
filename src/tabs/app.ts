@@ -13,6 +13,8 @@ import {
 import type { Capture } from "../gallery/storage";
 
 const PREVIEW_IMAGES = ["img/cat.jpg"];
+const SETTINGS_IDLE_MS = 5000;
+const SETTINGS_FADE_MS = 200;
 
 interface AspectOption {
   id: string;
@@ -155,9 +157,11 @@ class BoothApp {
   private readonly overlayError = el("overlay-error");
   private readonly cameraStatus = el("camera-status");
   private readonly faceReadout = el<HTMLElement>("face-readout");
+  private readonly mobileSearchBtn = el<HTMLButtonElement>("mobile-search-btn");
   private readonly retryBtn = el<HTMLButtonElement>("retry-btn");
   private readonly captureFlash = el("capture-flash");
   private readonly fullscreenBtn = el<HTMLButtonElement>("fullscreen-btn");
+  private readonly mirrorBtn = el<HTMLButtonElement>("mirror-btn");
   private readonly cameraSelect = el<HTMLSelectElement>("camera-select");
   private readonly cameraSelectStatus = el<HTMLElement>("camera-select-status");
   private readonly fullscreenHint = el("fullscreen-hint");
@@ -178,6 +182,7 @@ class BoothApp {
   private readonly settingsList = el("settings-list");
   private readonly settingsTitle = el("settings-title");
   private readonly settingsReset = el<HTMLButtonElement>("settings-reset");
+  private readonly settingsClose = el<HTMLButtonElement>("settings-close");
 
   private readonly video: HTMLVideoElement;
   private readonly webcam: WebcamManager;
@@ -197,6 +202,8 @@ class BoothApp {
   private cameraStartSequence = 0;
   private hintTimer = 0;
   private statsTimer = 0;
+  private settingsIdleTimer = 0;
+  private settingsFadeTimer = 0;
   private format: Format = readFormat();
   private formatButtons = new Map<Format, HTMLButtonElement>();
 
@@ -235,6 +242,7 @@ class BoothApp {
     });
 
     this.buildFilterPanel();
+    this.highlightFilter(null);
     this.buildCategoryPanel();
     this.refreshFilterList();
     this.buildAspectPanel();
@@ -322,6 +330,18 @@ class BoothApp {
 
   private buildFilterPanel(): void {
     const list = el("filter-list");
+    const noFilter = document.createElement("button");
+    noFilter.type = "button";
+    noFilter.className = "mobile-default-filter hidden";
+    noFilter.setAttribute("aria-label", "No filter");
+    noFilter.innerHTML = `
+      <img src="${PREVIEW_IMAGES[0]}" alt="" />
+      <span>No filter</span>
+    `;
+    noFilter.addEventListener("click", () => this.clearFilter());
+    list.appendChild(noFilter);
+    this.filterButtons.set("none", noFilter);
+
     for (const filter of this.filters) {
       list.appendChild(this.createFilterButton(filter));
     }
@@ -402,7 +422,7 @@ class BoothApp {
 
   private highlightFilter(activeId: string | null): void {
     for (const [id, btn] of this.filterButtons) {
-      const active = id === activeId;
+      const active = id === activeId || (id === "none" && activeId === null);
       btn.classList.toggle("border-rose-600", active);
       btn.classList.toggle("bg-rose-950/30", active);
       btn.classList.toggle("border-neutral-800", !active);
@@ -429,9 +449,32 @@ class BoothApp {
   }
 
   private hideSettings(): void {
+    window.clearTimeout(this.settingsIdleTimer);
+    window.clearTimeout(this.settingsFadeTimer);
     this.settingsFilter = null;
+    this.settingsPanel.classList.remove("settings-fading");
     this.settingsPanel.classList.add("hidden");
     this.settingsList.innerHTML = "";
+  }
+
+  private scheduleSettingsFade(): void {
+    window.clearTimeout(this.settingsIdleTimer);
+    window.clearTimeout(this.settingsFadeTimer);
+    if (
+      !this.settingsFilter ||
+      this.settingsPanel.classList.contains("hidden")
+    ) {
+      return;
+    }
+
+    this.settingsPanel.classList.remove("settings-fading");
+    this.settingsIdleTimer = window.setTimeout(() => {
+      this.settingsPanel.classList.add("settings-fading");
+      this.settingsFadeTimer = window.setTimeout(
+        () => this.hideSettings(),
+        SETTINGS_FADE_MS,
+      );
+    }, SETTINGS_IDLE_MS);
   }
 
   private showSettings(filter: FilterDef): void {
@@ -458,6 +501,7 @@ class BoothApp {
       this.settingsList.appendChild(row);
     }
     this.settingsPanel.classList.remove("hidden");
+    this.scheduleSettingsFade();
   }
 
   private createRangeRow(
@@ -928,6 +972,7 @@ class BoothApp {
 
   private toggleMirror(): void {
     const mirrored = this.canvas.classList.toggle("mirrored");
+    this.mirrorBtn.setAttribute("aria-pressed", String(mirrored));
     this.hint(mirrored ? "Mirror on" : "Mirror off");
   }
 
@@ -1040,11 +1085,13 @@ class BoothApp {
     this.galleryModal.classList.remove("hidden");
     this.renderGallery();
     document.body.style.overflow = "hidden";
+    document.body.classList.add("gallery-open");
   }
 
   private closeGallery(): void {
     this.galleryModal.classList.add("hidden");
     document.body.style.overflow = "";
+    document.body.classList.remove("gallery-open");
   }
 
   private renderGallery(): void {
@@ -1138,14 +1185,29 @@ class BoothApp {
       this.resetSettings();
       this.settingsReset.blur();
     });
+    this.settingsClose.addEventListener("click", () => this.hideSettings());
+
+    const settingsActivity = () => this.scheduleSettingsFade();
+    document.addEventListener("pointermove", settingsActivity);
+    document.addEventListener("pointerdown", settingsActivity);
+    document.addEventListener("keydown", settingsActivity);
+    document.addEventListener("wheel", settingsActivity, { passive: true });
+    document.addEventListener("input", settingsActivity);
+    document.addEventListener("change", settingsActivity);
 
     this.searchInput.addEventListener("input", () => this.refreshFilterList());
     this.searchInput.addEventListener("focus", () =>
       this.searchHint.classList.add("hidden"),
     );
-    this.searchInput.addEventListener("blur", () =>
-      this.searchHint.classList.toggle("hidden", this.searchInput.value !== ""),
-    );
+    this.searchInput.addEventListener("blur", () => {
+      this.searchHint.classList.toggle("hidden", this.searchInput.value !== "");
+      document.body.classList.remove("mobile-search-open");
+    });
+    this.mobileSearchBtn.addEventListener("click", () => {
+      const open = document.body.classList.toggle("mobile-search-open");
+      if (open) this.focusSearch();
+      else this.searchInput.blur();
+    });
     this.searchInput.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         // first Esc clears the text, second one leaves the field
@@ -1212,6 +1274,7 @@ class BoothApp {
     });
 
     this.fullscreenBtn.addEventListener("click", () => this.toggleFullLayout());
+    this.mirrorBtn.addEventListener("click", () => this.toggleMirror());
 
     // leaving browser full screen (Esc) also leaves the full screen layout
     document.addEventListener("fullscreenchange", () => {

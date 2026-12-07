@@ -646,6 +646,9 @@
   .object-cover {
     object-fit: cover;
   }
+  .p-1 {
+    padding: var(--spacing);
+  }
   .p-1\.5 {
     padding: calc(var(--spacing) * 1.5);
   }
@@ -1228,6 +1231,13 @@ main:has(> .polaroid) {
 .mirrored {
   transform: scaleX(-1);
 }
+#settings-panel {
+  transition: opacity 200ms ease;
+}
+#settings-panel.settings-fading {
+  opacity: 0;
+  pointer-events: none;
+}
 body.booth-full {
   overflow: hidden;
   background: #000;
@@ -1254,6 +1264,554 @@ body.booth-full .booth-stage {
 body.booth-full #preview-canvas {
   height: 100%;
   max-height: none;
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #000;
+  }
+  body > header {
+    position: fixed;
+    inset: calc(env(safe-area-inset-top) + 12px) 16px auto;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    pointer-events: none;
+  }
+  body > header > a, body > header > button {
+    pointer-events: auto;
+  }
+  body > header > a:first-child {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(18, 18, 19, 0.72);
+    color: #fff;
+    text-decoration: none;
+    pointer-events: auto;
+  }
+  .mobile-avatar {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 50%;
+    color: #fff;
+    font: 500 15px/1 "Belgiano Serif", serif;
+  }
+  .mobile-wordmark {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #mobile-search-btn {
+    display: grid !important;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(18, 18, 19, 0.72);
+    color: rgba(255, 255, 255, 0.9);
+    pointer-events: auto;
+    transition: background 160ms ease, transform 160ms ease;
+  }
+  #mobile-search-btn:active, #fullscreen-btn:active, #gallery-btn:active, #clear-filter-btn:active, #capture-btn:active, .mobile-bottom-nav a:active {
+    transform: scale(0.97);
+  }
+  body > header > div {
+    position: static;
+    display: block;
+    pointer-events: none;
+  }
+  body > header > div > label, #camera-select-status, body > header > div > a[href="./edit.html"], body > header > div > a[href="./index.html"] {
+    display: none !important;
+  }
+  .mobile-camera-icon {
+    position: fixed;
+    top: calc(env(safe-area-inset-top) + 12px);
+    right: 68px;
+    z-index: 82;
+    display: block !important;
+    width: 40px;
+    height: 40px;
+    padding: 12px;
+    border-radius: 50%;
+    background: rgba(18, 18, 19, 0.72);
+    color: #fff;
+    pointer-events: none;
+  }
+  #camera-select {
+    position: fixed;
+    top: calc(env(safe-area-inset-top) + 12px);
+    right: 68px;
+    z-index: 83;
+    width: 40px;
+    height: 40px;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: transparent;
+    font-size: 0;
+    appearance: none;
+    cursor: pointer;
+  }
+  #camera-select option {
+    color: #fff;
+    font-size: 14px;
+  }
+  #fullscreen-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(18, 18, 19, 0.72);
+    color: #fff;
+    pointer-events: auto;
+  }
+  #mirror-btn {
+    position: fixed;
+    top: calc(env(safe-area-inset-top) + 12px);
+    right: 116px;
+    z-index: 82;
+    display: grid !important;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(18, 18, 19, 0.72);
+    color: #fff;
+    pointer-events: auto;
+  }
+  #mirror-btn[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.94);
+    color: #111;
+  }
+  #mirror-btn > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #fullscreen-btn > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  body > header + div {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+  body > header + div > main {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  body > header + div > main > div {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    gap: 0;
+  }
+  .booth-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    background: #000;
+  }
+  #preview-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+  }
+  #camera-overlay {
+    z-index: 35;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(12px);
+  }
+  #camera-overlay #overlay-loading > i {
+    width: 28px;
+    height: 28px;
+  }
+  #face-readout {
+    top: calc(env(safe-area-inset-top) + 60px);
+    z-index: 40;
+    max-width: calc(100% - 32px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(10, 10, 10, 0.68);
+    backdrop-filter: blur(14px);
+  }
+  #aspect-list {
+    display: none !important;
+  }
+  .filter-aside {
+    position: fixed;
+    right: 0;
+    bottom: calc(env(safe-area-inset-bottom) + 168px);
+    left: 0;
+    z-index: 50;
+    width: 100%;
+    height: 104px;
+    border: 0;
+    pointer-events: none;
+  }
+  .filter-aside-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .filter-aside-inner > div:first-child {
+    display: block;
+  }
+  .filter-aside-inner > div:first-child > span {
+    display: none;
+  }
+  .filter-aside-inner > div:nth-child(2) {
+    display: none;
+  }
+  #filter-scroll {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    padding: 0 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    pointer-events: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #filter-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  #filter-list {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: max-content;
+    min-width: 100%;
+    height: 100%;
+    padding: 0 8px;
+  }
+  #filter-list > button {
+    display: flex;
+    flex: 0 0 64px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 64px;
+    min-height: 96px;
+    padding: 2px 0 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    text-align: center;
+    scroll-snap-align: center;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  #filter-list > button.hidden {
+    display: none;
+  }
+  #filter-list > button.mobile-default-filter {
+    display: flex !important;
+  }
+  #filter-list > button:active {
+    transform: scale(0.96);
+  }
+  #filter-list > button > img {
+    display: block;
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 50%;
+    background: #222;
+    object-fit: cover;
+    opacity: 0.78;
+    transition: opacity 160ms ease, transform 160ms ease, outline-color 160ms ease;
+  }
+  #filter-list > button > span:first-of-type {
+    display: -webkit-box;
+    width: 72px;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 12px;
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  #filter-list > button > span:last-of-type {
+    display: none;
+  }
+  #filter-list > button[class~="border-rose-600"] > img {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  #filter-list > button[class~="border-rose-600"] > span:first-of-type {
+    color: #fff;
+  }
+  #filter-empty {
+    padding: 32px 16px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  #settings-panel {
+    position: fixed;
+    right: 72px;
+    bottom: calc(env(safe-area-inset-bottom) + 280px);
+    left: 16px;
+    z-index: 58;
+    max-height: min(24dvh, 220px);
+    padding: 12px 14px 14px;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    background: rgba(12, 12, 13, 0.82);
+    backdrop-filter: blur(18px);
+    pointer-events: auto;
+  }
+  #settings-panel #settings-title {
+    color: #fff;
+  }
+  #settings-panel #settings-reset, #settings-panel #settings-close {
+    color: rgba(255, 255, 255, 0.72);
+  }
+  #settings-list > div {
+    gap: 8px;
+  }
+  #settings-list .text-sm {
+    color: rgba(255, 255, 255, 0.84);
+  }
+  #capture-btn {
+    position: fixed;
+    bottom: calc(env(safe-area-inset-bottom) + 84px);
+    left: 50%;
+    z-index: 70;
+    display: grid;
+    width: 76px;
+    height: 76px;
+    place-items: center;
+    gap: 0;
+    padding: 0;
+    transform: translateX(-50%);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.38);
+    color: #fff;
+    font-size: 0;
+    box-shadow: none;
+    transition: transform 140ms ease;
+  }
+  #capture-btn > i {
+    width: 24px;
+    height: 24px;
+  }
+  #capture-btn > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #capture-btn:active {
+    transform: translateX(-50%) scale(0.97);
+  }
+  #capture-btn:disabled {
+    opacity: 0.45;
+  }
+  #gallery-btn, #clear-filter-btn {
+    position: fixed;
+    bottom: calc(env(safe-area-inset-bottom) + 98px);
+    z-index: 70;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    background: rgba(15, 15, 16, 0.76);
+    color: #fff;
+    backdrop-filter: blur(14px);
+    transition: background 160ms ease, transform 160ms ease;
+    pointer-events: auto;
+  }
+  #gallery-btn {
+    left: calc(50% - 106px);
+  }
+  #clear-filter-btn {
+    right: calc(50% - 106px);
+    color: rgba(255, 255, 255, 0.84);
+  }
+  #gallery-btn > i, #clear-filter-btn > i {
+    width: 19px;
+    height: 19px;
+  }
+  #gallery-btn > span:not(#gallery-count), #clear-filter-btn > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #gallery-count:not(.hidden) {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    display: grid;
+    min-width: 17px;
+    height: 17px;
+    place-items: center;
+    padding: 0 4px;
+    border: 1px solid #000;
+    border-radius: 50%;
+    background: #fff;
+    color: #111;
+    font-size: 10px;
+  }
+  .mobile-bottom-nav {
+    position: fixed;
+    right: 18px;
+    bottom: calc(env(safe-area-inset-bottom) + 8px);
+    left: 18px;
+    z-index: 80;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-around;
+    height: 58px;
+    padding: 4px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 30px;
+    background: rgba(14, 14, 15, 0.82);
+    backdrop-filter: blur(20px);
+  }
+  .mobile-bottom-nav a {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 56px;
+    height: 48px;
+    border-radius: 24px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 10px;
+    line-height: 12px;
+    text-decoration: none;
+    transition: color 160ms ease, transform 160ms ease;
+  }
+  .mobile-bottom-nav a[aria-current="page"] {
+    color: #fff;
+  }
+  .mobile-bottom-nav a[aria-current="page"]::after {
+    position: absolute;
+    bottom: 1px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+  }
+  body.mobile-search-open .filter-aside-inner > div:nth-child(2) {
+    position: fixed;
+    top: calc(env(safe-area-inset-top) + 60px);
+    right: 16px;
+    left: 16px;
+    z-index: 90;
+    display: block;
+    padding: 0;
+    pointer-events: auto;
+  }
+  body.mobile-search-open #filter-search {
+    height: 44px;
+    border-color: rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    background: rgba(12, 12, 13, 0.88);
+    color: #fff;
+    backdrop-filter: blur(18px);
+  }
+  body.mobile-search-open #filter-search::placeholder {
+    color: rgba(255, 255, 255, 0.56);
+  }
+  body.mobile-search-open #filter-scroll {
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  body.gallery-open .mobile-bottom-nav {
+    display: none !important;
+  }
+  #gallery-modal {
+    z-index: 100;
+  }
+  body.booth-full .mobile-bottom-nav {
+    display: none !important;
+  }
 }
 @property --tw-translate-x {
   syntax: "*";

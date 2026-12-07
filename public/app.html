@@ -179,10 +179,25 @@
         href="./index.html"
         class="font-belgiano text-xl text-white hover:text-neutral-200 transition-colors"
       >
-        Peekaboo
+        <span class="mobile-avatar hidden" aria-hidden="true">P</span>
+        <span class="mobile-wordmark">Peekaboo</span>
       </a>
+      <button
+        id="mobile-search-btn"
+        class="mobile-search-btn hidden"
+        type="button"
+        aria-label="Search filters"
+        title="Search filters"
+      >
+        <i data-lucide="search" class="w-4 h-4"></i>
+      </button>
       <div class="flex items-center gap-2">
         <label class="sr-only" for="camera-select">Select camera</label>
+        <i
+          data-lucide="refresh-cw"
+          class="mobile-camera-icon hidden w-4 h-4"
+          aria-hidden="true"
+        ></i>
         <select
           id="camera-select"
           class="max-w-20 sm:max-w-48 bg-neutral-900 border border-neutral-800 rounded-lg px-1.5 sm:px-2 py-1.5 text-xs text-neutral-300 disabled:opacity-50"
@@ -208,6 +223,33 @@
         >
           <i data-lucide="maximize" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Full screen</span>
+        </button>
+        <button
+          id="mirror-btn"
+          type="button"
+          class="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white px-3 py-1.5 rounded-lg hover:bg-neutral-800 transition-colors"
+          aria-label="Toggle mirrored camera preview"
+          aria-pressed="true"
+          title="Toggle mirror (M)"
+        >
+          <svg
+            class="w-4 h-4"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v18" />
+            <path d="M8 7H4v10h4" />
+            <path d="m7 10-3 2 3 2" />
+            <path d="M16 7h4v10h-4" />
+            <path d="m17 10 3 2-3 2" />
+          </svg>
+          <span class="hidden sm:inline">Mirror</span>
         </button>
         <button
           id="gallery-btn"
@@ -291,6 +333,8 @@
           <div
             id="aspect-list"
             class="booth-controls flex flex-wrap items-center justify-center gap-1.5"
+            role="group"
+            aria-label="Camera framing"
           ></div>
 
           <div class="booth-controls flex items-center justify-center gap-3">
@@ -302,7 +346,7 @@
               title="Capture (Space)"
             >
               <i data-lucide="camera" class="w-5 h-5"></i>
-              Capture
+              <span>Capture</span>
             </button>
           </div>
         </div>
@@ -310,6 +354,7 @@
 
       <aside
         class="filter-aside w-full lg:w-72 xl:w-80 border-t lg:border-t-0 lg:border-l border-neutral-900 shrink-0"
+        aria-label="Camera filters"
       >
         <div class="filter-aside-inner flex flex-col">
           <div
@@ -322,7 +367,7 @@
               aria-label="Clear active filter"
             >
               <i data-lucide="x" class="w-3.5 h-3.5"></i>
-              Clear
+              <span>Clear</span>
             </button>
           </div>
 
@@ -408,19 +453,45 @@
                 id="settings-title"
                 class="text-sm font-medium text-neutral-100 truncate"
               ></span>
-              <button
-                id="settings-reset"
-                type="button"
-                class="shrink-0 text-xs font-semibold uppercase tracking-widest text-neutral-500 hover:text-neutral-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded"
-              >
-                Reset
-              </button>
+              <div class="flex items-center gap-2">
+                <button
+                  id="settings-reset"
+                  type="button"
+                  class="shrink-0 text-xs font-semibold uppercase tracking-widest text-neutral-500 hover:text-neutral-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded"
+                >
+                  Reset
+                </button>
+                <button
+                  id="settings-close"
+                  type="button"
+                  class="shrink-0 p-1 rounded-md text-neutral-500 hover:text-neutral-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                  aria-label="Close filter settings"
+                  title="Close filter settings"
+                >
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
             </div>
             <div id="settings-list" class="flex flex-col gap-3"></div>
           </div>
         </div>
       </aside>
     </div>
+
+    <nav class="mobile-bottom-nav hidden" aria-label="Main navigation">
+      <a href="./index.html" aria-label="Explore">
+        <i data-lucide="compass" class="w-5 h-5"></i>
+        <span>Explore</span>
+      </a>
+      <a href="./edit.html" aria-label="Edit image">
+        <i data-lucide="image" class="w-5 h-5"></i>
+        <span>Edit</span>
+      </a>
+      <a href="./app.html" aria-current="page" aria-label="Camera">
+        <i data-lucide="camera" class="w-5 h-5"></i>
+        <span>Camera</span>
+      </a>
+    </nav>
 
     <div
       id="gallery-modal"
@@ -513,6 +584,8 @@
           "Search",
           "ChevronDown",
           "Image",
+          "Compass",
+          "RefreshCw",
         ].reduce((acc, icon) => {
           acc[icon] = lucide[icon];
           return acc;
