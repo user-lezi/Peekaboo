@@ -1,5 +1,9 @@
 import { FilterRenderer } from "@core/FilterRenderer";
-import type { Filter, UniformValue } from "@core/FilterRenderer";
+import type {
+  Filter,
+  FilterAnalysis,
+  UniformValue,
+} from "@core/FilterRenderer";
 import type { FilterDef } from "@core/FilterRegistry";
 
 // shown when no filter is selected: just draws the video as is
@@ -10,6 +14,8 @@ export class RenderPipeline {
   private active: FilterDef | null = null;
   private running = false;
   private aspect: number | null = null;
+  private analysisHandler: ((analysis: FilterAnalysis | null) => void) | null =
+    null;
 
   constructor(
     private readonly video: HTMLVideoElement,
@@ -51,6 +57,13 @@ export class RenderPipeline {
     this.renderer?.setUniform(name, value);
   }
 
+  setAnalysisHandler(
+    handler: ((analysis: FilterAnalysis | null) => void) | null,
+  ): void {
+    this.analysisHandler = handler;
+    this.renderer?.setAnalyzerUpdateHandler(handler);
+  }
+
   /** width / height of the output; null keeps the camera's own ratio */
   setAspect(aspect: number | null): void {
     this.aspect = aspect;
@@ -62,6 +75,7 @@ export class RenderPipeline {
 
     // created here (not in the constructor) so a missing WebGL2 shows up as a camera/start error
     this.renderer ??= new FilterRenderer(this.canvas, this.video);
+    this.renderer.setAnalyzerUpdateHandler(this.analysisHandler);
     this.renderer.aspect = this.aspect;
 
     try {

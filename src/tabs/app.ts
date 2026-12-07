@@ -154,6 +154,7 @@ class BoothApp {
   private readonly overlayLoading = el("overlay-loading");
   private readonly overlayError = el("overlay-error");
   private readonly cameraStatus = el("camera-status");
+  private readonly faceReadout = el<HTMLElement>("face-readout");
   private readonly retryBtn = el<HTMLButtonElement>("retry-btn");
   private readonly captureFlash = el("capture-flash");
   private readonly fullscreenBtn = el<HTMLButtonElement>("fullscreen-btn");
@@ -206,6 +207,32 @@ class BoothApp {
 
     this.webcam = new WebcamManager(this.video);
     this.pipeline = new RenderPipeline(this.video, this.canvas);
+    this.pipeline.setAnalysisHandler((analysis) => {
+      if (!analysis) {
+        this.faceReadout.classList.add("hidden");
+        return;
+      }
+
+      const { faces } = analysis;
+      this.faceReadout.textContent = faces.length
+        ? [
+            "Approximate local guesses · may be wrong",
+            ...faces.map((face, index) => {
+              const details = [
+                face.approximateAge === undefined
+                  ? ""
+                  : `~${face.approximateAge} years`,
+                face.expressionGuess
+                  ? `${face.expressionGuess.label} guess`
+                  : "",
+              ].filter(Boolean);
+              return `Face ${index + 1}${details.length ? ` · ${details.join(" · ")}` : ""}`;
+            }),
+            "Gender not shown",
+          ].join("\n")
+        : "No faces detected";
+      this.faceReadout.classList.remove("hidden");
+    });
 
     this.buildFilterPanel();
     this.buildCategoryPanel();

@@ -38,6 +38,7 @@
     "uglify-js": "^3.19.3"
   },
   "dependencies": {
-    "animejs": "^4.5.0"
+    "animejs": "^4.5.0",
+    "face-api.js": "^0.22.2"
   }
 }

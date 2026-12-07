@@ -6,10 +6,36 @@ export type UniformValue = number | boolean | number[];
 export type FilterSource =
   HTMLVideoElement | HTMLImageElement | HTMLCanvasElement;
 
+export interface FilterAnalysisFace {
+  bounds: [number, number, number, number];
+  confidence: number;
+  approximateAge?: number;
+  expressionGuess?: {
+    label: string;
+    confidence: number;
+  };
+}
+
+export interface FilterAnalysis {
+  faces: FilterAnalysisFace[];
+}
+
+export interface FilterAnalyzer {
+  start(
+    source: FilterSource,
+    setUniform: (name: string, value: UniformValue) => void,
+    onError: (error: unknown) => void,
+    onUpdate?: (analysis: FilterAnalysis) => void,
+  ): () => void;
+}
+
+export type FilterAnalyzerConstructor = new () => FilterAnalyzer;
+
 export interface Filter {
   uniforms?: Record<string, UniformType>;
   /** shared helpers from HelperFunctions that get added before main() */
   functions?: HelperName[];
+  analyzer?: FilterAnalyzerConstructor;
   body: string;
 }
 
@@ -49,6 +75,10 @@ export class FilterRenderer {
   private running = false;
   private videoCallbackId = 0;
   private callbackVideo: HTMLVideoElement | null = null;
+  private analyzerConstructor: FilterAnalyzerConstructor | undefined;
+  private analyzerCleanup: (() => void) | null = null;
+  private analyzerUpdateHandler:
+    ((analysis: FilterAnalysis | null) => void) | null = null;
 
   // diagnostics: how many frames the camera really delivers vs how many we draw
   private presentedWindowStart = 0;
@@ -133,6 +163,8 @@ export class FilterRenderer {
     this.types = filter.uniforms ?? {};
     this.locations.clear();
     this.values.clear();
+    this.analyzerConstructor = filter.analyzer;
+    if (this.running) this.startAnalyzer();
 
     for (const name of Object.keys(this.types)) {
       const location = gl.getUniformLocation(program, name);
@@ -146,6 +178,13 @@ export class FilterRenderer {
 
   setSource(source: FilterSource) {
     this.source = source;
+    if (this.running) this.startAnalyzer();
+  }
+
+  setAnalyzerUpdateHandler(
+    handler: ((analysis: FilterAnalysis | null) => void) | null,
+  ) {
+    this.analyzerUpdateHandler = handler;
   }
 
   /** draws a single frame (used for still image previews) */
@@ -157,6 +196,7 @@ export class FilterRenderer {
     if (this.running) return;
     this.running = true;
     this.draw(); // first frame right away
+    this.startAnalyzer();
 
     const source = this.source;
     if (
@@ -202,9 +242,30 @@ export class FilterRenderer {
 
   stop() {
     this.running = false;
+    this.stopAnalyzer();
     cancelAnimationFrame(this.frameId);
     this.callbackVideo?.cancelVideoFrameCallback(this.videoCallbackId);
     this.callbackVideo = null;
+  }
+
+  private startAnalyzer() {
+    this.stopAnalyzer();
+    if (!this.analyzerConstructor) return;
+
+    const analyzer = new this.analyzerConstructor();
+    this.analyzerUpdateHandler?.({ faces: [] });
+    this.analyzerCleanup = analyzer.start(
+      this.source,
+      (name, value) => this.setUniform(name, value),
+      (error) => console.error("Filter analyzer failed:", error),
+      (analysis) => this.analyzerUpdateHandler?.(analysis),
+    );
+  }
+
+  private stopAnalyzer() {
+    this.analyzerCleanup?.();
+    this.analyzerCleanup = null;
+    this.analyzerUpdateHandler?.(null);
   }
 
   private sourceSize(): [number, number] | null {
