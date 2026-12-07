@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "oil-painting",
   name: "Oil Painting",
-  description: "Blotchy brush strokes",
+  description: "Turns your photo into a painting with visible brush strokes.",
   category: "stylize",
   functions: ["luma"],
   uniforms: { uRadius: "int", uLevels: "int" },

@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "angel-core",
   name: "Angel Core",
-  description: "Ethereal pastel highlight bloom with soft star glints",
+  description: "Soft pastel colors, a gentle glow, and tiny sparkles.",
   category: "stylize",
   uniforms: {
     uHalo: "float",

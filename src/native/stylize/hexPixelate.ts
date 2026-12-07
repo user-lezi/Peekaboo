@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "hex-pixelate",
   name: "Hex Pixelate",
-  description: "Honeycomb hexagonal mosaic pixelation",
+  description: "Breaks the image into colorful hexagon-shaped tiles.",
   category: "stylize",
   uniforms: { uSize: "float", uAngle: "float" },
   values: { uSize: 20, uAngle: 0 },

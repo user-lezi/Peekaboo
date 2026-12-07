@@ -3,7 +3,8 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "disposable-cam",
   name: "Disposable Cam",
-  description: "Warm film tones with lifted shadows and edge light leak",
+  description:
+    "Adds warm film colors, faded shadows, and light around the edges.",
   category: "color",
   uniforms: {
     uWarmth: "float",

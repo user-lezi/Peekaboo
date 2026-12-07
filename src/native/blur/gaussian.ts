@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "gaussian-blur",
   name: "Gaussian Blur",
-  description: "Soft, even blur",
+  description: "Applies a smooth, soft blur.",
   category: "blur",
   uniforms: { uRadius: "float" },
   values: { uRadius: 8 },

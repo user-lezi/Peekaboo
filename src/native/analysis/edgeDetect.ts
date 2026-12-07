@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "edge-detect",
   name: "Edge Detect",
-  description: "Sobel outlines",
+  description: "Highlights the outlines and edges in your image.",
   category: "analysis",
   functions: ["luma"],
   uniforms: {

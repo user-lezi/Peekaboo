@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "polaroid",
   name: "Polaroid SX-70",
-  description: "Creamy highlights with cool teal-tinted vintage shadows",
+  description: "Adds faded colors for a vintage instant-photo look.",
   category: "color",
   uniforms: {
     uTint: "float",

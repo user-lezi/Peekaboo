@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "triangle-pixelate",
   name: "Triangle Pixelate",
-  description: "Mosaic effect made of interlocking right triangles",
+  description: "Breaks the image into a mosaic of triangle-shaped tiles.",
   category: "stylize",
   uniforms: { uSize: "float", uAngle: "float" },
   values: { uSize: 24, uAngle: 0 },

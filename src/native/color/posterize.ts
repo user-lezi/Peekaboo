@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "posterize",
   name: "Posterize",
-  description: "Reduces color levels per channel for a flat, poster-like look",
+  description: "Simplifies colors into bold, flat areas.",
   category: "color",
   uniforms: { uLevels: "float" },
   values: { uLevels: 4 },

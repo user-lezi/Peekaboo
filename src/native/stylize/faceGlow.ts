@@ -9,7 +9,7 @@ import type { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "face-glow",
   name: "Face Glow",
-  description: "Add a vivid neon frame around detected faces",
+  description: "Adds a bright neon outline around detected faces.",
   category: "stylize",
   analyzer: FaceApiAnalyzer,
   uniforms: { ...FACE_UNIFORMS, uGlow: "float" },

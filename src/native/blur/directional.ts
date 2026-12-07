@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "directional-blur",
   name: "Directional Blur",
-  description: "Streaks in one direction",
+  description: "Smears the image in one direction.",
   category: "blur",
   uniforms: { uLength: "float", uAngle: "float" },
   values: { uLength: 30, uAngle: 0 },

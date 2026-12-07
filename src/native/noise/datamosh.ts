@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "data-mosh",
   name: "Data Mosh",
-  description: "Broken video blocks",
+  description: "Adds glitchy blocks and smears, like corrupted video.",
   category: "noise",
   uniforms: {
     uBlockSize: "float",

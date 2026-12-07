@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "film-grain",
   name: "Film Grain",
-  description: "Animated noise",
+  description: "Adds moving film grain to your image.",
   category: "noise",
   uniforms: { uAmount: "float", uSize: "float" },
   values: { uAmount: 0.25, uSize: 1.5 },

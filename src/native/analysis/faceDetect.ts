@@ -9,8 +9,7 @@ import type { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "face-detect",
   name: "Face Detect",
-  description:
-    "Show face boxes with local, approximate age and expression guesses",
+  description: "Outlines faces and shows rough age and expression guesses.",
   category: "analysis",
   analyzer: FaceInsightsAnalyzer,
   uniforms: FACE_UNIFORMS,

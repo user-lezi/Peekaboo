@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "threshold",
   name: "Threshold",
-  description: "Black and white",
+  description: "Turns the image into stark black and white.",
   category: "color",
   uniforms: {
     threshold: "float",

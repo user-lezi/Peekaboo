@@ -9,7 +9,7 @@ import type { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "face-spotlight",
   name: "Portrait Spotlight",
-  description: "Keep detected faces bright and gently dim the background",
+  description: "Keeps detected faces bright and darkens the background.",
   category: "stylize",
   analyzer: FaceApiAnalyzer,
   uniforms: { ...FACE_UNIFORMS, uDim: "float" },

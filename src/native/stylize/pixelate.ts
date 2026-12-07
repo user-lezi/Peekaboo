@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "pixelate",
   name: "Pixelate",
-  description: "Classic square block mosaic pixelation",
+  description: "Breaks the image into square pixel blocks.",
   category: "stylize",
   uniforms: { uSize: "float", uAngle: "float" },
   values: { uSize: 16, uAngle: 0 },

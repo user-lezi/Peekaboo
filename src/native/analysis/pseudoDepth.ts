@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "pseudo-depth",
   name: "Pseudo Depth",
-  description: "Depth map estimated from brightness and focus",
+  description: "Creates a depth-style map from image brightness.",
   category: "analysis",
   functions: ["luma", "turbo"],
   uniforms: {

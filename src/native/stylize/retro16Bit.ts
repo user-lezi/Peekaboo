@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "retro-16bit",
   name: "16-Bit Retro",
-  description: "SNES/Genesis color quantization with subtle scanlines",
+  description: "Gives your image chunky pixels and a retro game color palette.",
   category: "stylize",
   uniforms: {
     uPixelSize: "float",

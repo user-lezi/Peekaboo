@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "box-blur",
   name: "Box Blur",
-  description: "A simple, fast blur",
+  description: "Softens the image with a basic blur.",
   category: "blur",
   uniforms: { uSize: "float" },
   values: { uSize: 3 },

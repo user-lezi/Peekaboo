@@ -9,7 +9,7 @@ import type { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "face-pixelate",
   name: "Face Pixelate",
-  description: "Chunky, face-sized pixels with clean edges",
+  description: "Turns detected faces into chunky pixels.",
   category: "stylize",
   analyzer: FaceApiAnalyzer,
   uniforms: { ...FACE_UNIFORMS, uBlocks: "int" },

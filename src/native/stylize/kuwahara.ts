@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "kuwahara",
   name: "Kuwahara",
-  description: "Painterly oil paint look",
+  description: "Makes your photo look like a soft oil painting.",
   category: "stylize",
   uniforms: { uRadius: "int", uOffset: "vec3" },
   values: { uRadius: 4, uOffset: [0, 0, 0] },

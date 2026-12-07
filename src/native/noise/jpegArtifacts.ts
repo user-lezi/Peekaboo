@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "jpeg-artifacts",
   name: "JPEG Artifacts",
-  description: "Compression blocks and ringing",
+  description: "Adds blocky artifacts like a low-quality JPEG.",
   category: "noise",
   functions: ["dct8", "rgbToYcbcr", "ycbcrToRgb"],
   uniforms: { uQuality: "int", uBlockSize: "int" },

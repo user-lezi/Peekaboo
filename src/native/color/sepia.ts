@@ -3,7 +3,7 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "sepia",
   name: "Sepia",
-  description: "Old photo tone",
+  description: "Adds a warm brown tone like an old photograph.",
   category: "color",
   body: `
     vec3 tone = vec3(

@@ -3,7 +3,8 @@ import { FilterDef } from "@core/FilterRegistry";
 export default {
   id: "duotone",
   name: "Duotone",
-  description: "Two color gradient map",
+  description:
+    "Recolors the shadows and highlights with two colors you choose.",
   category: "color",
   uniforms: { uShadow: "vec3", uHighlight: "vec3", uMix: "float" },
   values: {

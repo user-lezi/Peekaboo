@@ -5,7 +5,7 @@ export default {
   id: "digi-cam",
   name: "2004 DigiCam",
   description:
-    "Early-2000s CCD flash look with cool shadows and crisp sensor snap",
+    "A bright flash look with cool shadows, like an early digital camera.",
   category: "stylize",
   uniforms: {
     uFlash: "float",
