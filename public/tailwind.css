@@ -447,6 +447,10 @@ body.booth-full #preview-canvas {
 
   .filter-aside-inner > div:first-child {
     display: block;
+    height: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
   }
 
   .filter-aside-inner > div:first-child > span {
@@ -473,6 +477,20 @@ body.booth-full #preview-canvas {
     scrollbar-width: none;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 28px,
+      #000 calc(100% - 28px),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 28px,
+      #000 calc(100% - 28px),
+      transparent
+    );
   }
 
   #filter-scroll::-webkit-scrollbar {
